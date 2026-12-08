@@ -9,6 +9,8 @@ import {
   listActivitiesQuerySchema,
   placementSchema,
   updateActivitySchema,
+  updateActivityPlanningSchema,
+  activityDependencySchema,
 } from "./activities.schemas.js";
 import { ActivitiesService } from "./activities.service.js";
 
@@ -32,7 +34,7 @@ export class ActivitiesController {
 
   create = async (req: Request, res: Response) => {
     const data = createActivitySchema.parse(req.body);
-    const activity = await this.service.create(data);
+    const activity = await this.service.create(data, actor(req).id);
     return successResponse(res, activity, "Atividade criada com sucesso.", 201);
   };
 
@@ -55,17 +57,39 @@ export class ActivitiesController {
     return successResponse(res, activity, "Atividade atualizada com sucesso.");
   };
 
+
+  updatePlanning = async (req: Request, res: Response) => {
+    const id = routeParam(req.params.id, "ID da atividade inválido.");
+    const activity = await this.service.updatePlanning(actor(req), id, updateActivityPlanningSchema.parse(req.body));
+    return successResponse(res, activity, "Planejamento da atividade atualizado com sucesso.");
+  };
+  addDependency = async (req: Request, res: Response) => {
+    const id = routeParam(req.params.id, "ID da atividade inválido.");
+    const data = activityDependencySchema.parse(req.body);
+    const activity = await this.service.addDependency(actor(req), id, data.predecessorActivityId);
+    return successResponse(res, activity, "Dependência adicionada ao cronograma.", 201);
+  };
+
+  removeDependency = async (req: Request, res: Response) => {
+    const id = routeParam(req.params.id, "ID da atividade inválido.");
+    const dependencyId = routeParam(req.params.dependencyId, "ID da dependência inválido.");
+    const activity = await this.service.removeDependency(actor(req), id, dependencyId);
+    return successResponse(res, activity, "Dependência removida do cronograma.");
+  };
+
+
+
   assign = async (req: Request, res: Response) => {
     const id = routeParam(req.params.id, "ID da atividade inválido.");
     const data = assignmentSchema.parse(req.body);
-    const activity = await this.service.assign(id, data);
+    const activity = await this.service.assign(actor(req), id, data);
     return successResponse(res, activity, "Responsável atribuído com sucesso.", 201);
   };
 
   removeAssignment = async (req: Request, res: Response) => {
     const id = routeParam(req.params.id, "ID da atividade inválido.");
     const assignmentId = routeParam(req.params.assignmentId, "ID da atribuição inválido.");
-    const activity = await this.service.removeAssignment(id, assignmentId);
+    const activity = await this.service.removeAssignment(actor(req), id, assignmentId);
     return successResponse(res, activity, "Atribuição removida com sucesso.");
   };
 

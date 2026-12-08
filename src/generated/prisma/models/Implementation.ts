@@ -34,6 +34,14 @@ export type ImplementationMinAggregateOutputType = {
   status: $Enums.ImplementationStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  originalExpectedCompletionAt: Date | null
+  currentExpectedCompletionAt: Date | null
+  commercialNotes: string | null
+  responsibleUserId: string | null
+  responsibleAssignedById: string | null
+  responsibleAssignedAt: Date | null
+  receivedAt: Date | null
+  receivedById: string | null
   templateName: string | null
   templateDescription: string | null
   unitName: string | null
@@ -61,6 +69,14 @@ export type ImplementationMaxAggregateOutputType = {
   status: $Enums.ImplementationStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  originalExpectedCompletionAt: Date | null
+  currentExpectedCompletionAt: Date | null
+  commercialNotes: string | null
+  responsibleUserId: string | null
+  responsibleAssignedById: string | null
+  responsibleAssignedAt: Date | null
+  receivedAt: Date | null
+  receivedById: string | null
   templateName: string | null
   templateDescription: string | null
   unitName: string | null
@@ -88,6 +104,14 @@ export type ImplementationCountAggregateOutputType = {
   status: number
   startedAt: number
   completedAt: number
+  originalExpectedCompletionAt: number
+  currentExpectedCompletionAt: number
+  commercialNotes: number
+  responsibleUserId: number
+  responsibleAssignedById: number
+  responsibleAssignedAt: number
+  receivedAt: number
+  receivedById: number
   templateName: number
   templateDescription: number
   unitName: number
@@ -117,6 +141,14 @@ export type ImplementationMinAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  originalExpectedCompletionAt?: true
+  currentExpectedCompletionAt?: true
+  commercialNotes?: true
+  responsibleUserId?: true
+  responsibleAssignedById?: true
+  responsibleAssignedAt?: true
+  receivedAt?: true
+  receivedById?: true
   templateName?: true
   templateDescription?: true
   unitName?: true
@@ -144,6 +176,14 @@ export type ImplementationMaxAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  originalExpectedCompletionAt?: true
+  currentExpectedCompletionAt?: true
+  commercialNotes?: true
+  responsibleUserId?: true
+  responsibleAssignedById?: true
+  responsibleAssignedAt?: true
+  receivedAt?: true
+  receivedById?: true
   templateName?: true
   templateDescription?: true
   unitName?: true
@@ -171,6 +211,14 @@ export type ImplementationCountAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  originalExpectedCompletionAt?: true
+  currentExpectedCompletionAt?: true
+  commercialNotes?: true
+  responsibleUserId?: true
+  responsibleAssignedById?: true
+  responsibleAssignedAt?: true
+  receivedAt?: true
+  receivedById?: true
   templateName?: true
   templateDescription?: true
   unitName?: true
@@ -271,6 +319,14 @@ export type ImplementationGroupByOutputType = {
   status: $Enums.ImplementationStatus
   startedAt: Date
   completedAt: Date | null
+  originalExpectedCompletionAt: Date | null
+  currentExpectedCompletionAt: Date | null
+  commercialNotes: string | null
+  responsibleUserId: string | null
+  responsibleAssignedById: string | null
+  responsibleAssignedAt: Date | null
+  receivedAt: Date | null
+  receivedById: string | null
   templateName: string | null
   templateDescription: string | null
   unitName: string | null
@@ -319,6 +375,14 @@ export type ImplementationWhereInput = {
   status?: Prisma.EnumImplementationStatusFilter<"Implementation"> | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  originalExpectedCompletionAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  currentExpectedCompletionAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  commercialNotes?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  responsibleUserId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  responsibleAssignedById?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  responsibleAssignedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  receivedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  receivedById?: Prisma.UuidNullableFilter<"Implementation"> | string | null
   templateName?: Prisma.StringNullableFilter<"Implementation"> | string | null
   templateDescription?: Prisma.StringNullableFilter<"Implementation"> | string | null
   unitName?: Prisma.StringNullableFilter<"Implementation"> | string | null
@@ -338,8 +402,13 @@ export type ImplementationWhereInput = {
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   template?: Prisma.XOR<Prisma.TemplateNullableScalarRelationFilter, Prisma.TemplateWhereInput> | null
   initialProvider?: Prisma.XOR<Prisma.ProviderNullableScalarRelationFilter, Prisma.ProviderWhereInput> | null
+  responsibleUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  responsibleAssignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  receivedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   stages?: Prisma.ImplementationStageListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
+  documents?: Prisma.ImplementationDocumentListRelationFilter
+  events?: Prisma.ImplementationEventListRelationFilter
 }
 
 export type ImplementationOrderByWithRelationInput = {
@@ -352,6 +421,14 @@ export type ImplementationOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalExpectedCompletionAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  currentExpectedCompletionAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  commercialNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  responsibleUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  responsibleAssignedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  responsibleAssignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  receivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  receivedById?: Prisma.SortOrderInput | Prisma.SortOrder
   templateName?: Prisma.SortOrderInput | Prisma.SortOrder
   templateDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   unitName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -371,8 +448,13 @@ export type ImplementationOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   template?: Prisma.TemplateOrderByWithRelationInput
   initialProvider?: Prisma.ProviderOrderByWithRelationInput
+  responsibleUser?: Prisma.UserOrderByWithRelationInput
+  responsibleAssignedBy?: Prisma.UserOrderByWithRelationInput
+  receivedBy?: Prisma.UserOrderByWithRelationInput
   stages?: Prisma.ImplementationStageOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
+  documents?: Prisma.ImplementationDocumentOrderByRelationAggregateInput
+  events?: Prisma.ImplementationEventOrderByRelationAggregateInput
 }
 
 export type ImplementationWhereUniqueInput = Prisma.AtLeast<{
@@ -388,6 +470,14 @@ export type ImplementationWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumImplementationStatusFilter<"Implementation"> | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  originalExpectedCompletionAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  currentExpectedCompletionAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  commercialNotes?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  responsibleUserId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  responsibleAssignedById?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  responsibleAssignedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  receivedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  receivedById?: Prisma.UuidNullableFilter<"Implementation"> | string | null
   templateName?: Prisma.StringNullableFilter<"Implementation"> | string | null
   templateDescription?: Prisma.StringNullableFilter<"Implementation"> | string | null
   unitName?: Prisma.StringNullableFilter<"Implementation"> | string | null
@@ -407,8 +497,13 @@ export type ImplementationWhereUniqueInput = Prisma.AtLeast<{
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   template?: Prisma.XOR<Prisma.TemplateNullableScalarRelationFilter, Prisma.TemplateWhereInput> | null
   initialProvider?: Prisma.XOR<Prisma.ProviderNullableScalarRelationFilter, Prisma.ProviderWhereInput> | null
+  responsibleUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  responsibleAssignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  receivedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   stages?: Prisma.ImplementationStageListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
+  documents?: Prisma.ImplementationDocumentListRelationFilter
+  events?: Prisma.ImplementationEventListRelationFilter
 }, "id">
 
 export type ImplementationOrderByWithAggregationInput = {
@@ -421,6 +516,14 @@ export type ImplementationOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalExpectedCompletionAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  currentExpectedCompletionAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  commercialNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  responsibleUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  responsibleAssignedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  responsibleAssignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  receivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  receivedById?: Prisma.SortOrderInput | Prisma.SortOrder
   templateName?: Prisma.SortOrderInput | Prisma.SortOrder
   templateDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   unitName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -454,6 +557,14 @@ export type ImplementationScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumImplementationStatusWithAggregatesFilter<"Implementation"> | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"Implementation"> | Date | string
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Implementation"> | Date | string | null
+  originalExpectedCompletionAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Implementation"> | Date | string | null
+  currentExpectedCompletionAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Implementation"> | Date | string | null
+  commercialNotes?: Prisma.StringNullableWithAggregatesFilter<"Implementation"> | string | null
+  responsibleUserId?: Prisma.UuidNullableWithAggregatesFilter<"Implementation"> | string | null
+  responsibleAssignedById?: Prisma.UuidNullableWithAggregatesFilter<"Implementation"> | string | null
+  responsibleAssignedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Implementation"> | Date | string | null
+  receivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Implementation"> | Date | string | null
+  receivedById?: Prisma.UuidNullableWithAggregatesFilter<"Implementation"> | string | null
   templateName?: Prisma.StringNullableWithAggregatesFilter<"Implementation"> | string | null
   templateDescription?: Prisma.StringNullableWithAggregatesFilter<"Implementation"> | string | null
   unitName?: Prisma.StringNullableWithAggregatesFilter<"Implementation"> | string | null
@@ -478,6 +589,11 @@ export type ImplementationCreateInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -496,8 +612,13 @@ export type ImplementationCreateInput = {
   company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
   initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateInput = {
@@ -510,6 +631,14 @@ export type ImplementationUncheckedCreateInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -527,6 +656,8 @@ export type ImplementationUncheckedCreateInput = {
   updatedAt?: Date | string
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUpdateInput = {
@@ -536,6 +667,11 @@ export type ImplementationUpdateInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -554,8 +690,13 @@ export type ImplementationUpdateInput = {
   company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
   template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
   initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateInput = {
@@ -568,6 +709,14 @@ export type ImplementationUncheckedUpdateInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -585,6 +734,8 @@ export type ImplementationUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationCreateManyInput = {
@@ -597,6 +748,14 @@ export type ImplementationCreateManyInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -621,6 +780,11 @@ export type ImplementationUpdateManyMutationInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -647,6 +811,14 @@ export type ImplementationUncheckedUpdateManyInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -684,6 +856,14 @@ export type ImplementationCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  originalExpectedCompletionAt?: Prisma.SortOrder
+  currentExpectedCompletionAt?: Prisma.SortOrder
+  commercialNotes?: Prisma.SortOrder
+  responsibleUserId?: Prisma.SortOrder
+  responsibleAssignedById?: Prisma.SortOrder
+  responsibleAssignedAt?: Prisma.SortOrder
+  receivedAt?: Prisma.SortOrder
+  receivedById?: Prisma.SortOrder
   templateName?: Prisma.SortOrder
   templateDescription?: Prisma.SortOrder
   unitName?: Prisma.SortOrder
@@ -711,6 +891,14 @@ export type ImplementationMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  originalExpectedCompletionAt?: Prisma.SortOrder
+  currentExpectedCompletionAt?: Prisma.SortOrder
+  commercialNotes?: Prisma.SortOrder
+  responsibleUserId?: Prisma.SortOrder
+  responsibleAssignedById?: Prisma.SortOrder
+  responsibleAssignedAt?: Prisma.SortOrder
+  receivedAt?: Prisma.SortOrder
+  receivedById?: Prisma.SortOrder
   templateName?: Prisma.SortOrder
   templateDescription?: Prisma.SortOrder
   unitName?: Prisma.SortOrder
@@ -738,6 +926,14 @@ export type ImplementationMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  originalExpectedCompletionAt?: Prisma.SortOrder
+  currentExpectedCompletionAt?: Prisma.SortOrder
+  commercialNotes?: Prisma.SortOrder
+  responsibleUserId?: Prisma.SortOrder
+  responsibleAssignedById?: Prisma.SortOrder
+  responsibleAssignedAt?: Prisma.SortOrder
+  receivedAt?: Prisma.SortOrder
+  receivedById?: Prisma.SortOrder
   templateName?: Prisma.SortOrder
   templateDescription?: Prisma.SortOrder
   unitName?: Prisma.SortOrder
@@ -763,6 +959,132 @@ export type ImplementationScalarRelationFilter = {
 export type ImplementationNullableScalarRelationFilter = {
   is?: Prisma.ImplementationWhereInput | null
   isNot?: Prisma.ImplementationWhereInput | null
+}
+
+export type ImplementationCreateNestedManyWithoutResponsibleUserInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput> | Prisma.ImplementationCreateWithoutResponsibleUserInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleUserInputEnvelope
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+}
+
+export type ImplementationCreateNestedManyWithoutResponsibleAssignedByInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput> | Prisma.ImplementationCreateWithoutResponsibleAssignedByInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleAssignedByInputEnvelope
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+}
+
+export type ImplementationCreateNestedManyWithoutReceivedByInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutReceivedByInput, Prisma.ImplementationUncheckedCreateWithoutReceivedByInput> | Prisma.ImplementationCreateWithoutReceivedByInput[] | Prisma.ImplementationUncheckedCreateWithoutReceivedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutReceivedByInput | Prisma.ImplementationCreateOrConnectWithoutReceivedByInput[]
+  createMany?: Prisma.ImplementationCreateManyReceivedByInputEnvelope
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+}
+
+export type ImplementationUncheckedCreateNestedManyWithoutResponsibleUserInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput> | Prisma.ImplementationCreateWithoutResponsibleUserInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleUserInputEnvelope
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+}
+
+export type ImplementationUncheckedCreateNestedManyWithoutResponsibleAssignedByInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput> | Prisma.ImplementationCreateWithoutResponsibleAssignedByInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleAssignedByInputEnvelope
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+}
+
+export type ImplementationUncheckedCreateNestedManyWithoutReceivedByInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutReceivedByInput, Prisma.ImplementationUncheckedCreateWithoutReceivedByInput> | Prisma.ImplementationCreateWithoutReceivedByInput[] | Prisma.ImplementationUncheckedCreateWithoutReceivedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutReceivedByInput | Prisma.ImplementationCreateOrConnectWithoutReceivedByInput[]
+  createMany?: Prisma.ImplementationCreateManyReceivedByInputEnvelope
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+}
+
+export type ImplementationUpdateManyWithoutResponsibleUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput> | Prisma.ImplementationCreateWithoutResponsibleUserInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput[]
+  upsert?: Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleUserInput | Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleUserInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleUserInputEnvelope
+  set?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  disconnect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  delete?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  update?: Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleUserInput | Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleUserInput[]
+  updateMany?: Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleUserInput | Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleUserInput[]
+  deleteMany?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+}
+
+export type ImplementationUpdateManyWithoutResponsibleAssignedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput> | Prisma.ImplementationCreateWithoutResponsibleAssignedByInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput[]
+  upsert?: Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleAssignedByInput | Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleAssignedByInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleAssignedByInputEnvelope
+  set?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  disconnect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  delete?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  update?: Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleAssignedByInput | Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleAssignedByInput[]
+  updateMany?: Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleAssignedByInput | Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleAssignedByInput[]
+  deleteMany?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+}
+
+export type ImplementationUpdateManyWithoutReceivedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutReceivedByInput, Prisma.ImplementationUncheckedCreateWithoutReceivedByInput> | Prisma.ImplementationCreateWithoutReceivedByInput[] | Prisma.ImplementationUncheckedCreateWithoutReceivedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutReceivedByInput | Prisma.ImplementationCreateOrConnectWithoutReceivedByInput[]
+  upsert?: Prisma.ImplementationUpsertWithWhereUniqueWithoutReceivedByInput | Prisma.ImplementationUpsertWithWhereUniqueWithoutReceivedByInput[]
+  createMany?: Prisma.ImplementationCreateManyReceivedByInputEnvelope
+  set?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  disconnect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  delete?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  update?: Prisma.ImplementationUpdateWithWhereUniqueWithoutReceivedByInput | Prisma.ImplementationUpdateWithWhereUniqueWithoutReceivedByInput[]
+  updateMany?: Prisma.ImplementationUpdateManyWithWhereWithoutReceivedByInput | Prisma.ImplementationUpdateManyWithWhereWithoutReceivedByInput[]
+  deleteMany?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+}
+
+export type ImplementationUncheckedUpdateManyWithoutResponsibleUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput> | Prisma.ImplementationCreateWithoutResponsibleUserInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleUserInput[]
+  upsert?: Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleUserInput | Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleUserInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleUserInputEnvelope
+  set?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  disconnect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  delete?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  update?: Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleUserInput | Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleUserInput[]
+  updateMany?: Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleUserInput | Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleUserInput[]
+  deleteMany?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+}
+
+export type ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput> | Prisma.ImplementationCreateWithoutResponsibleAssignedByInput[] | Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput | Prisma.ImplementationCreateOrConnectWithoutResponsibleAssignedByInput[]
+  upsert?: Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleAssignedByInput | Prisma.ImplementationUpsertWithWhereUniqueWithoutResponsibleAssignedByInput[]
+  createMany?: Prisma.ImplementationCreateManyResponsibleAssignedByInputEnvelope
+  set?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  disconnect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  delete?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  update?: Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleAssignedByInput | Prisma.ImplementationUpdateWithWhereUniqueWithoutResponsibleAssignedByInput[]
+  updateMany?: Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleAssignedByInput | Prisma.ImplementationUpdateManyWithWhereWithoutResponsibleAssignedByInput[]
+  deleteMany?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+}
+
+export type ImplementationUncheckedUpdateManyWithoutReceivedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutReceivedByInput, Prisma.ImplementationUncheckedCreateWithoutReceivedByInput> | Prisma.ImplementationCreateWithoutReceivedByInput[] | Prisma.ImplementationUncheckedCreateWithoutReceivedByInput[]
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutReceivedByInput | Prisma.ImplementationCreateOrConnectWithoutReceivedByInput[]
+  upsert?: Prisma.ImplementationUpsertWithWhereUniqueWithoutReceivedByInput | Prisma.ImplementationUpsertWithWhereUniqueWithoutReceivedByInput[]
+  createMany?: Prisma.ImplementationCreateManyReceivedByInputEnvelope
+  set?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  disconnect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  delete?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  connect?: Prisma.ImplementationWhereUniqueInput | Prisma.ImplementationWhereUniqueInput[]
+  update?: Prisma.ImplementationUpdateWithWhereUniqueWithoutReceivedByInput | Prisma.ImplementationUpdateWithWhereUniqueWithoutReceivedByInput[]
+  updateMany?: Prisma.ImplementationUpdateManyWithWhereWithoutReceivedByInput | Prisma.ImplementationUpdateManyWithWhereWithoutReceivedByInput[]
+  deleteMany?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
 }
 
 export type ImplementationCreateNestedManyWithoutCompanyInput = {
@@ -937,6 +1259,34 @@ export type EnumImplementationStatusFieldUpdateOperationsInput = {
   set?: $Enums.ImplementationStatus
 }
 
+export type ImplementationCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutDocumentsInput, Prisma.ImplementationUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.ImplementationWhereUniqueInput
+}
+
+export type ImplementationUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutDocumentsInput, Prisma.ImplementationUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.ImplementationUpsertWithoutDocumentsInput
+  connect?: Prisma.ImplementationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImplementationUpdateToOneWithWhereWithoutDocumentsInput, Prisma.ImplementationUpdateWithoutDocumentsInput>, Prisma.ImplementationUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type ImplementationCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutEventsInput, Prisma.ImplementationUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutEventsInput
+  connect?: Prisma.ImplementationWhereUniqueInput
+}
+
+export type ImplementationUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutEventsInput, Prisma.ImplementationUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.ImplementationUpsertWithoutEventsInput
+  connect?: Prisma.ImplementationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImplementationUpdateToOneWithWhereWithoutEventsInput, Prisma.ImplementationUpdateWithoutEventsInput>, Prisma.ImplementationUncheckedUpdateWithoutEventsInput>
+}
+
 export type ImplementationCreateNestedOneWithoutStagesInput = {
   create?: Prisma.XOR<Prisma.ImplementationCreateWithoutStagesInput, Prisma.ImplementationUncheckedCreateWithoutStagesInput>
   connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutStagesInput
@@ -967,13 +1317,18 @@ export type ImplementationUpdateOneWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImplementationUpdateToOneWithWhereWithoutActivitiesInput, Prisma.ImplementationUpdateWithoutActivitiesInput>, Prisma.ImplementationUncheckedUpdateWithoutActivitiesInput>
 }
 
-export type ImplementationCreateWithoutCompanyInput = {
+export type ImplementationCreateWithoutResponsibleUserInput = {
   id?: string
   name: string
   description?: string | null
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -989,21 +1344,34 @@ export type ImplementationCreateWithoutCompanyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
   initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
-export type ImplementationUncheckedCreateWithoutCompanyInput = {
+export type ImplementationUncheckedCreateWithoutResponsibleUserInput = {
   id?: string
   name: string
   description?: string | null
   unitId?: string | null
+  companyId?: string | null
   templateId?: string | null
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1021,6 +1389,352 @@ export type ImplementationUncheckedCreateWithoutCompanyInput = {
   updatedAt?: Date | string
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationCreateOrConnectWithoutResponsibleUserInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput>
+}
+
+export type ImplementationCreateManyResponsibleUserInputEnvelope = {
+  data: Prisma.ImplementationCreateManyResponsibleUserInput | Prisma.ImplementationCreateManyResponsibleUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type ImplementationCreateWithoutResponsibleAssignedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
+  template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
+  stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationUncheckedCreateWithoutResponsibleAssignedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationCreateOrConnectWithoutResponsibleAssignedByInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput>
+}
+
+export type ImplementationCreateManyResponsibleAssignedByInputEnvelope = {
+  data: Prisma.ImplementationCreateManyResponsibleAssignedByInput | Prisma.ImplementationCreateManyResponsibleAssignedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ImplementationCreateWithoutReceivedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
+  template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationUncheckedCreateWithoutReceivedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationCreateOrConnectWithoutReceivedByInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutReceivedByInput, Prisma.ImplementationUncheckedCreateWithoutReceivedByInput>
+}
+
+export type ImplementationCreateManyReceivedByInputEnvelope = {
+  data: Prisma.ImplementationCreateManyReceivedByInput | Prisma.ImplementationCreateManyReceivedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ImplementationUpsertWithWhereUniqueWithoutResponsibleUserInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ImplementationUpdateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedUpdateWithoutResponsibleUserInput>
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleUserInput>
+}
+
+export type ImplementationUpdateWithWhereUniqueWithoutResponsibleUserInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateWithoutResponsibleUserInput, Prisma.ImplementationUncheckedUpdateWithoutResponsibleUserInput>
+}
+
+export type ImplementationUpdateManyWithWhereWithoutResponsibleUserInput = {
+  where: Prisma.ImplementationScalarWhereInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateManyMutationInput, Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleUserInput>
+}
+
+export type ImplementationScalarWhereInput = {
+  AND?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+  OR?: Prisma.ImplementationScalarWhereInput[]
+  NOT?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Implementation"> | string
+  name?: Prisma.StringFilter<"Implementation"> | string
+  description?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  unitId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  companyId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  templateId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  status?: Prisma.EnumImplementationStatusFilter<"Implementation"> | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
+  completedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  originalExpectedCompletionAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  currentExpectedCompletionAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  commercialNotes?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  responsibleUserId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  responsibleAssignedById?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  responsibleAssignedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  receivedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
+  receivedById?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  templateName?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  templateDescription?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  unitName?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  companyTradeName?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressZipCode?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressStreet?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressNumber?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressComplement?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressNeighborhood?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressCity?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  addressState?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  initialProviderId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
+  initialProviderName?: Prisma.StringNullableFilter<"Implementation"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
+}
+
+export type ImplementationUpsertWithWhereUniqueWithoutResponsibleAssignedByInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ImplementationUpdateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedUpdateWithoutResponsibleAssignedByInput>
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedCreateWithoutResponsibleAssignedByInput>
+}
+
+export type ImplementationUpdateWithWhereUniqueWithoutResponsibleAssignedByInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateWithoutResponsibleAssignedByInput, Prisma.ImplementationUncheckedUpdateWithoutResponsibleAssignedByInput>
+}
+
+export type ImplementationUpdateManyWithWhereWithoutResponsibleAssignedByInput = {
+  where: Prisma.ImplementationScalarWhereInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateManyMutationInput, Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByInput>
+}
+
+export type ImplementationUpsertWithWhereUniqueWithoutReceivedByInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ImplementationUpdateWithoutReceivedByInput, Prisma.ImplementationUncheckedUpdateWithoutReceivedByInput>
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutReceivedByInput, Prisma.ImplementationUncheckedCreateWithoutReceivedByInput>
+}
+
+export type ImplementationUpdateWithWhereUniqueWithoutReceivedByInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateWithoutReceivedByInput, Prisma.ImplementationUncheckedUpdateWithoutReceivedByInput>
+}
+
+export type ImplementationUpdateManyWithWhereWithoutReceivedByInput = {
+  where: Prisma.ImplementationScalarWhereInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateManyMutationInput, Prisma.ImplementationUncheckedUpdateManyWithoutReceivedByInput>
+}
+
+export type ImplementationCreateWithoutCompanyInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
+  stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationUncheckedCreateWithoutCompanyInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutCompanyInput = {
@@ -1049,36 +1763,6 @@ export type ImplementationUpdateManyWithWhereWithoutCompanyInput = {
   data: Prisma.XOR<Prisma.ImplementationUpdateManyMutationInput, Prisma.ImplementationUncheckedUpdateManyWithoutCompanyInput>
 }
 
-export type ImplementationScalarWhereInput = {
-  AND?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
-  OR?: Prisma.ImplementationScalarWhereInput[]
-  NOT?: Prisma.ImplementationScalarWhereInput | Prisma.ImplementationScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Implementation"> | string
-  name?: Prisma.StringFilter<"Implementation"> | string
-  description?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  unitId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
-  templateId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
-  status?: Prisma.EnumImplementationStatusFilter<"Implementation"> | $Enums.ImplementationStatus
-  startedAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
-  completedAt?: Prisma.DateTimeNullableFilter<"Implementation"> | Date | string | null
-  templateName?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  templateDescription?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  unitName?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  companyTradeName?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressZipCode?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressStreet?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressNumber?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressComplement?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressNeighborhood?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressCity?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  addressState?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  initialProviderId?: Prisma.UuidNullableFilter<"Implementation"> | string | null
-  initialProviderName?: Prisma.StringNullableFilter<"Implementation"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Implementation"> | Date | string
-}
-
 export type ImplementationCreateWithoutInitialProviderInput = {
   id?: string
   name: string
@@ -1086,6 +1770,11 @@ export type ImplementationCreateWithoutInitialProviderInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1103,8 +1792,13 @@ export type ImplementationCreateWithoutInitialProviderInput = {
   unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
   company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutInitialProviderInput = {
@@ -1117,6 +1811,14 @@ export type ImplementationUncheckedCreateWithoutInitialProviderInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1133,6 +1835,8 @@ export type ImplementationUncheckedCreateWithoutInitialProviderInput = {
   updatedAt?: Date | string
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutInitialProviderInput = {
@@ -1168,6 +1872,11 @@ export type ImplementationCreateWithoutUnitInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1185,8 +1894,13 @@ export type ImplementationCreateWithoutUnitInput = {
   company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
   initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutUnitInput = {
@@ -1198,6 +1912,14 @@ export type ImplementationUncheckedCreateWithoutUnitInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1215,6 +1937,8 @@ export type ImplementationUncheckedCreateWithoutUnitInput = {
   updatedAt?: Date | string
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutUnitInput = {
@@ -1250,6 +1974,11 @@ export type ImplementationCreateWithoutTemplateInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1267,8 +1996,13 @@ export type ImplementationCreateWithoutTemplateInput = {
   unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
   company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutTemplateInput = {
@@ -1280,6 +2014,14 @@ export type ImplementationUncheckedCreateWithoutTemplateInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1297,6 +2039,8 @@ export type ImplementationUncheckedCreateWithoutTemplateInput = {
   updatedAt?: Date | string
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutTemplateInput = {
@@ -1325,13 +2069,18 @@ export type ImplementationUpdateManyWithWhereWithoutTemplateInput = {
   data: Prisma.XOR<Prisma.ImplementationUpdateManyMutationInput, Prisma.ImplementationUncheckedUpdateManyWithoutTemplateInput>
 }
 
-export type ImplementationCreateWithoutStagesInput = {
+export type ImplementationCreateWithoutDocumentsInput = {
   id?: string
   name: string
   description?: string | null
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1350,7 +2099,348 @@ export type ImplementationCreateWithoutStagesInput = {
   company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
   initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
+  stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutDocumentsInput, Prisma.ImplementationUncheckedCreateWithoutDocumentsInput>
+}
+
+export type ImplementationUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.ImplementationUpdateWithoutDocumentsInput, Prisma.ImplementationUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutDocumentsInput, Prisma.ImplementationUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.ImplementationWhereInput
+}
+
+export type ImplementationUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.ImplementationWhereInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateWithoutDocumentsInput, Prisma.ImplementationUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type ImplementationUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
+  template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
+  stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
+  template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
+  stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationUncheckedCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationCreateOrConnectWithoutEventsInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutEventsInput, Prisma.ImplementationUncheckedCreateWithoutEventsInput>
+}
+
+export type ImplementationUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.ImplementationUpdateWithoutEventsInput, Prisma.ImplementationUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutEventsInput, Prisma.ImplementationUncheckedCreateWithoutEventsInput>
+  where?: Prisma.ImplementationWhereInput
+}
+
+export type ImplementationUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.ImplementationWhereInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateWithoutEventsInput, Prisma.ImplementationUncheckedUpdateWithoutEventsInput>
+}
+
+export type ImplementationUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
+  template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
+  stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationCreateWithoutStagesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
+  template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutStagesInput = {
@@ -1363,6 +2453,14 @@ export type ImplementationUncheckedCreateWithoutStagesInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1379,6 +2477,8 @@ export type ImplementationUncheckedCreateWithoutStagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutStagesInput = {
@@ -1404,6 +2504,11 @@ export type ImplementationUpdateWithoutStagesInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1422,7 +2527,12 @@ export type ImplementationUpdateWithoutStagesInput = {
   company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
   template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
   initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutStagesInput = {
@@ -1435,6 +2545,14 @@ export type ImplementationUncheckedUpdateWithoutStagesInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1451,6 +2569,8 @@ export type ImplementationUncheckedUpdateWithoutStagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationCreateWithoutActivitiesInput = {
@@ -1460,6 +2580,11 @@ export type ImplementationCreateWithoutActivitiesInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1478,7 +2603,12 @@ export type ImplementationCreateWithoutActivitiesInput = {
   company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
   template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
   initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutActivitiesInput = {
@@ -1491,6 +2621,14 @@ export type ImplementationUncheckedCreateWithoutActivitiesInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1507,6 +2645,8 @@ export type ImplementationUncheckedCreateWithoutActivitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutActivitiesInput = {
@@ -1532,6 +2672,11 @@ export type ImplementationUpdateWithoutActivitiesInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1550,7 +2695,12 @@ export type ImplementationUpdateWithoutActivitiesInput = {
   company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
   template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
   initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutActivitiesInput = {
@@ -1563,6 +2713,14 @@ export type ImplementationUncheckedUpdateWithoutActivitiesInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1579,6 +2737,440 @@ export type ImplementationUncheckedUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationCreateManyResponsibleUserInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ImplementationCreateManyResponsibleAssignedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ImplementationCreateManyReceivedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ImplementationUpdateWithoutResponsibleUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
+  template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
+  stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateWithoutResponsibleUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateManyWithoutResponsibleUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ImplementationUpdateWithoutResponsibleAssignedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
+  template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
+  stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateWithoutResponsibleAssignedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ImplementationUpdateWithoutReceivedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
+  template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateWithoutReceivedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateManyWithoutReceivedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ImplementationCreateManyCompanyInput = {
@@ -1590,6 +3182,14 @@ export type ImplementationCreateManyCompanyInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1614,6 +3214,11 @@ export type ImplementationUpdateWithoutCompanyInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1631,8 +3236,13 @@ export type ImplementationUpdateWithoutCompanyInput = {
   unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
   template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
   initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutCompanyInput = {
@@ -1644,6 +3254,14 @@ export type ImplementationUncheckedUpdateWithoutCompanyInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1661,6 +3279,8 @@ export type ImplementationUncheckedUpdateWithoutCompanyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutCompanyInput = {
@@ -1672,6 +3292,14 @@ export type ImplementationUncheckedUpdateManyWithoutCompanyInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1699,6 +3327,14 @@ export type ImplementationCreateManyInitialProviderInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1722,6 +3358,11 @@ export type ImplementationUpdateWithoutInitialProviderInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1739,8 +3380,13 @@ export type ImplementationUpdateWithoutInitialProviderInput = {
   unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
   company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
   template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutInitialProviderInput = {
@@ -1753,6 +3399,14 @@ export type ImplementationUncheckedUpdateWithoutInitialProviderInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1769,6 +3423,8 @@ export type ImplementationUncheckedUpdateWithoutInitialProviderInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutInitialProviderInput = {
@@ -1781,6 +3437,14 @@ export type ImplementationUncheckedUpdateManyWithoutInitialProviderInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1806,6 +3470,14 @@ export type ImplementationCreateManyUnitInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1830,6 +3502,11 @@ export type ImplementationUpdateWithoutUnitInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1847,8 +3524,13 @@ export type ImplementationUpdateWithoutUnitInput = {
   company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
   template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
   initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutUnitInput = {
@@ -1860,6 +3542,14 @@ export type ImplementationUncheckedUpdateWithoutUnitInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1877,6 +3567,8 @@ export type ImplementationUncheckedUpdateWithoutUnitInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutUnitInput = {
@@ -1888,6 +3580,14 @@ export type ImplementationUncheckedUpdateManyWithoutUnitInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1914,6 +3614,14 @@ export type ImplementationCreateManyTemplateInput = {
   status?: $Enums.ImplementationStatus
   startedAt?: Date | string
   completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
   templateName?: string | null
   templateDescription?: string | null
   unitName?: string | null
@@ -1938,6 +3646,11 @@ export type ImplementationUpdateWithoutTemplateInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1955,8 +3668,13 @@ export type ImplementationUpdateWithoutTemplateInput = {
   unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
   company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
   initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutTemplateInput = {
@@ -1968,6 +3686,14 @@ export type ImplementationUncheckedUpdateWithoutTemplateInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1985,6 +3711,8 @@ export type ImplementationUncheckedUpdateWithoutTemplateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutTemplateInput = {
@@ -1996,6 +3724,14 @@ export type ImplementationUncheckedUpdateManyWithoutTemplateInput = {
   status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2021,11 +3757,15 @@ export type ImplementationUncheckedUpdateManyWithoutTemplateInput = {
 export type ImplementationCountOutputType = {
   stages: number
   activities: number
+  documents: number
+  events: number
 }
 
 export type ImplementationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stages?: boolean | ImplementationCountOutputTypeCountStagesArgs
   activities?: boolean | ImplementationCountOutputTypeCountActivitiesArgs
+  documents?: boolean | ImplementationCountOutputTypeCountDocumentsArgs
+  events?: boolean | ImplementationCountOutputTypeCountEventsArgs
 }
 
 /**
@@ -2052,6 +3792,20 @@ export type ImplementationCountOutputTypeCountActivitiesArgs<ExtArgs extends run
   where?: Prisma.ActivityWhereInput
 }
 
+/**
+ * ImplementationCountOutputType without action
+ */
+export type ImplementationCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImplementationDocumentWhereInput
+}
+
+/**
+ * ImplementationCountOutputType without action
+ */
+export type ImplementationCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImplementationEventWhereInput
+}
+
 
 export type ImplementationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2063,6 +3817,14 @@ export type ImplementationSelect<ExtArgs extends runtime.Types.Extensions.Intern
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  originalExpectedCompletionAt?: boolean
+  currentExpectedCompletionAt?: boolean
+  commercialNotes?: boolean
+  responsibleUserId?: boolean
+  responsibleAssignedById?: boolean
+  responsibleAssignedAt?: boolean
+  receivedAt?: boolean
+  receivedById?: boolean
   templateName?: boolean
   templateDescription?: boolean
   unitName?: boolean
@@ -2082,8 +3844,13 @@ export type ImplementationSelect<ExtArgs extends runtime.Types.Extensions.Intern
   company?: boolean | Prisma.Implementation$companyArgs<ExtArgs>
   template?: boolean | Prisma.Implementation$templateArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Implementation$initialProviderArgs<ExtArgs>
+  responsibleUser?: boolean | Prisma.Implementation$responsibleUserArgs<ExtArgs>
+  responsibleAssignedBy?: boolean | Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>
+  receivedBy?: boolean | Prisma.Implementation$receivedByArgs<ExtArgs>
   stages?: boolean | Prisma.Implementation$stagesArgs<ExtArgs>
   activities?: boolean | Prisma.Implementation$activitiesArgs<ExtArgs>
+  documents?: boolean | Prisma.Implementation$documentsArgs<ExtArgs>
+  events?: boolean | Prisma.Implementation$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.ImplementationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["implementation"]>
 
@@ -2097,6 +3864,14 @@ export type ImplementationSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  originalExpectedCompletionAt?: boolean
+  currentExpectedCompletionAt?: boolean
+  commercialNotes?: boolean
+  responsibleUserId?: boolean
+  responsibleAssignedById?: boolean
+  responsibleAssignedAt?: boolean
+  receivedAt?: boolean
+  receivedById?: boolean
   templateName?: boolean
   templateDescription?: boolean
   unitName?: boolean
@@ -2116,6 +3891,9 @@ export type ImplementationSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   company?: boolean | Prisma.Implementation$companyArgs<ExtArgs>
   template?: boolean | Prisma.Implementation$templateArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Implementation$initialProviderArgs<ExtArgs>
+  responsibleUser?: boolean | Prisma.Implementation$responsibleUserArgs<ExtArgs>
+  responsibleAssignedBy?: boolean | Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>
+  receivedBy?: boolean | Prisma.Implementation$receivedByArgs<ExtArgs>
 }, ExtArgs["result"]["implementation"]>
 
 export type ImplementationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2128,6 +3906,14 @@ export type ImplementationSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  originalExpectedCompletionAt?: boolean
+  currentExpectedCompletionAt?: boolean
+  commercialNotes?: boolean
+  responsibleUserId?: boolean
+  responsibleAssignedById?: boolean
+  responsibleAssignedAt?: boolean
+  receivedAt?: boolean
+  receivedById?: boolean
   templateName?: boolean
   templateDescription?: boolean
   unitName?: boolean
@@ -2147,6 +3933,9 @@ export type ImplementationSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   company?: boolean | Prisma.Implementation$companyArgs<ExtArgs>
   template?: boolean | Prisma.Implementation$templateArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Implementation$initialProviderArgs<ExtArgs>
+  responsibleUser?: boolean | Prisma.Implementation$responsibleUserArgs<ExtArgs>
+  responsibleAssignedBy?: boolean | Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>
+  receivedBy?: boolean | Prisma.Implementation$receivedByArgs<ExtArgs>
 }, ExtArgs["result"]["implementation"]>
 
 export type ImplementationSelectScalar = {
@@ -2159,6 +3948,14 @@ export type ImplementationSelectScalar = {
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  originalExpectedCompletionAt?: boolean
+  currentExpectedCompletionAt?: boolean
+  commercialNotes?: boolean
+  responsibleUserId?: boolean
+  responsibleAssignedById?: boolean
+  responsibleAssignedAt?: boolean
+  receivedAt?: boolean
+  receivedById?: boolean
   templateName?: boolean
   templateDescription?: boolean
   unitName?: boolean
@@ -2176,14 +3973,19 @@ export type ImplementationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ImplementationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "unitId" | "companyId" | "templateId" | "status" | "startedAt" | "completedAt" | "templateName" | "templateDescription" | "unitName" | "companyTradeName" | "addressZipCode" | "addressStreet" | "addressNumber" | "addressComplement" | "addressNeighborhood" | "addressCity" | "addressState" | "initialProviderId" | "initialProviderName" | "createdAt" | "updatedAt", ExtArgs["result"]["implementation"]>
+export type ImplementationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "unitId" | "companyId" | "templateId" | "status" | "startedAt" | "completedAt" | "originalExpectedCompletionAt" | "currentExpectedCompletionAt" | "commercialNotes" | "responsibleUserId" | "responsibleAssignedById" | "responsibleAssignedAt" | "receivedAt" | "receivedById" | "templateName" | "templateDescription" | "unitName" | "companyTradeName" | "addressZipCode" | "addressStreet" | "addressNumber" | "addressComplement" | "addressNeighborhood" | "addressCity" | "addressState" | "initialProviderId" | "initialProviderName" | "createdAt" | "updatedAt", ExtArgs["result"]["implementation"]>
 export type ImplementationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   unit?: boolean | Prisma.Implementation$unitArgs<ExtArgs>
   company?: boolean | Prisma.Implementation$companyArgs<ExtArgs>
   template?: boolean | Prisma.Implementation$templateArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Implementation$initialProviderArgs<ExtArgs>
+  responsibleUser?: boolean | Prisma.Implementation$responsibleUserArgs<ExtArgs>
+  responsibleAssignedBy?: boolean | Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>
+  receivedBy?: boolean | Prisma.Implementation$receivedByArgs<ExtArgs>
   stages?: boolean | Prisma.Implementation$stagesArgs<ExtArgs>
   activities?: boolean | Prisma.Implementation$activitiesArgs<ExtArgs>
+  documents?: boolean | Prisma.Implementation$documentsArgs<ExtArgs>
+  events?: boolean | Prisma.Implementation$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.ImplementationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ImplementationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2191,12 +3993,18 @@ export type ImplementationIncludeCreateManyAndReturn<ExtArgs extends runtime.Typ
   company?: boolean | Prisma.Implementation$companyArgs<ExtArgs>
   template?: boolean | Prisma.Implementation$templateArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Implementation$initialProviderArgs<ExtArgs>
+  responsibleUser?: boolean | Prisma.Implementation$responsibleUserArgs<ExtArgs>
+  responsibleAssignedBy?: boolean | Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>
+  receivedBy?: boolean | Prisma.Implementation$receivedByArgs<ExtArgs>
 }
 export type ImplementationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   unit?: boolean | Prisma.Implementation$unitArgs<ExtArgs>
   company?: boolean | Prisma.Implementation$companyArgs<ExtArgs>
   template?: boolean | Prisma.Implementation$templateArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Implementation$initialProviderArgs<ExtArgs>
+  responsibleUser?: boolean | Prisma.Implementation$responsibleUserArgs<ExtArgs>
+  responsibleAssignedBy?: boolean | Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>
+  receivedBy?: boolean | Prisma.Implementation$receivedByArgs<ExtArgs>
 }
 
 export type $ImplementationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2206,8 +4014,13 @@ export type $ImplementationPayload<ExtArgs extends runtime.Types.Extensions.Inte
     company: Prisma.$CompanyPayload<ExtArgs> | null
     template: Prisma.$TemplatePayload<ExtArgs> | null
     initialProvider: Prisma.$ProviderPayload<ExtArgs> | null
+    responsibleUser: Prisma.$UserPayload<ExtArgs> | null
+    responsibleAssignedBy: Prisma.$UserPayload<ExtArgs> | null
+    receivedBy: Prisma.$UserPayload<ExtArgs> | null
     stages: Prisma.$ImplementationStagePayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
+    documents: Prisma.$ImplementationDocumentPayload<ExtArgs>[]
+    events: Prisma.$ImplementationEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2219,6 +4032,14 @@ export type $ImplementationPayload<ExtArgs extends runtime.Types.Extensions.Inte
     status: $Enums.ImplementationStatus
     startedAt: Date
     completedAt: Date | null
+    originalExpectedCompletionAt: Date | null
+    currentExpectedCompletionAt: Date | null
+    commercialNotes: string | null
+    responsibleUserId: string | null
+    responsibleAssignedById: string | null
+    responsibleAssignedAt: Date | null
+    receivedAt: Date | null
+    receivedById: string | null
     templateName: string | null
     templateDescription: string | null
     unitName: string | null
@@ -2632,8 +4453,13 @@ export interface Prisma__ImplementationClient<T, Null = never, ExtArgs extends r
   company<T extends Prisma.Implementation$companyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$companyArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   template<T extends Prisma.Implementation$templateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$templateArgs<ExtArgs>>): Prisma.Prisma__TemplateClient<runtime.Types.Result.GetResult<Prisma.$TemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   initialProvider<T extends Prisma.Implementation$initialProviderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$initialProviderArgs<ExtArgs>>): Prisma.Prisma__ProviderClient<runtime.Types.Result.GetResult<Prisma.$ProviderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  responsibleUser<T extends Prisma.Implementation$responsibleUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$responsibleUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  responsibleAssignedBy<T extends Prisma.Implementation$responsibleAssignedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$responsibleAssignedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  receivedBy<T extends Prisma.Implementation$receivedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$receivedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stages<T extends Prisma.Implementation$stagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$stagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationStagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Implementation$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.Implementation$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Implementation$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2672,6 +4498,14 @@ export interface ImplementationFieldRefs {
   readonly status: Prisma.FieldRef<"Implementation", 'ImplementationStatus'>
   readonly startedAt: Prisma.FieldRef<"Implementation", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"Implementation", 'DateTime'>
+  readonly originalExpectedCompletionAt: Prisma.FieldRef<"Implementation", 'DateTime'>
+  readonly currentExpectedCompletionAt: Prisma.FieldRef<"Implementation", 'DateTime'>
+  readonly commercialNotes: Prisma.FieldRef<"Implementation", 'String'>
+  readonly responsibleUserId: Prisma.FieldRef<"Implementation", 'String'>
+  readonly responsibleAssignedById: Prisma.FieldRef<"Implementation", 'String'>
+  readonly responsibleAssignedAt: Prisma.FieldRef<"Implementation", 'DateTime'>
+  readonly receivedAt: Prisma.FieldRef<"Implementation", 'DateTime'>
+  readonly receivedById: Prisma.FieldRef<"Implementation", 'String'>
   readonly templateName: Prisma.FieldRef<"Implementation", 'String'>
   readonly templateDescription: Prisma.FieldRef<"Implementation", 'String'>
   readonly unitName: Prisma.FieldRef<"Implementation", 'String'>
@@ -3164,6 +4998,63 @@ export type Implementation$initialProviderArgs<ExtArgs extends runtime.Types.Ext
 }
 
 /**
+ * Implementation.responsibleUser
+ */
+export type Implementation$responsibleUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Implementation.responsibleAssignedBy
+ */
+export type Implementation$responsibleAssignedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Implementation.receivedBy
+ */
+export type Implementation$receivedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * Implementation.stages
  */
 export type Implementation$stagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3209,6 +5100,54 @@ export type Implementation$activitiesArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ActivityScalarFieldEnum | Prisma.ActivityScalarFieldEnum[]
+}
+
+/**
+ * Implementation.documents
+ */
+export type Implementation$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImplementationDocument
+   */
+  select?: Prisma.ImplementationDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImplementationDocument
+   */
+  omit?: Prisma.ImplementationDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImplementationDocumentInclude<ExtArgs> | null
+  where?: Prisma.ImplementationDocumentWhereInput
+  orderBy?: Prisma.ImplementationDocumentOrderByWithRelationInput | Prisma.ImplementationDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ImplementationDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImplementationDocumentScalarFieldEnum | Prisma.ImplementationDocumentScalarFieldEnum[]
+}
+
+/**
+ * Implementation.events
+ */
+export type Implementation$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImplementationEvent
+   */
+  select?: Prisma.ImplementationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImplementationEvent
+   */
+  omit?: Prisma.ImplementationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImplementationEventInclude<ExtArgs> | null
+  where?: Prisma.ImplementationEventWhereInput
+  orderBy?: Prisma.ImplementationEventOrderByWithRelationInput | Prisma.ImplementationEventOrderByWithRelationInput[]
+  cursor?: Prisma.ImplementationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImplementationEventScalarFieldEnum | Prisma.ImplementationEventScalarFieldEnum[]
 }
 
 /**

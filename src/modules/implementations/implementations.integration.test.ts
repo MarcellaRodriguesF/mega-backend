@@ -5,11 +5,13 @@ import { prisma } from "../../database/prisma.js";
 import { PERMISSIONS } from "../authorization/authorization.permissions.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import { ActivitiesService } from "../activities/activities.service.js";
+import { ScheduleImportService } from "../activities/schedule-import.service.js";
 import { ImplementationsService } from "./implementations.service.js";
 
 const suffix = `${Date.now()}`;
 const implementations = new ImplementationsService();
 const activities = new ActivitiesService();
+const scheduleImport = new ScheduleImportService();
 
 const ids = {
   companyId: "",
@@ -46,7 +48,9 @@ async function grant(profileId: string, codes: string[]) {
       create: {
         code,
         name: code,
-        module: code.startsWith("IMPLEMENTATIONS") ? "IMPLEMENTATIONS" : "ACTIVITIES",
+        module: code.startsWith("IMPLEMENTATIONS")
+          ? "IMPLEMENTATIONS"
+          : "ACTIVITIES",
       },
     });
     await prisma.profilePermission.upsert({
@@ -89,7 +93,9 @@ before(async () => {
     data: { tradeName: `Outro ${suffix}` },
   });
   ids.otherCompanyId = other.id;
-  const provider = await prisma.provider.create({ data: { name: `Provedor ${suffix}` } });
+  const provider = await prisma.provider.create({
+    data: { name: `Provedor ${suffix}` },
+  });
   ids.providerId = provider.id;
   const unit = await prisma.unit.create({
     data: {
@@ -112,14 +118,24 @@ before(async () => {
   });
   ids.connectivityId = connectivity.id;
   const bare = await prisma.unit.create({
-    data: { companyId: company.id, name: `Sem provedor ${suffix}`, type: "USINA" },
+    data: {
+      companyId: company.id,
+      name: `Sem provedor ${suffix}`,
+      type: "USINA",
+    },
   });
   ids.unitWithoutProviderId = bare.id;
   const form = await prisma.formTemplate.create({
     data: {
       name: `Form ${suffix}`,
       fields: {
-        create: { key: "tecnologia", label: "Tecnologia original", type: "TEXT", isRequired: true, order: 0 },
+        create: {
+          key: "tecnologia",
+          label: "Tecnologia original",
+          type: "TEXT",
+          isRequired: true,
+          order: 0,
+        },
       },
     },
   });
@@ -138,8 +154,18 @@ before(async () => {
               order: 0,
               requirements: {
                 create: [
-                  { type: "FORM", isRequired: true, order: 0, formTemplateId: form.id },
-                  { type: "EVIDENCE", isRequired: true, order: 1, evidenceTypes: { create: { type: "PHOTO" } } },
+                  {
+                    type: "FORM",
+                    isRequired: true,
+                    order: 0,
+                    formTemplateId: form.id,
+                  },
+                  {
+                    type: "EVIDENCE",
+                    isRequired: true,
+                    order: 1,
+                    evidenceTypes: { create: { type: "PHOTO" } },
+                  },
                 ],
               },
             },
@@ -153,7 +179,13 @@ before(async () => {
     data: {
       name: `Rascunho ${suffix}`,
       status: "DRAFT",
-      stages: { create: { name: "Etapa", order: 0, activities: { create: { name: "Atividade", order: 0 } } } },
+      stages: {
+        create: {
+          name: "Etapa",
+          order: 0,
+          activities: { create: { name: "Atividade", order: 0 } },
+        },
+      },
     },
   });
   ids.draftId = draft.id;
@@ -161,7 +193,13 @@ before(async () => {
     data: {
       name: `Arquivado ${suffix}`,
       status: "ARCHIVED",
-      stages: { create: { name: "Etapa", order: 0, activities: { create: { name: "Atividade", order: 0 } } } },
+      stages: {
+        create: {
+          name: "Etapa",
+          order: 0,
+          activities: { create: { name: "Atividade", order: 0 } },
+        },
+      },
     },
   });
   ids.archivedId = archived.id;
@@ -182,6 +220,13 @@ after(async () => {
       { unitId: { in: [ids.unitId, ids.unitWithoutProviderId] } },
     ],
   };
+  await quiet(() =>
+    prisma.activityDependency.deleteMany({
+      where: {
+        OR: [{ predecessor: activityFilter }, { successor: activityFilter }],
+      },
+    }),
+  );
   await quiet(() => prisma.activity.deleteMany({ where: activityFilter }));
   for (const id of ids.implementationIds) {
     await quiet(() => prisma.implementation.delete({ where: { id } }));
@@ -190,17 +235,26 @@ after(async () => {
   await quiet(() => prisma.template.delete({ where: { id: ids.draftId } }));
   await quiet(() => prisma.template.delete({ where: { id: ids.archivedId } }));
   await quiet(() => prisma.formTemplate.delete({ where: { id: ids.formId } }));
-  await quiet(() => prisma.unitConnectivity.delete({ where: { id: ids.connectivityId } }));
+  await quiet(() =>
+    prisma.unitConnectivity.delete({ where: { id: ids.connectivityId } }),
+  );
   await quiet(() => prisma.unit.delete({ where: { id: ids.unitId } }));
-  await quiet(() => prisma.unit.delete({ where: { id: ids.unitWithoutProviderId } }));
+  await quiet(() =>
+    prisma.unit.delete({ where: { id: ids.unitWithoutProviderId } }),
+  );
   await quiet(() => prisma.provider.delete({ where: { id: ids.providerId } }));
-  for (const id of ids.userIds) await quiet(() => prisma.user.delete({ where: { id } }));
+  for (const id of ids.userIds)
+    await quiet(() => prisma.user.delete({ where: { id } }));
   for (const id of ids.profileIds) {
-    await quiet(() => prisma.profilePermission.deleteMany({ where: { accessProfileId: id } }));
+    await quiet(() =>
+      prisma.profilePermission.deleteMany({ where: { accessProfileId: id } }),
+    );
     await quiet(() => prisma.accessProfile.delete({ where: { id } }));
   }
   await quiet(() => prisma.company.delete({ where: { id: ids.companyId } }));
-  await quiet(() => prisma.company.delete({ where: { id: ids.otherCompanyId } }));
+  await quiet(() =>
+    prisma.company.delete({ where: { id: ids.otherCompanyId } }),
+  );
   await prisma.$disconnect();
 });
 
@@ -215,9 +269,15 @@ describe("implantações opcionais", () => {
     });
     ids.implementationIds.push(created.id);
     assert.equal(created.captured.companyId, ids.companyId);
-    assert.equal(created.unit?.activeConnectivity?.provider?.id, ids.providerId);
+    assert.equal(
+      created.unit?.activeConnectivity?.provider?.id,
+      ids.providerId,
+    );
     assert.equal(created.stages[0]?.name, "Instalação original");
-    assert.equal(created.stages[0]?.activities[0]?.formSnapshots[0]?.fields[0]?.label, "Tecnologia original");
+    assert.equal(
+      created.stages[0]?.activities[0]?.formSnapshots[0]?.fields[0]?.label,
+      "Tecnologia original",
+    );
     assert.equal(created.directActivities.length, 0);
 
     await prisma.template.update({
@@ -231,7 +291,9 @@ describe("implantações opcionais", () => {
     const reloaded = await implementations.findById(created.id);
     assert.equal(reloaded.template?.name, `Template ${suffix}`);
     assert.equal(reloaded.stages[0]?.name, "Instalação original");
-    const connectivity = await prisma.unitConnectivity.findUnique({ where: { id: ids.connectivityId } });
+    const connectivity = await prisma.unitConnectivity.findUnique({
+      where: { id: ids.connectivityId },
+    });
     assert.equal(connectivity?.publicIp, "203.0.113.10");
     assert.equal(connectivity?.wanIp, "198.51.100.4");
   });
@@ -246,7 +308,8 @@ describe("implantações opcionais", () => {
           companyId: null,
           unitId: null,
         }),
-      (error: unknown) => error instanceof ApiError && error.code === "TEMPLATE_NOT_PUBLISHED",
+      (error: unknown) =>
+        error instanceof ApiError && error.code === "TEMPLATE_NOT_PUBLISHED",
     );
     await assert.rejects(
       () =>
@@ -257,7 +320,8 @@ describe("implantações opcionais", () => {
           companyId: null,
           unitId: null,
         }),
-      (error: unknown) => error instanceof ApiError && error.code === "TEMPLATE_NOT_PUBLISHED",
+      (error: unknown) =>
+        error instanceof ApiError && error.code === "TEMPLATE_NOT_PUBLISHED",
     );
   });
 
@@ -304,7 +368,8 @@ describe("implantações opcionais", () => {
           companyId: ids.otherCompanyId,
           unitId: ids.unitId,
         }),
-      (error: unknown) => error instanceof ApiError && error.code === "UNIT_COMPANY_MISMATCH",
+      (error: unknown) =>
+        error instanceof ApiError && error.code === "UNIT_COMPANY_MISMATCH",
     );
   });
 });
@@ -354,10 +419,24 @@ describe("atividades operacionais", () => {
       unitId: ids.unitId,
     });
     ids.implementationIds.push(implementation.id);
-    const stage = await implementations.createStage(implementation.id, {
-      name: "Visita",
-      description: null,
-    });
+    await implementations.assignResponsible(
+      implementation.id,
+      actors.operacao!.id,
+      actors.gestor!.id,
+    );
+    await implementations.confirmReceipt(
+      implementation.id,
+      actors.operacao!.id,
+      false,
+    );
+    const stage = await implementations.createStage(
+      implementation.id,
+      {
+        name: "Visita",
+        description: null,
+      },
+      actors["operacao"]!.id,
+    );
     const direct = await activities.create({
       name: `Direta ${suffix}`,
       description: null,
@@ -390,13 +469,24 @@ describe("atividades operacionais", () => {
         name: "Formulário da atividade",
         status: "ACTIVE",
         fields: {
-          create: { key: "obs", label: "Observação", type: "TEXT", isRequired: false, order: 0 },
+          create: {
+            key: "obs",
+            label: "Observação",
+            type: "TEXT",
+            isRequired: false,
+            order: 0,
+          },
         },
       },
       include: { fields: true },
     });
     const requirement = await prisma.implementationRequirement.create({
-      data: { activityId: loose.id, type: "EVIDENCE", isRequired: false, order: 0 },
+      data: {
+        activityId: loose.id,
+        type: "EVIDENCE",
+        isRequired: false,
+        order: 0,
+      },
     });
     const evidence = await prisma.activityEvidence.create({
       data: {
@@ -414,8 +504,14 @@ describe("atividades operacionais", () => {
         valueText: "valor original",
       },
     });
-    await activities.assign(loose.id, { userId: actors.executor!.id, role: "EXECUTOR" });
-    await activities.assign(loose.id, { userId: actors.supervisor!.id, role: "SUPERVISOR" });
+    await activities.assign(actors.gestor!, loose.id, {
+      userId: actors.executor!.id,
+      role: "EXECUTOR",
+    });
+    await activities.assign(actors.gestor!, loose.id, {
+      userId: actors.supervisor!.id,
+      role: "SUPERVISOR",
+    });
 
     const linked = await activities.place(actors.operacao!, loose.id, {
       implementationId: implementation.id,
@@ -430,16 +526,27 @@ describe("atividades operacionais", () => {
     assert.equal(linked.assignments.length, 2);
     assert.equal(linked.formSnapshots[0]?.id, snapshot.id);
     assert.equal(linked.evidences[0]?.id, evidence.id);
-    assert.equal(linked.formSnapshots[0]?.fields[0]?.responses[0]?.id, response.id);
-    assert.equal(linked.formSnapshots[0]?.fields[0]?.responses[0]?.valueText, "valor original");
+    assert.equal(
+      linked.formSnapshots[0]?.fields[0]?.responses[0]?.id,
+      response.id,
+    );
+    assert.equal(
+      linked.formSnapshots[0]?.fields[0]?.responses[0]?.valueText,
+      "valor original",
+    );
     assert.equal(linked.placements.length, 1);
 
     const detail = await implementations.findById(implementation.id);
     const idsInImplementation = [
       ...detail.directActivities.map((item) => item.id),
-      ...detail.stages.flatMap((item) => item.activities.map((activity) => activity.id)),
+      ...detail.stages.flatMap((item) =>
+        item.activities.map((activity) => activity.id),
+      ),
     ];
-    assert.equal(idsInImplementation.filter((item) => item === loose.id).length, 1);
+    assert.equal(
+      idsInImplementation.filter((item) => item === loose.id).length,
+      1,
+    );
     assert.ok(idsInImplementation.includes(direct.id));
     assert.ok(idsInImplementation.includes(inside.id));
 
@@ -451,6 +558,12 @@ describe("atividades operacionais", () => {
       unitId: null,
     });
     ids.implementationIds.push(other.id);
+    await implementations.assignResponsible(
+      other.id,
+      actors.operacao!.id,
+      actors.gestor!.id,
+    );
+    await implementations.confirmReceipt(other.id, actors.operacao!.id, false);
     await assert.rejects(
       () =>
         activities.place(actors.operacao!, loose.id, {
@@ -459,7 +572,8 @@ describe("atividades operacionais", () => {
           acknowledgeCompleted: false,
           reason: null,
         }),
-      (error: unknown) => error instanceof ApiError && error.code === "ACTIVITY_ALREADY_LINKED",
+      (error: unknown) =>
+        error instanceof ApiError && error.code === "ACTIVITY_ALREADY_LINKED",
     );
 
     await assert.rejects(
@@ -472,7 +586,9 @@ describe("atividades operacionais", () => {
           implementationId: other.id,
           stageId: stage.id,
         }),
-      (error: unknown) => error instanceof ApiError && error.code === "STAGE_IMPLEMENTATION_MISMATCH",
+      (error: unknown) =>
+        error instanceof ApiError &&
+        error.code === "STAGE_IMPLEMENTATION_MISMATCH",
     );
   });
 
@@ -486,7 +602,10 @@ describe("atividades operacionais", () => {
       stageId: null,
     });
     ids.activityIds.push(activity.id);
-    await activities.assign(activity.id, { userId: actors.supervisor!.id, role: "SUPERVISOR" });
+    await activities.assign(actors.gestor!, activity.id, {
+      userId: actors.supervisor!.id,
+      role: "SUPERVISOR",
+    });
     await activities.complete(actors.supervisor!, activity.id);
     const implementation = await implementations.create({
       name: `Destino ${suffix}`,
@@ -496,6 +615,16 @@ describe("atividades operacionais", () => {
       unitId: null,
     });
     ids.implementationIds.push(implementation.id);
+    await implementations.assignResponsible(
+      implementation.id,
+      actors.operacao!.id,
+      actors.gestor!.id,
+    );
+    await implementations.confirmReceipt(
+      implementation.id,
+      actors.operacao!.id,
+      false,
+    );
     await assert.rejects(
       () =>
         activities.place(actors.operacao!, activity.id, {
@@ -531,16 +660,36 @@ describe("responsáveis e permissões", () => {
       stageId: null,
     });
     ids.activityIds.push(activity.id);
-    await activities.assign(activity.id, { userId: actors.supervisor!.id, role: "SUPERVISOR" });
-    await activities.assign(activity.id, { userId: actors.supervisor!.id, role: "EXECUTOR" });
-    await activities.assign(activity.id, { userId: actors.executor!.id, role: "EXECUTOR" });
+    await activities.assign(actors.gestor!, activity.id, {
+      userId: actors.supervisor!.id,
+      role: "SUPERVISOR",
+    });
+    await activities.assign(actors.gestor!, activity.id, {
+      userId: actors.supervisor!.id,
+      role: "EXECUTOR",
+    });
+    await activities.assign(actors.gestor!, activity.id, {
+      userId: actors.executor!.id,
+      role: "EXECUTOR",
+    });
     await assert.rejects(
-      () => activities.assign(activity.id, { userId: actors.gestor!.id, role: "SUPERVISOR" }),
-      (error: unknown) => error instanceof ApiError && error.code === "SUPERVISOR_ALREADY_ASSIGNED",
+      () =>
+        activities.assign(actors.gestor!, activity.id, {
+          userId: actors.gestor!.id,
+          role: "SUPERVISOR",
+        }),
+      (error: unknown) =>
+        error instanceof ApiError &&
+        error.code === "SUPERVISOR_ALREADY_ASSIGNED",
     );
     await assert.rejects(
-      () => activities.assign(activity.id, { userId: actors.executor!.id, role: "EXECUTOR" }),
-      (error: unknown) => error instanceof ApiError && error.code === "ASSIGNMENT_DUPLICATE",
+      () =>
+        activities.assign(actors.gestor!, activity.id, {
+          userId: actors.executor!.id,
+          role: "EXECUTOR",
+        }),
+      (error: unknown) =>
+        error instanceof ApiError && error.code === "ASSIGNMENT_DUPLICATE",
     );
   });
 
@@ -557,18 +706,31 @@ describe("responsáveis e permissões", () => {
 
     await assert.rejects(
       () => activities.start(actors.executor!, activity.id),
-      (error: unknown) => error instanceof ApiError && error.code === "ACTIVITY_EXECUTE_FORBIDDEN",
+      (error: unknown) =>
+        error instanceof ApiError &&
+        error.code === "ACTIVITY_EXECUTE_FORBIDDEN",
     );
     await assert.rejects(
       () => activities.complete(actors.supervisor!, activity.id),
-      (error: unknown) => error instanceof ApiError && error.code === "ACTIVITY_COMPLETE_FORBIDDEN",
+      (error: unknown) =>
+        error instanceof ApiError &&
+        error.code === "ACTIVITY_COMPLETE_FORBIDDEN",
     );
 
-    await activities.assign(activity.id, { userId: actors.executor!.id, role: "EXECUTOR" });
-    await activities.assign(activity.id, { userId: actors.supervisor!.id, role: "SUPERVISOR" });
+    await activities.assign(actors.gestor!, activity.id, {
+      userId: actors.executor!.id,
+      role: "EXECUTOR",
+    });
+    await activities.assign(actors.gestor!, activity.id, {
+      userId: actors.supervisor!.id,
+      role: "SUPERVISOR",
+    });
     const started = await activities.start(actors.executor!, activity.id);
     assert.equal(started.status, "IN_PROGRESS");
-    const completed = await activities.complete(actors.supervisor!, activity.id);
+    const completed = await activities.complete(
+      actors.supervisor!,
+      activity.id,
+    );
     assert.equal(completed.status, "COMPLETED");
 
     const managed = await activities.create({
@@ -594,5 +756,156 @@ describe("responsáveis e permissões", () => {
     const done = await activities.start(actors.operacao!, byFullProfile.id);
     assert.equal(done.status, "IN_PROGRESS");
     assert.equal(actors.operacao!.accessProfileId.length > 0, true);
+  });
+});
+
+describe("schedule import transaction", () => {
+  it("previews dependencies and writes a validated schedule", async () => {
+    const implementation = await implementations.create({
+      name: `Import ${suffix}`,
+      description: null,
+      templateId: null,
+      companyId: ids.companyId,
+      unitId: null,
+      originalExpectedCompletionAt: null,
+      commercialNotes: null,
+    });
+    ids.implementationIds.push(implementation.id);
+    await implementations.assignResponsible(
+      implementation.id,
+      actors.operacao!.id,
+      actors.gestor!.id,
+    );
+    await implementations.confirmReceipt(
+      implementation.id,
+      actors.operacao!.id,
+      false,
+    );
+    const rows = [
+      {
+        key: "A",
+        name: "Initial step",
+        description: null,
+        stageName: "Implementation",
+        stageStartAt: "2026-01-01",
+        stageEndAt: "2026-01-07",
+        startAt: "2026-01-01",
+        endAt: "2026-01-03",
+        predecessors: [],
+        executorEmails: [`executor.${suffix}@mega.local`],
+        supervisorEmail: `supervisor.${suffix}@mega.local`,
+      },
+      {
+        key: "B",
+        name: "Validation",
+        description: null,
+        stageName: "Implementation",
+        stageStartAt: "2026-01-01",
+        stageEndAt: "2026-01-07",
+        startAt: "2026-01-04",
+        endAt: "2026-01-07",
+        predecessors: ["A"],
+        executorEmails: [],
+        supervisorEmail: null,
+      },
+    ];
+    const invalid = await scheduleImport.preview(implementation.id, {
+      rows: [rows[0]!, { ...rows[1]!, predecessors: ["missing"] }],
+    });
+    assert.equal(invalid.valid, false);
+    assert.equal(
+      await prisma.activity.count({
+        where: { implementationId: implementation.id },
+      }),
+      0,
+    );
+    assert.equal(
+      (await scheduleImport.preview(implementation.id, { rows })).valid,
+      true,
+    );
+    assert.deepEqual(
+      await scheduleImport.import(actors.gestor!.id, implementation.id, {
+        rows,
+      }),
+      { activitiesCreated: 2, stagesCreated: 1 },
+    );
+    const imported = await prisma.activity.findMany({
+      where: { implementationId: implementation.id },
+      include: { predecessors: true, assignments: true },
+    });
+    assert.equal(imported.length, 2);
+    assert.equal(
+      imported.find((item) => item.name === "Validation")?.predecessors.length,
+      1,
+    );
+    assert.equal(
+      imported.find((item) => item.name === "Initial step")?.assignments.length,
+      2,
+    );
+  });
+
+  it("rejects cyclic imports without writing partial rows", async () => {
+    const implementation = await implementations.create({
+      name: `Cycle ${suffix}`,
+      description: null,
+      templateId: null,
+      companyId: null,
+      unitId: null,
+      originalExpectedCompletionAt: null,
+      commercialNotes: null,
+    });
+    ids.implementationIds.push(implementation.id);
+    await implementations.assignResponsible(
+      implementation.id,
+      actors.operacao!.id,
+      actors.gestor!.id,
+    );
+    await implementations.confirmReceipt(
+      implementation.id,
+      actors.operacao!.id,
+      false,
+    );
+    const rows = [
+      {
+        key: "A",
+        name: "A",
+        description: null,
+        stageName: null,
+        startAt: null,
+        endAt: null,
+        predecessors: ["B"],
+        executorEmails: [],
+        supervisorEmail: null,
+      },
+      {
+        key: "B",
+        name: "B",
+        description: null,
+        stageName: null,
+        startAt: null,
+        endAt: null,
+        predecessors: ["A"],
+        executorEmails: [],
+        supervisorEmail: null,
+      },
+    ];
+    const result = await scheduleImport.preview(implementation.id, { rows });
+    assert.equal(result.valid, false);
+    assert.equal(
+      result.issues.some((issue) => issue.message.includes("ciclo")),
+      true,
+    );
+    await assert.rejects(
+      () =>
+        scheduleImport.import(actors.gestor!.id, implementation.id, { rows }),
+      (error: unknown) =>
+        error instanceof ApiError && error.code === "SCHEDULE_IMPORT_INVALID",
+    );
+    assert.equal(
+      await prisma.activity.count({
+        where: { implementationId: implementation.id },
+      }),
+      0,
+    );
   });
 });

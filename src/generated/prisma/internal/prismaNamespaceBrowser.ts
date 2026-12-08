@@ -74,8 +74,12 @@ export const ModelName = {
   FormTemplate: 'FormTemplate',
   FormField: 'FormField',
   Implementation: 'Implementation',
+  Notification: 'Notification',
+  ImplementationDocument: 'ImplementationDocument',
+  ImplementationEvent: 'ImplementationEvent',
   ImplementationStage: 'ImplementationStage',
   Activity: 'Activity',
+  ActivityDependency: 'ActivityDependency',
   ActivityAssignment: 'ActivityAssignment',
   ActivityPlacement: 'ActivityPlacement',
   ActivityEvidence: 'ActivityEvidence',
@@ -461,6 +465,14 @@ export const ImplementationScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  originalExpectedCompletionAt: 'originalExpectedCompletionAt',
+  currentExpectedCompletionAt: 'currentExpectedCompletionAt',
+  commercialNotes: 'commercialNotes',
+  responsibleUserId: 'responsibleUserId',
+  responsibleAssignedById: 'responsibleAssignedById',
+  responsibleAssignedAt: 'responsibleAssignedAt',
+  receivedAt: 'receivedAt',
+  receivedById: 'receivedById',
   templateName: 'templateName',
   templateDescription: 'templateDescription',
   unitName: 'unitName',
@@ -481,6 +493,59 @@ export const ImplementationScalarFieldEnum = {
 export type ImplementationScalarFieldEnum = (typeof ImplementationScalarFieldEnum)[keyof typeof ImplementationScalarFieldEnum]
 
 
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const ImplementationDocumentScalarFieldEnum = {
+  id: 'id',
+  implementationId: 'implementationId',
+  category: 'category',
+  name: 'name',
+  originalName: 'originalName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedById: 'uploadedById',
+  uploaderName: 'uploaderName',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ImplementationDocumentScalarFieldEnum = (typeof ImplementationDocumentScalarFieldEnum)[keyof typeof ImplementationDocumentScalarFieldEnum]
+
+
+export const ImplementationEventScalarFieldEnum = {
+  id: 'id',
+  implementationId: 'implementationId',
+  actorUserId: 'actorUserId',
+  actorName: 'actorName',
+  eventType: 'eventType',
+  description: 'description',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  previousValues: 'previousValues',
+  newValues: 'newValues',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type ImplementationEventScalarFieldEnum = (typeof ImplementationEventScalarFieldEnum)[keyof typeof ImplementationEventScalarFieldEnum]
+
+
 export const ImplementationStageScalarFieldEnum = {
   id: 'id',
   implementationId: 'implementationId',
@@ -491,6 +556,8 @@ export const ImplementationStageScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  plannedStartAt: 'plannedStartAt',
+  plannedEndAt: 'plannedEndAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -511,6 +578,10 @@ export const ActivityScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  plannedStartAt: 'plannedStartAt',
+  plannedEndAt: 'plannedEndAt',
+  plannedDurationDays: 'plannedDurationDays',
+  planningNotes: 'planningNotes',
   unitName: 'unitName',
   companyTradeName: 'companyTradeName',
   addressZipCode: 'addressZipCode',
@@ -527,6 +598,17 @@ export const ActivityScalarFieldEnum = {
 } as const
 
 export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
+
+
+export const ActivityDependencyScalarFieldEnum = {
+  id: 'id',
+  predecessorActivityId: 'predecessorActivityId',
+  successorActivityId: 'successorActivityId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type ActivityDependencyScalarFieldEnum = (typeof ActivityDependencyScalarFieldEnum)[keyof typeof ActivityDependencyScalarFieldEnum]
 
 
 export const ActivityAssignmentScalarFieldEnum = {

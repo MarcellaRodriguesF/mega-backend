@@ -406,3 +406,8 @@ Ele **não deve** explicar, por exemplo, como funciona exatamente o JWT, como cr
 E tem uma coisa importante: eu mantive deliberadamente alguns pontos como **🟡 EM VALIDAÇÃO**, porque já identificamos várias hipóteses de negócio que ainda serão confirmadas com a MEGA. Isso evita que o Copilot futuramente trate uma hipótese nossa como uma regra oficial.
 
 **Depois desse, o próximo arquivo será `architecture.md`**, que vai responder especificamente: **“Como esse sistema é construído tecnicamente?"**
+O módulo inclui previsão comercial original opcional, observações comerciais e documentos associados armazenados pelo serviço de arquivos existente. Eventos de gestão de documentos ficam disponíveis na trilha da implantação; a auditoria de todas as operações ainda não está completa.
+
+O fluxo de passagem agora registra responsável geral, atribuição, recebimento, notificações internas e os eventos correspondentes. O responsável confirma o recebimento antes de a implantação entrar em andamento operacional. As permissões devem ser ajustadas aos perfis reais da MEGA.
+
+O modulo de Implantacoes agora inclui cronograma planejado com importacao CSV validada, previsao operacional separada da previsao original, notificacoes internas e uma primeira pagina de indicadores. A documentacao de `BUSINESS-RULES.md` e `TECHNICAL.md` descreve os endpoints e os limites ainda abertos.

@@ -420,8 +420,12 @@ export const ModelName = {
   FormTemplate: 'FormTemplate',
   FormField: 'FormField',
   Implementation: 'Implementation',
+  Notification: 'Notification',
+  ImplementationDocument: 'ImplementationDocument',
+  ImplementationEvent: 'ImplementationEvent',
   ImplementationStage: 'ImplementationStage',
   Activity: 'Activity',
+  ActivityDependency: 'ActivityDependency',
   ActivityAssignment: 'ActivityAssignment',
   ActivityPlacement: 'ActivityPlacement',
   ActivityEvidence: 'ActivityEvidence',
@@ -445,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "implementationStage" | "activity" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "implementationFormField"
+    modelProps: "user" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "implementationFormField"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2151,6 +2155,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Notification: {
+      payload: Prisma.$NotificationPayload<ExtArgs>
+      fields: Prisma.NotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findMany: {
+          args: Prisma.NotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        create: {
+          args: Prisma.NotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        createMany: {
+          args: Prisma.NotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.NotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        update: {
+          args: Prisma.NotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotification>
+        }
+        groupBy: {
+          args: Prisma.NotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    ImplementationDocument: {
+      payload: Prisma.$ImplementationDocumentPayload<ExtArgs>
+      fields: Prisma.ImplementationDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ImplementationDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ImplementationDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.ImplementationDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ImplementationDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.ImplementationDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.ImplementationDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.ImplementationDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ImplementationDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.ImplementationDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>
+        }
+        update: {
+          args: Prisma.ImplementationDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ImplementationDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ImplementationDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ImplementationDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ImplementationDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.ImplementationDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateImplementationDocument>
+        }
+        groupBy: {
+          args: Prisma.ImplementationDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImplementationDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ImplementationDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImplementationDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    ImplementationEvent: {
+      payload: Prisma.$ImplementationEventPayload<ExtArgs>
+      fields: Prisma.ImplementationEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ImplementationEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ImplementationEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>
+        }
+        findFirst: {
+          args: Prisma.ImplementationEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ImplementationEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>
+        }
+        findMany: {
+          args: Prisma.ImplementationEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>[]
+        }
+        create: {
+          args: Prisma.ImplementationEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>
+        }
+        createMany: {
+          args: Prisma.ImplementationEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ImplementationEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>[]
+        }
+        delete: {
+          args: Prisma.ImplementationEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>
+        }
+        update: {
+          args: Prisma.ImplementationEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.ImplementationEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ImplementationEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ImplementationEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.ImplementationEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImplementationEventPayload>
+        }
+        aggregate: {
+          args: Prisma.ImplementationEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateImplementationEvent>
+        }
+        groupBy: {
+          args: Prisma.ImplementationEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImplementationEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ImplementationEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImplementationEventCountAggregateOutputType> | number
+        }
+      }
+    }
     ImplementationStage: {
       payload: Prisma.$ImplementationStagePayload<ExtArgs>
       fields: Prisma.ImplementationStageFieldRefs
@@ -2296,6 +2522,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ActivityCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ActivityCountAggregateOutputType> | number
+        }
+      }
+    }
+    ActivityDependency: {
+      payload: Prisma.$ActivityDependencyPayload<ExtArgs>
+      fields: Prisma.ActivityDependencyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ActivityDependencyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ActivityDependencyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>
+        }
+        findFirst: {
+          args: Prisma.ActivityDependencyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ActivityDependencyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>
+        }
+        findMany: {
+          args: Prisma.ActivityDependencyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>[]
+        }
+        create: {
+          args: Prisma.ActivityDependencyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>
+        }
+        createMany: {
+          args: Prisma.ActivityDependencyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ActivityDependencyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>[]
+        }
+        delete: {
+          args: Prisma.ActivityDependencyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>
+        }
+        update: {
+          args: Prisma.ActivityDependencyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>
+        }
+        deleteMany: {
+          args: Prisma.ActivityDependencyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ActivityDependencyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ActivityDependencyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>[]
+        }
+        upsert: {
+          args: Prisma.ActivityDependencyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityDependencyPayload>
+        }
+        aggregate: {
+          args: Prisma.ActivityDependencyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateActivityDependency>
+        }
+        groupBy: {
+          args: Prisma.ActivityDependencyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivityDependencyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ActivityDependencyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivityDependencyCountAggregateOutputType> | number
         }
       }
     }
@@ -3289,6 +3589,14 @@ export const ImplementationScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  originalExpectedCompletionAt: 'originalExpectedCompletionAt',
+  currentExpectedCompletionAt: 'currentExpectedCompletionAt',
+  commercialNotes: 'commercialNotes',
+  responsibleUserId: 'responsibleUserId',
+  responsibleAssignedById: 'responsibleAssignedById',
+  responsibleAssignedAt: 'responsibleAssignedAt',
+  receivedAt: 'receivedAt',
+  receivedById: 'receivedById',
   templateName: 'templateName',
   templateDescription: 'templateDescription',
   unitName: 'unitName',
@@ -3309,6 +3617,59 @@ export const ImplementationScalarFieldEnum = {
 export type ImplementationScalarFieldEnum = (typeof ImplementationScalarFieldEnum)[keyof typeof ImplementationScalarFieldEnum]
 
 
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const ImplementationDocumentScalarFieldEnum = {
+  id: 'id',
+  implementationId: 'implementationId',
+  category: 'category',
+  name: 'name',
+  originalName: 'originalName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedById: 'uploadedById',
+  uploaderName: 'uploaderName',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ImplementationDocumentScalarFieldEnum = (typeof ImplementationDocumentScalarFieldEnum)[keyof typeof ImplementationDocumentScalarFieldEnum]
+
+
+export const ImplementationEventScalarFieldEnum = {
+  id: 'id',
+  implementationId: 'implementationId',
+  actorUserId: 'actorUserId',
+  actorName: 'actorName',
+  eventType: 'eventType',
+  description: 'description',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  previousValues: 'previousValues',
+  newValues: 'newValues',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type ImplementationEventScalarFieldEnum = (typeof ImplementationEventScalarFieldEnum)[keyof typeof ImplementationEventScalarFieldEnum]
+
+
 export const ImplementationStageScalarFieldEnum = {
   id: 'id',
   implementationId: 'implementationId',
@@ -3319,6 +3680,8 @@ export const ImplementationStageScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  plannedStartAt: 'plannedStartAt',
+  plannedEndAt: 'plannedEndAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3339,6 +3702,10 @@ export const ActivityScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  plannedStartAt: 'plannedStartAt',
+  plannedEndAt: 'plannedEndAt',
+  plannedDurationDays: 'plannedDurationDays',
+  planningNotes: 'planningNotes',
   unitName: 'unitName',
   companyTradeName: 'companyTradeName',
   addressZipCode: 'addressZipCode',
@@ -3355,6 +3722,17 @@ export const ActivityScalarFieldEnum = {
 } as const
 
 export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
+
+
+export const ActivityDependencyScalarFieldEnum = {
+  id: 'id',
+  predecessorActivityId: 'predecessorActivityId',
+  successorActivityId: 'successorActivityId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type ActivityDependencyScalarFieldEnum = (typeof ActivityDependencyScalarFieldEnum)[keyof typeof ActivityDependencyScalarFieldEnum]
 
 
 export const ActivityAssignmentScalarFieldEnum = {
@@ -3672,6 +4050,20 @@ export type ListEnumImplementationStatusFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'ImplementationDocumentCategory'
+ */
+export type EnumImplementationDocumentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImplementationDocumentCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'ImplementationDocumentCategory[]'
+ */
+export type ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImplementationDocumentCategory[]'>
+    
+
+
+/**
  * Reference to a field of type 'ImplementationWorkStatus'
  */
 export type EnumImplementationWorkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImplementationWorkStatus'>
@@ -3886,8 +4278,12 @@ export type GlobalOmitConfig = {
   formTemplate?: Prisma.FormTemplateOmit
   formField?: Prisma.FormFieldOmit
   implementation?: Prisma.ImplementationOmit
+  notification?: Prisma.NotificationOmit
+  implementationDocument?: Prisma.ImplementationDocumentOmit
+  implementationEvent?: Prisma.ImplementationEventOmit
   implementationStage?: Prisma.ImplementationStageOmit
   activity?: Prisma.ActivityOmit
+  activityDependency?: Prisma.ActivityDependencyOmit
   activityAssignment?: Prisma.ActivityAssignmentOmit
   activityPlacement?: Prisma.ActivityPlacementOmit
   activityEvidence?: Prisma.ActivityEvidenceOmit

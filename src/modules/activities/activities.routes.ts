@@ -40,6 +40,25 @@ activitiesRoutes.delete(
   (req, res, next) => controller.removeAssignment(req, res).catch(next),
 );
 
+activitiesRoutes.patch(
+  "/:id/planning",
+  authorizePermission(PERMISSIONS.ACTIVITIES_PLAN),
+  (req, res, next) => controller.updatePlanning(req, res).catch(next),
+);
+
+activitiesRoutes.post(
+  "/:id/dependencies",
+  authorizePermission(PERMISSIONS.ACTIVITIES_PLAN),
+  (req, res, next) => controller.addDependency(req, res).catch(next),
+);
+
+activitiesRoutes.delete(
+  "/:id/dependencies/:dependencyId",
+  authorizePermission(PERMISSIONS.ACTIVITIES_PLAN),
+  (req, res, next) => controller.removeDependency(req, res).catch(next),
+);
+
+
 activitiesRoutes.post(
   "/:id/placement",
   authorizePermission(PERMISSIONS.ACTIVITIES_LINK),

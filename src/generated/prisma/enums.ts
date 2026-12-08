@@ -48,7 +48,9 @@ export type FormFieldType = (typeof FormFieldType)[keyof typeof FormFieldType]
 export const ImplementationStatus = {
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED'
+  CANCELLED: 'CANCELLED',
+  WAITING_ASSIGNMENT: 'WAITING_ASSIGNMENT',
+  WAITING_RECEIPT: 'WAITING_RECEIPT'
 } as const
 
 export type ImplementationStatus = (typeof ImplementationStatus)[keyof typeof ImplementationStatus]
@@ -61,6 +63,16 @@ export const ImplementationWorkStatus = {
 } as const
 
 export type ImplementationWorkStatus = (typeof ImplementationWorkStatus)[keyof typeof ImplementationWorkStatus]
+
+
+export const ImplementationDocumentCategory = {
+  PROPOSAL: 'PROPOSAL',
+  CONTRACT: 'CONTRACT',
+  REFERENCE_SCHEDULE: 'REFERENCE_SCHEDULE',
+  OTHER: 'OTHER'
+} as const
+
+export type ImplementationDocumentCategory = (typeof ImplementationDocumentCategory)[keyof typeof ImplementationDocumentCategory]
 
 
 export const ActivityAssignmentRole = {

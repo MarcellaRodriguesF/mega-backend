@@ -137,3 +137,34 @@ Development rules
 - Manter o código simples e modular.
 - Alterações no banco devem utilizar migrations.
 - Não versionar secrets ou credenciais.
+## Implementações: dados comerciais e documentos
+
+- `Implementation.originalExpectedCompletionAt` armazena a previsão original como data (`DATE`) e não é alterável pela atualização geral da implantação.
+- `Implementation.commercialNotes` armazena observações comerciais.
+- `ImplementationDocument` armazena metadados e a storage key; o binário permanece no serviço `fileStorage`, no contexto `documents`.
+- A exclusão de documento é lógica e registra evento em `ImplementationEvent`; o arquivo fica indisponível pela API e sua remoção física é tentada após a transação.
+- Endpoints autenticados: `GET/POST /api/v1/implementations/:id/documents`, `PATCH/DELETE /api/v1/implementations/:id/documents/:documentId`, `GET /api/v1/implementations/:id/documents/:documentId/file` e `GET /api/v1/implementations/:id/events`.
+- Escrita de documentos exige `IMPLEMENTATIONS_MANAGE_DOCUMENTS`; leitura exige `IMPLEMENTATIONS_ACCESS`.
+- `ImplementationEvent` registra atualmente inclusão, alteração de metadados e remoção de documentos. A trilha ainda não representa todas as alterações da implantação.
+
+## Passagem comercial e notificações internas
+
+- Novas implantações iniciam em `WAITING_ASSIGNMENT`; a atribuição do responsável move a implantação a `WAITING_RECEIPT` e dispara notificação interna ao usuário atribuído.
+- Somente após recebimento confirmado a implantação transita para `IN_PROGRESS`. Reatribuir invalida a confirmação anterior e retorna a `WAITING_RECEIPT`.
+- A confirmação padrão deve ser feita pelo responsável atribuído. `IMPLEMENTATIONS_RECEIVE_OVERRIDE` permite exceção com justificativa obrigatória; a decisão é registrada em `ImplementationEvent`.
+- O planejamento e a execução vinculados são bloqueados enquanto a implantação aguarda atribuição ou recebimento. Dados criados antes deste fluxo permanecem preservados no estado anterior.
+- Endpoints: `GET /api/v1/implementations/catalog/responsible-users`, `PUT /api/v1/implementations/:id/responsible`, `POST /api/v1/implementations/:id/receive`, `GET /api/v1/notifications`, `PATCH /api/v1/notifications/:id/read`.
+- Notificações pertencem ao usuário destinatário e só podem ser consultadas/marcadas como lidas por esse usuário.
+- A classificação/permissão inicial dos perfis de negócio deve ser revisada nos perfis de acesso da MEGA antes da implantação em produção.
+
+## Planejamento, previsao e notificacoes
+
+- Migracoes incrementais adicionam datas planejadas a etapas/atividades, duracao em dias corridos, observacoes e `activity_dependencies` com FK e unicidade de par.
+- Endpoints: `PATCH /api/v1/activities/:id/planning`, `POST /api/v1/activities/:id/dependencies`, `DELETE /api/v1/activities/:id/dependencies/:dependencyId`; exigem `ACTIVITIES_PLAN`.
+- Etapas aceitam intervalos previstos no fluxo existente de criacao/edicao.
+- `PATCH /api/v1/implementations/:id/forecast` revisa previsao atual e registra evento, autor, justificativa e valores anteriores/novos na mesma transacao.
+- Notificacoes internas incluem atribuicao da implantacao e atividade, listagem, leitura individual e leitura em lote. A navegacao mostra contador derivado das 100 notificacoes mais recentes.
+- Eventos de atividade registram planejamento, dependencias, atribuicao e inicio/conclusao. A trilha completa (etapas, edicao geral, cancelamento e todos os bloqueios/alertas) ainda nao foi concluida.
+- `POST /api/v1/implementations/:id/schedule-import/preview` valida linhas CSV enviadas como JSON; `POST /api/v1/implementations/:id/schedule-import` revalida e grava etapas, atividades, dependencias e atribuicoes em transacao. Ambos exigem `ACTIVITIES_PLAN`. A interface aceita CSV UTF-8 de ate 2 MB/500 linhas e publica um modelo. XLSX segue pendente. Nao ha limite de risco definido; nao inferir um.
+- `GET /api/v1/implementations/dashboard` e a tela `/implementations/dashboard` exibem contagens de ativas, atrasadas, no prazo, aguardando atribuição/recebimento e concluídas, além de progresso e lista de atrasos. Filtros gerenciais e critério de risco configurável ainda estão pendentes.
+- `GET /api/v1/notifications/unread-count` retorna a contagem total para o usuário autenticado; `PATCH /api/v1/notifications/read-all` marca em lote somente as notificações daquele usuário.

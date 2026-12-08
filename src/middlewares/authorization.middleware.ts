@@ -36,3 +36,16 @@ export function authorizePermission(permissionCode: PermissionCode) {
     }
   };
 }
+
+export function authorizeAnyPermission(permissionCodes: PermissionCode[]) {
+  return async (req: Request, _res: Response, next: NextFunction) => {
+    try {
+      if (!req.user) throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
+      const grants = await Promise.all(permissionCodes.map((code) => authorizationRepository.hasPermission(req.user!.accessProfileId, code)));
+      if (!grants.some(Boolean)) throw new ApiError("Você não possui permissão para realizar esta operação.", 403, "FORBIDDEN");
+      return next();
+    } catch (error) {
+      return next(error);
+    }
+  };
+}

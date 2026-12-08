@@ -200,6 +200,10 @@ interface StoredActivity {
   status: string;
   startedAt: Date | null;
   completedAt: Date | null;
+  plannedStartAt: Date | null;
+  plannedEndAt: Date | null;
+  plannedDurationDays: number | null;
+  planningNotes: string | null;
   sourceActivityId: string | null;
   implementationId: string | null;
   stageId: string | null;
@@ -246,6 +250,8 @@ interface StoredActivity {
       sourceFormFieldId: string | null;
     }[];
   }[];
+  predecessors: { id: string; predecessor: { id: string; name: string; status: string } }[];
+  successors: { id: string; successor: { id: string; name: string; status: string } }[];
 }
 
 function mapActivity(activity: StoredActivity) {
@@ -260,6 +266,10 @@ function mapActivity(activity: StoredActivity) {
     status: activity.status,
     startedAt: activity.startedAt,
     completedAt: activity.completedAt,
+    plannedStartAt: activity.plannedStartAt,
+    plannedEndAt: activity.plannedEndAt,
+    plannedDurationDays: activity.plannedDurationDays,
+    planningNotes: activity.planningNotes,
     companyId: activity.companyId,
     unitId: activity.unitId,
     unitName: activity.unitName,
@@ -267,6 +277,8 @@ function mapActivity(activity: StoredActivity) {
     assignments: activity.assignments,
     requirements: activity.requirements,
     formSnapshots: activity.formSnapshots,
+    predecessors: activity.predecessors.map((dependency) => ({ dependencyId: dependency.id, ...dependency.predecessor })),
+    successors: activity.successors.map((dependency) => ({ dependencyId: dependency.id, ...dependency.successor })),
   };
 }
 
@@ -277,6 +289,14 @@ export interface StoredImplementation {
   status: string;
   startedAt: Date;
   completedAt: Date | null;
+  originalExpectedCompletionAt: Date | null;
+  currentExpectedCompletionAt: Date | null;
+  commercialNotes: string | null;
+  responsibleUserId: string | null;
+  responsibleAssignedAt: Date | null;
+  receivedAt: Date | null;
+  responsibleUser: { id: string; name: string | null; email: string } | null;
+  receivedBy: { id: string; name: string | null } | null;
   unitId: string | null;
   companyId: string | null;
   templateId: string | null;
@@ -304,6 +324,8 @@ export interface StoredImplementation {
     status: string;
     startedAt: Date | null;
     completedAt: Date | null;
+    plannedStartAt: Date | null;
+    plannedEndAt: Date | null;
     sourceStageId: string | null;
     activities: StoredActivity[];
   }[];
@@ -320,6 +342,15 @@ export function toImplementationDetail(
     status: implementation.status,
     startedAt: implementation.startedAt,
     completedAt: implementation.completedAt,
+    originalExpectedCompletionAt: implementation.originalExpectedCompletionAt,
+    currentExpectedCompletionAt: implementation.currentExpectedCompletionAt,
+    commercialNotes: implementation.commercialNotes,
+    responsible: implementation.responsibleUser
+      ? { id: implementation.responsibleUser.id, name: implementation.responsibleUser.name?.trim() || implementation.responsibleUser.email }
+      : null,
+    responsibleAssignedAt: implementation.responsibleAssignedAt,
+    receivedAt: implementation.receivedAt,
+    receivedBy: implementation.receivedBy,
     createdAt: implementation.createdAt,
     updatedAt: implementation.updatedAt,
     template: implementation.templateId || implementation.templateName
@@ -361,6 +392,8 @@ export function toImplementationDetail(
       status: stage.status,
       startedAt: stage.startedAt,
       completedAt: stage.completedAt,
+      plannedStartAt: stage.plannedStartAt,
+      plannedEndAt: stage.plannedEndAt,
       activities: stage.activities.map(mapActivity),
     })),
     connectivityEditable: false as const,

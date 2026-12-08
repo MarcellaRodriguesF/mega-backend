@@ -100,6 +100,10 @@ async function main() {
     ["IMPLEMENTATIONS_UPDATE", "Editar implantações", "IMPLEMENTATIONS"],
     ["IMPLEMENTATIONS_CANCEL", "Cancelar implantações", "IMPLEMENTATIONS"],
     ["IMPLEMENTATIONS_MANAGE_STAGES", "Gerenciar etapas", "IMPLEMENTATIONS"],
+    ["IMPLEMENTATIONS_MANAGE_DOCUMENTS", "Gerenciar documentos da implantação", "IMPLEMENTATIONS"],
+    ["IMPLEMENTATIONS_ASSIGN_RESPONSIBLE", "Atribuir responsável de implantação", "IMPLEMENTATIONS"],
+    ["IMPLEMENTATIONS_RECEIVE", "Confirmar recebimento da implantação", "IMPLEMENTATIONS"],
+    ["IMPLEMENTATIONS_RECEIVE_OVERRIDE", "Confirmar recebimento em nome do responsável", "IMPLEMENTATIONS"],
     ["ACTIVITIES_ACCESS", "Visualizar atividades", "ACTIVITIES"],
     ["ACTIVITIES_CREATE", "Criar atividades", "ACTIVITIES"],
     ["ACTIVITIES_UPDATE", "Editar atividades", "ACTIVITIES"],
@@ -110,6 +114,7 @@ async function main() {
     ["ACTIVITIES_APPROVE", "Aprovar atividades", "ACTIVITIES"],
     ["ACTIVITIES_LINK", "Vincular atividades", "ACTIVITIES"],
     ["ACTIVITIES_MANAGE", "Gerenciar todas as atividades", "ACTIVITIES"],
+    ["ACTIVITIES_PLAN", "Planejar atividades", "ACTIVITIES"],
     ["PROVIDERS_ACCESS", "Acessar provedores", "PROVIDERS"],
     ["TECHNICIANS_ACCESS", "Acessar técnicos", "TECHNICIANS"],
     ["OCCURRENCES_ACCESS", "Acessar chamados", "OCCURRENCES"],
@@ -144,6 +149,9 @@ async function main() {
     "IMPLEMENTATIONS_CREATE",
     "IMPLEMENTATIONS_UPDATE",
     "IMPLEMENTATIONS_MANAGE_STAGES",
+    "IMPLEMENTATIONS_MANAGE_DOCUMENTS",
+    "IMPLEMENTATIONS_ASSIGN_RESPONSIBLE",
+    "IMPLEMENTATIONS_RECEIVE",
     "ACTIVITIES_ACCESS",
     "ACTIVITIES_CREATE",
     "ACTIVITIES_UPDATE",
@@ -153,6 +161,7 @@ async function main() {
     "ACTIVITIES_COMPLETE",
     "ACTIVITIES_APPROVE",
     "ACTIVITIES_LINK",
+    "ACTIVITIES_PLAN",
     "PROVIDERS_ACCESS",
     "TECHNICIANS_ACCESS",
     "OCCURRENCES_ACCESS",
@@ -163,6 +172,7 @@ async function main() {
     "DASHBOARD_ACCESS",
     "UNITS_ACCESS",
     "IMPLEMENTATIONS_ACCESS",
+    "IMPLEMENTATIONS_RECEIVE",
     "ACTIVITIES_ACCESS",
     "ACTIVITIES_EXECUTE",
     "OCCURRENCES_ACCESS",
@@ -181,7 +191,8 @@ async function main() {
 
     if (
       !engineerCodes.has(permission.code) &&
-      !executorCodes.has(permission.code)
+      !executorCodes.has(permission.code) &&
+      permission.code !== "IMPLEMENTATIONS_RECEIVE_OVERRIDE"
     ) {
       profileList.push(profiles.engineer);
     }

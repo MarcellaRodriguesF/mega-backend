@@ -155,3 +155,30 @@ docs/
 ├── BUSINESS-RULES.md    → regras do negócio
 └── TECHNICAL.md         → regras técnicas
 ````
+
+### Dados comerciais (incremento implementado)
+
+- A previsão original de conclusão é opcional na abertura e preservada como referência comercial; alterações posteriores não a substituem.
+- Observações comerciais são opcionais.
+- Documentos podem ser classificados como proposta, contrato, cronograma de referência ou outro. A categoria não torna nenhum arquivo obrigatório.
+- Remover um documento significa torná-lo indisponível e preservar seus metadados e evento de remoção para rastreabilidade.
+- Campos obrigatórios e prazos ainda dependem de validação da MEGA.
+
+### Passagem comercial e recebimento
+
+- Implantações novas aguardam a atribuição de um responsável geral.
+- A atribuição e a confirmação do recebimento são eventos separados; atribuir não significa que o responsável recebeu o trabalho.
+- A atribuição envia notificação interna ao responsável. A implantação fica aguardando recebimento até a confirmação explícita.
+- Reatribuir reinicia a confirmação de recebimento para o novo responsável.
+- O responsável atribuído confirma o recebimento. Uma exceção exige permissão específica e justificativa registrada.
+- O planejamento e a execução de atividades vinculadas ficam bloqueados até o recebimento.
+- As permissões padrão de demonstração são iniciais; a matriz de acesso deve ser validada pela MEGA.
+
+### Cronograma e previsao atual (implementacao em evolucao)
+
+- Datas de atividade contam dias corridos incluindo inicio e fim; o backend calcula a duracao e rejeita inconsistencias.
+- Dependencias sao relacionais e so permitem inicio quando todas as predecessoras estao concluidas. Ciclos e movimentacao de atividades relacionadas entre implantacoes sao bloqueados.
+- A previsao operacional atual inicia com a previsao original quando informada; revisoes exigem justificativa e preservam anterior/novo valor no historico. A previsao comercial original continua imutavel pela edicao comum.
+- A tela mostra uma linha do tempo basica de intervalos planejados. Escalas, dependencias visuais completas e criterios de risco gerencial seguem EM VALIDACAO.
+- Importacao CSV estruturada possui pre-visualizacao e rejeita cronograma invalido sem gravacao parcial. Executores sao identificados por e-mail ativo; predecessoras usam a chave de importacao. XLSX, acompanhamento comercial dedicado, notificacoes de vencimento/risco e auditoria de todas as mutacoes permanecem pendentes.
+- A primeira visão gerencial mede atraso somente quando a implantação está ativa e a previsão operacional atual passou; não existe classificador de risco porque o critério comercial ainda não foi definido.

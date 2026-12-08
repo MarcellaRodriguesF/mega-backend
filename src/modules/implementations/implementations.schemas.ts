@@ -22,11 +22,21 @@ export const createImplementationSchema = z.object({
   templateId: optionalUuid("Selecione um template publicado."),
   companyId: optionalUuid("Cliente inválido."),
   unitId: optionalUuid("Unidade inválida."),
+  originalExpectedCompletionAt: z.iso.date().nullish().transform((value) => value ?? null),
+  commercialNotes: descriptionSchema,
 });
 
 export const updateImplementationSchema = z.object({
   name: z.string().trim().min(1, "Informe o nome da implantação.").max(255),
   description: descriptionSchema,
+  commercialNotes: descriptionSchema.optional(),
+});
+
+export const assignImplementationResponsibleSchema = z.object({ userId: z.string().uuid() });
+export const confirmImplementationReceiptSchema = z.object({ reason: z.string().trim().min(1).max(2000).optional() });
+export const updateImplementationForecastSchema = z.object({
+  currentExpectedCompletionAt: z.iso.date().nullable(),
+  reason: z.string().trim().min(1, "Informe a justificativa da revisão.").max(2000),
 });
 
 export const listImplementationsQuerySchema = z.object({
@@ -37,6 +47,16 @@ export const listImplementationsQuerySchema = z.object({
   status: z.enum(IMPLEMENTATION_STATUSES).optional(),
 });
 
+export const implementationDashboardQuerySchema = z.object({
+  responsibleId: uuid("Responsável inválido.").optional(),
+  companyId: uuid("Cliente inválido.").optional(),
+  unitId: uuid("Unidade inválida.").optional(),
+  status: z.enum(IMPLEMENTATION_STATUSES).optional(),
+  from: z.iso.date().optional(),
+  to: z.iso.date().optional(),
+  deadline: z.enum(["OVERDUE", "ON_TIME", "NO_FORECAST", "COMPLETED"]).optional(),
+}).refine((filters) => !filters.from || !filters.to || filters.from <= filters.to, { message: "O início do período não pode ser posterior ao fim.", path: ["from"] });
+
 export const catalogUnitsQuerySchema = z.object({
   companyId: uuid("Empresa inválida.").optional(),
 });
@@ -44,15 +64,24 @@ export const catalogUnitsQuerySchema = z.object({
 export const stageSchema = z.object({
   name: z.string().trim().min(1, "Informe o nome da etapa.").max(255),
   description: descriptionSchema,
+  plannedStartAt: z.iso.date().nullable().optional(),
+  plannedEndAt: z.iso.date().nullable().optional(),
+}).refine((stage) => Boolean(stage.plannedStartAt) === Boolean(stage.plannedEndAt), {
+  message: "Informe as datas inicial e final da etapa.",
+}).refine((stage) => !stage.plannedStartAt || !stage.plannedEndAt || stage.plannedEndAt >= stage.plannedStartAt, {
+  message: "A data final deve ser igual ou posterior à data inicial.",
 });
 
 export const reorderStagesSchema = z.object({
   ids: z.array(uuid("Identificador inválido.")).min(1),
 });
 
-export type CreateImplementationInput = z.infer<typeof createImplementationSchema>;
+type ParsedCreateImplementation = z.infer<typeof createImplementationSchema>;
+export type CreateImplementationInput = Omit<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes"> &
+  Partial<Pick<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes">>;
 export type UpdateImplementationInput = z.infer<typeof updateImplementationSchema>;
 export type ListImplementationsQuery = z.infer<typeof listImplementationsQuerySchema>;
+export type ImplementationDashboardQuery = z.infer<typeof implementationDashboardQuerySchema>;
 export type CatalogUnitsQuery = z.infer<typeof catalogUnitsQuerySchema>;
 export type StageInput = z.infer<typeof stageSchema>;
 export type ReorderStagesInput = z.infer<typeof reorderStagesSchema>;

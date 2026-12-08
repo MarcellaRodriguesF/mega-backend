@@ -157,6 +157,21 @@ export type FormField = Prisma.FormFieldModel
  */
 export type Implementation = Prisma.ImplementationModel
 /**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model ImplementationDocument
+ * 
+ */
+export type ImplementationDocument = Prisma.ImplementationDocumentModel
+/**
+ * Model ImplementationEvent
+ * 
+ */
+export type ImplementationEvent = Prisma.ImplementationEventModel
+/**
  * Model ImplementationStage
  * 
  */
@@ -166,6 +181,11 @@ export type ImplementationStage = Prisma.ImplementationStageModel
  * 
  */
 export type Activity = Prisma.ActivityModel
+/**
+ * Model ActivityDependency
+ * 
+ */
+export type ActivityDependency = Prisma.ActivityDependencyModel
 /**
  * Model ActivityAssignment
  * 

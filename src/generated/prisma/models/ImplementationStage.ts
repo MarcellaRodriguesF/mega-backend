@@ -44,6 +44,8 @@ export type ImplementationStageMinAggregateOutputType = {
   status: $Enums.ImplementationWorkStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  plannedStartAt: Date | null
+  plannedEndAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +60,8 @@ export type ImplementationStageMaxAggregateOutputType = {
   status: $Enums.ImplementationWorkStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  plannedStartAt: Date | null
+  plannedEndAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +76,8 @@ export type ImplementationStageCountAggregateOutputType = {
   status: number
   startedAt: number
   completedAt: number
+  plannedStartAt: number
+  plannedEndAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -96,6 +102,8 @@ export type ImplementationStageMinAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  plannedStartAt?: true
+  plannedEndAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +118,8 @@ export type ImplementationStageMaxAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  plannedStartAt?: true
+  plannedEndAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +134,8 @@ export type ImplementationStageCountAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  plannedStartAt?: true
+  plannedEndAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +237,8 @@ export type ImplementationStageGroupByOutputType = {
   status: $Enums.ImplementationWorkStatus
   startedAt: Date | null
   completedAt: Date | null
+  plannedStartAt: Date | null
+  plannedEndAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: ImplementationStageCountAggregateOutputType | null
@@ -262,6 +276,8 @@ export type ImplementationStageWhereInput = {
   status?: Prisma.EnumImplementationWorkStatusFilter<"ImplementationStage"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
+  plannedStartAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
+  plannedEndAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ImplementationStage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ImplementationStage"> | Date | string
   implementation?: Prisma.XOR<Prisma.ImplementationScalarRelationFilter, Prisma.ImplementationWhereInput>
@@ -279,6 +295,8 @@ export type ImplementationStageOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  plannedStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  plannedEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   implementation?: Prisma.ImplementationOrderByWithRelationInput
@@ -300,6 +318,8 @@ export type ImplementationStageWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumImplementationWorkStatusFilter<"ImplementationStage"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
+  plannedStartAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
+  plannedEndAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ImplementationStage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ImplementationStage"> | Date | string
   implementation?: Prisma.XOR<Prisma.ImplementationScalarRelationFilter, Prisma.ImplementationWhereInput>
@@ -317,6 +337,8 @@ export type ImplementationStageOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  plannedStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  plannedEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ImplementationStageCountOrderByAggregateInput
@@ -339,6 +361,8 @@ export type ImplementationStageScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumImplementationWorkStatusWithAggregatesFilter<"ImplementationStage"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ImplementationStage"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ImplementationStage"> | Date | string | null
+  plannedStartAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ImplementationStage"> | Date | string | null
+  plannedEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ImplementationStage"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ImplementationStage"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ImplementationStage"> | Date | string
 }
@@ -351,6 +375,8 @@ export type ImplementationStageCreateInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   implementation: Prisma.ImplementationCreateNestedOneWithoutStagesInput
@@ -368,6 +394,8 @@ export type ImplementationStageUncheckedCreateInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutStageInput
@@ -381,6 +409,8 @@ export type ImplementationStageUpdateInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   implementation?: Prisma.ImplementationUpdateOneRequiredWithoutStagesNestedInput
@@ -398,6 +428,8 @@ export type ImplementationStageUncheckedUpdateInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutStageNestedInput
@@ -413,6 +445,8 @@ export type ImplementationStageCreateManyInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -425,6 +459,8 @@ export type ImplementationStageUpdateManyMutationInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -439,6 +475,8 @@ export type ImplementationStageUncheckedUpdateManyInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -468,6 +506,8 @@ export type ImplementationStageCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  plannedStartAt?: Prisma.SortOrder
+  plannedEndAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -486,6 +526,8 @@ export type ImplementationStageMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  plannedStartAt?: Prisma.SortOrder
+  plannedEndAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -500,6 +542,8 @@ export type ImplementationStageMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  plannedStartAt?: Prisma.SortOrder
+  plannedEndAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -625,6 +669,8 @@ export type ImplementationStageCreateWithoutSourceStageInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   implementation: Prisma.ImplementationCreateNestedOneWithoutStagesInput
@@ -640,6 +686,8 @@ export type ImplementationStageUncheckedCreateWithoutSourceStageInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutStageInput
@@ -684,6 +732,8 @@ export type ImplementationStageScalarWhereInput = {
   status?: Prisma.EnumImplementationWorkStatusFilter<"ImplementationStage"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
+  plannedStartAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
+  plannedEndAt?: Prisma.DateTimeNullableFilter<"ImplementationStage"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ImplementationStage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ImplementationStage"> | Date | string
 }
@@ -696,6 +746,8 @@ export type ImplementationStageCreateWithoutImplementationInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sourceStage?: Prisma.TemplateStageCreateNestedOneWithoutImplementationStagesInput
@@ -711,6 +763,8 @@ export type ImplementationStageUncheckedCreateWithoutImplementationInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutStageInput
@@ -750,6 +804,8 @@ export type ImplementationStageCreateWithoutActivitiesInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   implementation: Prisma.ImplementationCreateNestedOneWithoutStagesInput
@@ -766,6 +822,8 @@ export type ImplementationStageUncheckedCreateWithoutActivitiesInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -794,6 +852,8 @@ export type ImplementationStageUpdateWithoutActivitiesInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   implementation?: Prisma.ImplementationUpdateOneRequiredWithoutStagesNestedInput
@@ -810,6 +870,8 @@ export type ImplementationStageUncheckedUpdateWithoutActivitiesInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -823,6 +885,8 @@ export type ImplementationStageCreateManySourceStageInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -835,6 +899,8 @@ export type ImplementationStageUpdateWithoutSourceStageInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   implementation?: Prisma.ImplementationUpdateOneRequiredWithoutStagesNestedInput
@@ -850,6 +916,8 @@ export type ImplementationStageUncheckedUpdateWithoutSourceStageInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutStageNestedInput
@@ -864,6 +932,8 @@ export type ImplementationStageUncheckedUpdateManyWithoutSourceStageInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -877,6 +947,8 @@ export type ImplementationStageCreateManyImplementationInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -889,6 +961,8 @@ export type ImplementationStageUpdateWithoutImplementationInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sourceStage?: Prisma.TemplateStageUpdateOneWithoutImplementationStagesNestedInput
@@ -904,6 +978,8 @@ export type ImplementationStageUncheckedUpdateWithoutImplementationInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutStageNestedInput
@@ -918,6 +994,8 @@ export type ImplementationStageUncheckedUpdateManyWithoutImplementationInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -963,6 +1041,8 @@ export type ImplementationStageSelect<ExtArgs extends runtime.Types.Extensions.I
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  plannedStartAt?: boolean
+  plannedEndAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
@@ -981,6 +1061,8 @@ export type ImplementationStageSelectCreateManyAndReturn<ExtArgs extends runtime
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  plannedStartAt?: boolean
+  plannedEndAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
@@ -997,6 +1079,8 @@ export type ImplementationStageSelectUpdateManyAndReturn<ExtArgs extends runtime
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  plannedStartAt?: boolean
+  plannedEndAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
@@ -1013,11 +1097,13 @@ export type ImplementationStageSelectScalar = {
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  plannedStartAt?: boolean
+  plannedEndAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ImplementationStageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "implementationId" | "sourceStageId" | "name" | "description" | "order" | "status" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["implementationStage"]>
+export type ImplementationStageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "implementationId" | "sourceStageId" | "name" | "description" | "order" | "status" | "startedAt" | "completedAt" | "plannedStartAt" | "plannedEndAt" | "createdAt" | "updatedAt", ExtArgs["result"]["implementationStage"]>
 export type ImplementationStageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
   sourceStage?: boolean | Prisma.ImplementationStage$sourceStageArgs<ExtArgs>
@@ -1050,6 +1136,8 @@ export type $ImplementationStagePayload<ExtArgs extends runtime.Types.Extensions
     status: $Enums.ImplementationWorkStatus
     startedAt: Date | null
     completedAt: Date | null
+    plannedStartAt: Date | null
+    plannedEndAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["implementationStage"]>
@@ -1487,6 +1575,8 @@ export interface ImplementationStageFieldRefs {
   readonly status: Prisma.FieldRef<"ImplementationStage", 'ImplementationWorkStatus'>
   readonly startedAt: Prisma.FieldRef<"ImplementationStage", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"ImplementationStage", 'DateTime'>
+  readonly plannedStartAt: Prisma.FieldRef<"ImplementationStage", 'DateTime'>
+  readonly plannedEndAt: Prisma.FieldRef<"ImplementationStage", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ImplementationStage", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ImplementationStage", 'DateTime'>
 }

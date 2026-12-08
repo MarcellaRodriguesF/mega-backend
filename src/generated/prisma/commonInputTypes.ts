@@ -429,6 +429,23 @@ export type EnumImplementationStatusWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumImplementationStatusFilter<$PrismaModel>
 }
 
+export type EnumImplementationDocumentCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImplementationDocumentCategory | Prisma.EnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImplementationDocumentCategoryFilter<$PrismaModel> | $Enums.ImplementationDocumentCategory
+}
+
+export type EnumImplementationDocumentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImplementationDocumentCategory | Prisma.EnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImplementationDocumentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ImplementationDocumentCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumImplementationDocumentCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumImplementationDocumentCategoryFilter<$PrismaModel>
+}
+
 export type EnumImplementationWorkStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ImplementationWorkStatus | Prisma.EnumImplementationWorkStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ImplementationWorkStatus[] | Prisma.ListEnumImplementationWorkStatusFieldRefInput<$PrismaModel>
@@ -864,6 +881,23 @@ export type NestedEnumImplementationStatusWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumImplementationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumImplementationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumImplementationDocumentCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImplementationDocumentCategory | Prisma.EnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImplementationDocumentCategoryFilter<$PrismaModel> | $Enums.ImplementationDocumentCategory
+}
+
+export type NestedEnumImplementationDocumentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImplementationDocumentCategory | Prisma.EnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImplementationDocumentCategory[] | Prisma.ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImplementationDocumentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ImplementationDocumentCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumImplementationDocumentCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumImplementationDocumentCategoryFilter<$PrismaModel>
 }
 
 export type NestedEnumImplementationWorkStatusFilter<$PrismaModel = never> = {

@@ -16,14 +16,12 @@ import { templatesRoutes } from "./modules/templates/templates.routes.js";
 import { formTemplatesRoutes } from "./modules/form-templates/form-templates.routes.js";
 import { implementationsRoutes } from "./modules/implementations/implementations.routes.js";
 import { activitiesRoutes } from "./modules/activities/activities.routes.js";
+import { notificationsRoutes } from "./modules/notifications/notifications.routes.js";
 const app = express();
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:3001",
-      "http://192.168.101.6:3001",
-    ],
+    origin: ["http://localhost:3001", "http://192.168.101.6:3001"],
     credentials: true,
   }),
 );
@@ -42,6 +40,7 @@ app.use("/api/v1/templates", templatesRoutes);
 app.use("/api/v1/form-templates", formTemplatesRoutes);
 app.use("/api/v1/implementations", implementationsRoutes);
 app.use("/api/v1/activities", activitiesRoutes);
+app.use("/api/v1/notifications", notificationsRoutes);
 app.use(errorMiddleware);
 
 export { app };

@@ -21,6 +21,8 @@ const activityDetailInclude = {
     include: { fields: { orderBy: { order: "asc" as const }, include: { responses: true } } },
   },
   evidences: true,
+  predecessors: { include: { predecessor: { select: { id: true, name: true, status: true } } } },
+  successors: { include: { successor: { select: { id: true, name: true, status: true } } } },
   placements: { orderBy: { createdAt: "desc" as const } },
   implementation: { select: { id: true, name: true } },
   stage: { select: { id: true, name: true, implementationId: true } },
@@ -201,19 +203,63 @@ export class ActivitiesRepository {
     return db.activityAssignment.create({ data });
   }
 
-  deleteAssignment(id: string) {
-    return prisma.activityAssignment.delete({ where: { id } });
+  deleteAssignment(id: string, db: Db = prisma) {
+    return db.activityAssignment.delete({ where: { id } });
   }
 
   findAssignment(id: string) {
     return prisma.activityAssignment.findUnique({ where: { id } });
   }
 
+  updatePlanning(id: string, data: {
+    plannedStartAt: Date | null;
+    plannedEndAt: Date | null;
+    plannedDurationDays: number | null;
+    planningNotes: string | null;
+  }, db: Db = prisma) {
+    return db.activity.update({ where: { id }, data, select: { id: true } });
+  }
+
+  listDependencyEdges(implementationId: string, db: Db = prisma) {
+    return db.activityDependency.findMany({
+      where: { predecessor: { implementationId }, successor: { implementationId } },
+      select: { predecessorActivityId: true, successorActivityId: true },
+    });
+  }
+
+  findDependencyForSuccessor(id: string, successorActivityId: string, db: Db = prisma) {
+    return db.activityDependency.findFirst({ where: { id, successorActivityId } });
+  }
+
+  createDependency(predecessorActivityId: string, successorActivityId: string, createdById: string, db: Db = prisma) {
+    return db.activityDependency.create({ data: { predecessorActivityId, successorActivityId, createdById } });
+  }
+
+  deleteDependency(id: string, db: Db = prisma) {
+    return db.activityDependency.delete({ where: { id } });
+  }
+
+  createImplementationEvent(db: Db, data: {
+    implementationId: string;
+    actorUserId: string;
+    actorName: string;
+    eventType: string;
+    description: string;
+    entityType: string;
+    entityId: string;
+    previousValues?: Prisma.InputJsonValue;
+    newValues?: Prisma.InputJsonValue;
+    reason?: string | null;
+  }) {
+    return db.implementationEvent.create({ data });
+  }
+
   setStatus(
     id: string,
     data: { status: "IN_PROGRESS" | "COMPLETED"; startedAt?: Date; completedAt?: Date },
+    db: Db = prisma,
   ) {
-    return prisma.activity.update({ where: { id }, data, select: { id: true } });
+    return db.activity.update({ where: { id }, data, select: { id: true } });
   }
 }
 

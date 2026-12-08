@@ -82,22 +82,41 @@ export const unitContextSelect = {
 const activityInclude = {
   assignments: {
     orderBy: { createdAt: "asc" as const },
-    select: { id: true, userId: true, userName: true, role: true, createdAt: true },
+    select: {
+      id: true,
+      userId: true,
+      userName: true,
+      role: true,
+      createdAt: true,
+    },
   },
   requirements: {
     orderBy: { order: "asc" as const },
     include: {
       evidenceTypes: { orderBy: { type: "asc" as const } },
-      formSnapshot: { select: { id: true, name: true, sourceFormTemplateId: true } },
+      formSnapshot: {
+        select: { id: true, name: true, sourceFormTemplateId: true },
+      },
     },
   },
   formSnapshots: {
     orderBy: { name: "asc" as const },
     include: { fields: { orderBy: { order: "asc" as const } } },
   },
+  predecessors: {
+    include: {
+      predecessor: { select: { id: true, name: true, status: true } },
+    },
+  },
+  successors: {
+    include: { successor: { select: { id: true, name: true, status: true } } },
+  },
 } satisfies Prisma.ActivityInclude;
 
 export const implementationDetailInclude = {
+  responsibleUser: { select: { id: true, name: true, email: true } },
+  responsibleAssignedBy: { select: { id: true, name: true } },
+  receivedBy: { select: { id: true, name: true } },
   stages: {
     orderBy: { order: "asc" as const },
     include: {
@@ -116,7 +135,9 @@ export const implementationDetailInclude = {
 
 type Db = Prisma.TransactionClient | typeof prisma;
 
-function jsonOrNull(value: unknown): Prisma.InputJsonValue | typeof Prisma.DbNull {
+function jsonOrNull(
+  value: unknown,
+): Prisma.InputJsonValue | typeof Prisma.DbNull {
   if (value === null || value === undefined) return Prisma.DbNull;
   return value as Prisma.InputJsonValue;
 }
@@ -188,8 +209,31 @@ export function captureFromUnit(
 }
 
 export class ImplementationsRepository {
+  findDashboardRows() {
+    return prisma.implementation.findMany({
+      orderBy: [{ currentExpectedCompletionAt: "asc" }, { startedAt: "desc" }],
+      select: {
+        id: true,
+        name: true,
+        status: true,
+        originalExpectedCompletionAt: true,
+        currentExpectedCompletionAt: true,
+        companyId: true,
+        companyTradeName: true,
+        unitId: true,
+        unitName: true,
+        responsibleUser: { select: { id: true, name: true, email: true } },
+        activities: { where: { stageId: null }, select: { status: true } },
+        stages: { select: { activities: { select: { status: true } } } },
+      },
+    });
+  }
+
   findTemplateForCopy(id: string, db: Db = prisma) {
-    return db.template.findUnique({ where: { id }, include: templateForCopyInclude });
+    return db.template.findUnique({
+      where: { id },
+      include: templateForCopyInclude,
+    });
   }
 
   findTemplatePreview(id: string) {
@@ -305,11 +349,166 @@ export class ImplementationsRepository {
     });
   }
 
+  listResponsibleCandidates() {
+    return prisma.user.findMany({
+      where: {
+        status: "ACTIVE",
+        AND: [
+          {
+            accessProfile: {
+              status: "ACTIVE",
+              profilePermissions: {
+                some: { permission: { code: "IMPLEMENTATIONS_ACCESS" } },
+              },
+            },
+          },
+          {
+            accessProfile: {
+              status: "ACTIVE",
+              profilePermissions: {
+                some: { permission: { code: "IMPLEMENTATIONS_RECEIVE" } },
+              },
+            },
+          },
+        ],
+      },
+      orderBy: [{ name: "asc" }, { email: "asc" }],
+      select: { id: true, name: true, email: true },
+    });
+  }
+
+  findActiveUser(id: string, db: Db = prisma) {
+    return db.user.findFirst({
+      where: {
+        id,
+        status: "ACTIVE",
+        accessProfile: { is: { status: "ACTIVE" } },
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        accessProfile: {
+          select: {
+            profilePermissions: {
+              select: { permission: { select: { code: true } } },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  async assignResponsible(
+    db: Db,
+    input: {
+      implementationId: string;
+      responsibleUserId: string;
+      actorUserId: string;
+      actorName: string;
+      responsibleName: string;
+      implementationName: string;
+      previousResponsibleUserId: string | null;
+      previousResponsibleName: string | null;
+      assignedAt: Date;
+    },
+  ) {
+    await db.implementation.update({
+      where: { id: input.implementationId },
+      data: {
+        responsibleUserId: input.responsibleUserId,
+        responsibleAssignedById: input.actorUserId,
+        responsibleAssignedAt: input.assignedAt,
+        receivedAt: null,
+        receivedById: null,
+        status: "WAITING_RECEIPT",
+      },
+    });
+    await db.implementationEvent.create({
+      data: {
+        implementationId: input.implementationId,
+        actorUserId: input.actorUserId,
+        actorName: input.actorName,
+        eventType: input.previousResponsibleUserId
+          ? "RESPONSIBLE_REASSIGNED"
+          : "RESPONSIBLE_ASSIGNED",
+        description: input.previousResponsibleUserId
+          ? `Responsável alterado de ${input.previousResponsibleName ?? "usuário anterior"} para ${input.responsibleName}. A confirmação de recebimento foi reiniciada.`
+          : `Responsável ${input.responsibleName} atribuído à implantação. Aguardando confirmação de recebimento.`,
+        entityType: "IMPLEMENTATION_RESPONSIBLE",
+        entityId: input.responsibleUserId,
+        previousValues: input.previousResponsibleUserId
+          ? {
+              responsibleUserId: input.previousResponsibleUserId,
+              responsibleName: input.previousResponsibleName,
+            }
+          : undefined,
+        newValues: {
+          responsibleUserId: input.responsibleUserId,
+          responsibleName: input.responsibleName,
+          status: "WAITING_RECEIPT",
+        },
+      },
+    });
+    await db.notification.create({
+      data: {
+        userId: input.responsibleUserId,
+        type: "IMPLEMENTATION_ASSIGNED",
+        title: "Implantação atribuída a você",
+        message: `Você foi definido como responsável por “${input.implementationName}”. Confirme o recebimento para iniciar o planejamento.`,
+        entityType: "IMPLEMENTATION",
+        entityId: input.implementationId,
+      },
+    });
+  }
+
+  async confirmReceipt(
+    db: Db,
+    input: {
+      implementationId: string;
+      actorUserId: string;
+      actorName: string;
+      receivedAt: Date;
+      overrideReason?: string;
+    },
+  ) {
+    await db.implementation.update({
+      where: { id: input.implementationId },
+      data: {
+        receivedAt: input.receivedAt,
+        receivedById: input.actorUserId,
+        status: "IN_PROGRESS",
+      },
+    });
+    await db.implementationEvent.create({
+      data: {
+        implementationId: input.implementationId,
+        actorUserId: input.actorUserId,
+        actorName: input.actorName,
+        eventType: "IMPLEMENTATION_RECEIVED",
+        description: input.overrideReason
+          ? "Recebimento confirmado por usuário autorizado em caráter excepcional."
+          : "Responsável confirmou o recebimento da implantação.",
+        entityType: "IMPLEMENTATION",
+        entityId: input.implementationId,
+        previousValues: { status: "WAITING_RECEIPT" },
+        newValues: {
+          status: "IN_PROGRESS",
+          receivedAt: input.receivedAt.toISOString(),
+          receivedById: input.actorUserId,
+        },
+        reason: input.overrideReason,
+      },
+    });
+  }
+
   createFromSnapshot(
     db: Db,
     input: {
       name: string;
       description: string | null;
+      originalExpectedCompletionAt?: Date | null;
+      commercialNotes?: string | null;
       templateId: string | null;
       captured: CapturedContext;
       snapshot: ImplementationSnapshot | null;
@@ -323,11 +522,15 @@ export class ImplementationsRepository {
         id: implementationId,
         name: input.name,
         description: input.description,
+        originalExpectedCompletionAt:
+          input.originalExpectedCompletionAt ?? null,
+        currentExpectedCompletionAt: input.originalExpectedCompletionAt ?? null,
+        commercialNotes: input.commercialNotes ?? null,
         templateId: input.templateId,
         templateName: template?.templateName ?? null,
         templateDescription: template?.templateDescription ?? null,
         ...input.captured,
-        status: "IN_PROGRESS",
+        status: "WAITING_ASSIGNMENT",
         stages: {
           create: (template?.stages ?? []).map((stage) => ({
             sourceStageId: stage.sourceStageId,
@@ -349,13 +552,32 @@ export class ImplementationsRepository {
 
   update(
     id: string,
-    data: { name: string; description: string | null },
+    data: {
+      name: string;
+      description: string | null;
+      commercialNotes?: string | null;
+    },
   ) {
-    return prisma.implementation.update({ where: { id }, data, select: { id: true } });
+    return prisma.implementation.update({
+      where: { id },
+      data,
+      select: { id: true },
+    });
   }
 
-  cancel(id: string) {
-    return prisma.implementation.update({
+  updateCurrentForecast(
+    id: string,
+    currentExpectedCompletionAt: Date | null,
+    db: Db = prisma,
+  ) {
+    return db.implementation.update({
+      where: { id },
+      data: { currentExpectedCompletionAt },
+    });
+  }
+
+  cancel(id: string, db: Db = prisma) {
+    return db.implementation.update({
       where: { id },
       data: { status: "CANCELLED" },
       select: { id: true },
@@ -380,16 +602,31 @@ export class ImplementationsRepository {
 
   createStage(
     db: Db,
-    data: { implementationId: string; name: string; description: string | null; order: number },
+    data: {
+      implementationId: string;
+      name: string;
+      description: string | null;
+      plannedStartAt: Date | null;
+      plannedEndAt: Date | null;
+      order: number;
+    },
   ) {
-    return db.implementationStage.create({ data: { ...data, status: "NOT_STARTED" } });
+    return db.implementationStage.create({
+      data: { ...data, status: "NOT_STARTED" },
+    });
   }
 
   updateStage(
+    db: Db,
     id: string,
-    data: { name: string; description: string | null },
+    data: {
+      name: string;
+      description: string | null;
+      plannedStartAt: Date | null;
+      plannedEndAt: Date | null;
+    },
   ) {
-    return prisma.implementationStage.update({ where: { id }, data });
+    return db.implementationStage.update({ where: { id }, data });
   }
 
   findStage(id: string, db: Db = prisma) {
