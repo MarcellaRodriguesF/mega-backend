@@ -1,6 +1,6 @@
 ﻿# Estado do módulo de Implantações
 
-Atualizado em 08/12/2026. Este documento descreve a implementação local nas branches `develop` do backend e frontend. As migrations válidas foram aplicadas ao banco local após backup; alguns fluxos E2E ainda não estão cobertos.
+Atualizado em 08/12/2026. Este documento descreve a implementação local nas branches `develop` do backend e frontend. As migrations válidas da área de Implementações foram aplicadas ao banco local após backup; alguns fluxos E2E dessa área ainda não estão cobertos.
 
 ## Entregue nesta rodada
 

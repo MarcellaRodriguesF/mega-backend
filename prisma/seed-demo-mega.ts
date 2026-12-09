@@ -118,6 +118,15 @@ async function main() {
     ["PROVIDERS_ACCESS", "Acessar provedores", "PROVIDERS"],
     ["TECHNICIANS_ACCESS", "Acessar técnicos", "TECHNICIANS"],
     ["OCCURRENCES_ACCESS", "Acessar chamados", "OCCURRENCES"],
+    ["TICKETS_CREATE", "Criar chamados", "OCCURRENCES"],
+    ["TICKETS_UPDATE", "Editar chamados", "OCCURRENCES"],
+    ["TICKETS_CHANGE_STATUS", "Alterar status de chamados", "OCCURRENCES"],
+    ["TICKETS_CLOSE", "Concluir chamados", "OCCURRENCES"],
+    ["TICKETS_REOPEN", "Reabrir chamados", "OCCURRENCES"],
+    ["TICKETS_IMPORT", "Importar chamados", "OCCURRENCES"],
+    ["TICKETS_EXPORT", "Exportar chamados", "OCCURRENCES"],
+    ["TICKETS_HISTORY", "Consultar histórico de chamados", "OCCURRENCES"],
+    ["TICKETS_MANAGE_REASONS", "Configurar motivos de chamados", "OCCURRENCES"],
     ["REPORTS_ACCESS", "Acessar relatórios", "REPORTS"],
     ["SETTINGS_ACCESS", "Acessar configurações", "SETTINGS"],
     ["USERS_ACCESS", "Acessar usuários", "USERS"],
@@ -165,6 +174,14 @@ async function main() {
     "PROVIDERS_ACCESS",
     "TECHNICIANS_ACCESS",
     "OCCURRENCES_ACCESS",
+    "TICKETS_CREATE",
+    "TICKETS_UPDATE",
+    "TICKETS_CHANGE_STATUS",
+    "TICKETS_CLOSE",
+    "TICKETS_REOPEN",
+    "TICKETS_IMPORT",
+    "TICKETS_EXPORT",
+    "TICKETS_HISTORY",
     "REPORTS_ACCESS",
   ]);
 
@@ -176,6 +193,14 @@ async function main() {
     "ACTIVITIES_ACCESS",
     "ACTIVITIES_EXECUTE",
     "OCCURRENCES_ACCESS",
+    "TICKETS_CREATE",
+    "TICKETS_UPDATE",
+    "TICKETS_CHANGE_STATUS",
+    "TICKETS_CLOSE",
+    "TICKETS_REOPEN",
+    "TICKETS_IMPORT",
+    "TICKETS_EXPORT",
+    "TICKETS_HISTORY",
   ]);
 
   for (const permission of permissionRecords) {
@@ -192,7 +217,8 @@ async function main() {
     if (
       !engineerCodes.has(permission.code) &&
       !executorCodes.has(permission.code) &&
-      permission.code !== "IMPLEMENTATIONS_RECEIVE_OVERRIDE"
+      permission.code !== "IMPLEMENTATIONS_RECEIVE_OVERRIDE" &&
+      permission.code !== "TICKETS_MANAGE_REASONS"
     ) {
       profileList.push(profiles.engineer);
     }

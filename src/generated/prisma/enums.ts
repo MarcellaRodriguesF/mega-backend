@@ -65,6 +65,15 @@ export const ImplementationWorkStatus = {
 export type ImplementationWorkStatus = (typeof ImplementationWorkStatus)[keyof typeof ImplementationWorkStatus]
 
 
+export const TicketStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CLOSED: 'CLOSED'
+} as const
+
+export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus]
+
+
 export const ImplementationDocumentCategory = {
   PROPOSAL: 'PROPOSAL',
   CONTRACT: 'CONTRACT',

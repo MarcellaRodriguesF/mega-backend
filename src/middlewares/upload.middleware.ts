@@ -16,24 +16,17 @@ function formatMaxSize(bytes: number) {
   return `${bytes} bytes`;
 }
 
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: {
-    fileSize: env.fileMaxSizeBytes,
-    files: 1,
-    fields: 8,
-    parts: 12,
-  },
-});
+function parseUpload(maxBytes: number) {
+  return multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: maxBytes, files: 1, fields: 8, parts: 12 },
+  }).single("file");
+}
 
-const parseSingleFile = upload.single("file");
-
-export function uploadSingleFile(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
-  parseSingleFile(req, res, (error: unknown) => {
+function handleUpload(maxBytes: number) {
+  const parseSingleFile = parseUpload(maxBytes);
+  return (req: Request, res: Response, next: NextFunction) => {
+    parseSingleFile(req, res, (error: unknown) => {
     if (!error) {
       next();
       return;
@@ -42,7 +35,7 @@ export function uploadSingleFile(
     if (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE") {
       next(
         new ApiError(
-          `O arquivo excede o tamanho máximo de ${formatMaxSize(env.fileMaxSizeBytes)}.`,
+          `O arquivo excede o tamanho máximo de ${formatMaxSize(maxBytes)}.`,
           413,
           "FILE_TOO_LARGE",
         ),
@@ -57,5 +50,12 @@ export function uploadSingleFile(
         "FILE_UPLOAD_ERROR",
       ),
     );
-  });
+    });
+  };
+}
+
+export const uploadSingleFile = handleUpload(env.fileMaxSizeBytes);
+
+export function uploadSingleFileWithLimit(maxBytes: number) {
+  return handleUpload(maxBytes);
 }

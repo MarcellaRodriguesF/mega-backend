@@ -423,6 +423,9 @@ export const ModelName = {
   Notification: 'Notification',
   ImplementationDocument: 'ImplementationDocument',
   ImplementationEvent: 'ImplementationEvent',
+  TicketReason: 'TicketReason',
+  Ticket: 'Ticket',
+  TicketEvent: 'TicketEvent',
   ImplementationStage: 'ImplementationStage',
   Activity: 'Activity',
   ActivityDependency: 'ActivityDependency',
@@ -449,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "implementationFormField"
+    modelProps: "user" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "ticketReason" | "ticket" | "ticketEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "implementationFormField"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2377,6 +2380,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TicketReason: {
+      payload: Prisma.$TicketReasonPayload<ExtArgs>
+      fields: Prisma.TicketReasonFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TicketReasonFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TicketReasonFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>
+        }
+        findFirst: {
+          args: Prisma.TicketReasonFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TicketReasonFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>
+        }
+        findMany: {
+          args: Prisma.TicketReasonFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>[]
+        }
+        create: {
+          args: Prisma.TicketReasonCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>
+        }
+        createMany: {
+          args: Prisma.TicketReasonCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TicketReasonCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>[]
+        }
+        delete: {
+          args: Prisma.TicketReasonDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>
+        }
+        update: {
+          args: Prisma.TicketReasonUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>
+        }
+        deleteMany: {
+          args: Prisma.TicketReasonDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TicketReasonUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TicketReasonUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>[]
+        }
+        upsert: {
+          args: Prisma.TicketReasonUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketReasonPayload>
+        }
+        aggregate: {
+          args: Prisma.TicketReasonAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicketReason>
+        }
+        groupBy: {
+          args: Prisma.TicketReasonGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketReasonGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TicketReasonCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketReasonCountAggregateOutputType> | number
+        }
+      }
+    }
+    Ticket: {
+      payload: Prisma.$TicketPayload<ExtArgs>
+      fields: Prisma.TicketFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TicketFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TicketFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>
+        }
+        findFirst: {
+          args: Prisma.TicketFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TicketFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>
+        }
+        findMany: {
+          args: Prisma.TicketFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>[]
+        }
+        create: {
+          args: Prisma.TicketCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>
+        }
+        createMany: {
+          args: Prisma.TicketCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TicketCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>[]
+        }
+        delete: {
+          args: Prisma.TicketDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>
+        }
+        update: {
+          args: Prisma.TicketUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>
+        }
+        deleteMany: {
+          args: Prisma.TicketDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TicketUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TicketUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>[]
+        }
+        upsert: {
+          args: Prisma.TicketUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketPayload>
+        }
+        aggregate: {
+          args: Prisma.TicketAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicket>
+        }
+        groupBy: {
+          args: Prisma.TicketGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TicketCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketCountAggregateOutputType> | number
+        }
+      }
+    }
+    TicketEvent: {
+      payload: Prisma.$TicketEventPayload<ExtArgs>
+      fields: Prisma.TicketEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TicketEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TicketEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>
+        }
+        findFirst: {
+          args: Prisma.TicketEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TicketEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>
+        }
+        findMany: {
+          args: Prisma.TicketEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>[]
+        }
+        create: {
+          args: Prisma.TicketEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>
+        }
+        createMany: {
+          args: Prisma.TicketEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TicketEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>[]
+        }
+        delete: {
+          args: Prisma.TicketEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>
+        }
+        update: {
+          args: Prisma.TicketEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.TicketEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TicketEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TicketEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.TicketEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketEventPayload>
+        }
+        aggregate: {
+          args: Prisma.TicketEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicketEvent>
+        }
+        groupBy: {
+          args: Prisma.TicketEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TicketEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketEventCountAggregateOutputType> | number
+        }
+      }
+    }
     ImplementationStage: {
       payload: Prisma.$ImplementationStagePayload<ExtArgs>
       fields: Prisma.ImplementationStageFieldRefs
@@ -3670,6 +3895,55 @@ export const ImplementationEventScalarFieldEnum = {
 export type ImplementationEventScalarFieldEnum = (typeof ImplementationEventScalarFieldEnum)[keyof typeof ImplementationEventScalarFieldEnum]
 
 
+export const TicketReasonScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TicketReasonScalarFieldEnum = (typeof TicketReasonScalarFieldEnum)[keyof typeof TicketReasonScalarFieldEnum]
+
+
+export const TicketScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  companyId: 'companyId',
+  unitId: 'unitId',
+  providerId: 'providerId',
+  reasonId: 'reasonId',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  creatorName: 'creatorName',
+  status: 'status',
+  openedAt: 'openedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]
+
+
+export const TicketEventScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  actorUserId: 'actorUserId',
+  actorName: 'actorName',
+  eventType: 'eventType',
+  description: 'description',
+  previousValues: 'previousValues',
+  newValues: 'newValues',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type TicketEventScalarFieldEnum = (typeof TicketEventScalarFieldEnum)[keyof typeof TicketEventScalarFieldEnum]
+
+
 export const ImplementationStageScalarFieldEnum = {
   id: 'id',
   implementationId: 'implementationId',
@@ -4064,6 +4338,20 @@ export type ListEnumImplementationDocumentCategoryFieldRefInput<$PrismaModel> = 
 
 
 /**
+ * Reference to a field of type 'TicketStatus'
+ */
+export type EnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketStatus[]'
+ */
+export type ListEnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'ImplementationWorkStatus'
  */
 export type EnumImplementationWorkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImplementationWorkStatus'>
@@ -4281,6 +4569,9 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   implementationDocument?: Prisma.ImplementationDocumentOmit
   implementationEvent?: Prisma.ImplementationEventOmit
+  ticketReason?: Prisma.TicketReasonOmit
+  ticket?: Prisma.TicketOmit
+  ticketEvent?: Prisma.TicketEventOmit
   implementationStage?: Prisma.ImplementationStageOmit
   activity?: Prisma.ActivityOmit
   activityDependency?: Prisma.ActivityDependencyOmit

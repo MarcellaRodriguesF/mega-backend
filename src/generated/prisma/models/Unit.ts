@@ -213,6 +213,7 @@ export type UnitWhereInput = {
   connectivities?: Prisma.UnitConnectivityListRelationFilter
   implementations?: Prisma.ImplementationListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
+  tickets?: Prisma.TicketListRelationFilter
 }
 
 export type UnitOrderByWithRelationInput = {
@@ -231,6 +232,7 @@ export type UnitOrderByWithRelationInput = {
   connectivities?: Prisma.UnitConnectivityOrderByRelationAggregateInput
   implementations?: Prisma.ImplementationOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
+  tickets?: Prisma.TicketOrderByRelationAggregateInput
 }
 
 export type UnitWhereUniqueInput = Prisma.AtLeast<{
@@ -252,6 +254,7 @@ export type UnitWhereUniqueInput = Prisma.AtLeast<{
   connectivities?: Prisma.UnitConnectivityListRelationFilter
   implementations?: Prisma.ImplementationListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
+  tickets?: Prisma.TicketListRelationFilter
 }, "id">
 
 export type UnitOrderByWithAggregationInput = {
@@ -297,6 +300,7 @@ export type UnitCreateInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateInput = {
@@ -314,6 +318,7 @@ export type UnitUncheckedCreateInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUpdateInput = {
@@ -331,6 +336,7 @@ export type UnitUpdateInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateInput = {
@@ -348,6 +354,7 @@ export type UnitUncheckedUpdateInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitCreateManyInput = {
@@ -551,6 +558,22 @@ export type UnitUpdateOneWithoutImplementationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UnitUpdateToOneWithWhereWithoutImplementationsInput, Prisma.UnitUpdateWithoutImplementationsInput>, Prisma.UnitUncheckedUpdateWithoutImplementationsInput>
 }
 
+export type UnitCreateNestedOneWithoutTicketsInput = {
+  create?: Prisma.XOR<Prisma.UnitCreateWithoutTicketsInput, Prisma.UnitUncheckedCreateWithoutTicketsInput>
+  connectOrCreate?: Prisma.UnitCreateOrConnectWithoutTicketsInput
+  connect?: Prisma.UnitWhereUniqueInput
+}
+
+export type UnitUpdateOneWithoutTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.UnitCreateWithoutTicketsInput, Prisma.UnitUncheckedCreateWithoutTicketsInput>
+  connectOrCreate?: Prisma.UnitCreateOrConnectWithoutTicketsInput
+  upsert?: Prisma.UnitUpsertWithoutTicketsInput
+  disconnect?: Prisma.UnitWhereInput | boolean
+  delete?: Prisma.UnitWhereInput | boolean
+  connect?: Prisma.UnitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UnitUpdateToOneWithWhereWithoutTicketsInput, Prisma.UnitUpdateWithoutTicketsInput>, Prisma.UnitUncheckedUpdateWithoutTicketsInput>
+}
+
 export type UnitCreateNestedOneWithoutActivitiesInput = {
   create?: Prisma.XOR<Prisma.UnitCreateWithoutActivitiesInput, Prisma.UnitUncheckedCreateWithoutActivitiesInput>
   connectOrCreate?: Prisma.UnitCreateOrConnectWithoutActivitiesInput
@@ -581,6 +604,7 @@ export type UnitCreateWithoutCompanyInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutCompanyInput = {
@@ -597,6 +621,7 @@ export type UnitUncheckedCreateWithoutCompanyInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutCompanyInput = {
@@ -653,6 +678,7 @@ export type UnitCreateWithoutCompanyDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutCompanyDocumentsInput = {
@@ -669,6 +695,7 @@ export type UnitUncheckedCreateWithoutCompanyDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutCompanyDocumentsInput = {
@@ -701,6 +728,7 @@ export type UnitUpdateWithoutCompanyDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutCompanyDocumentsInput = {
@@ -717,6 +745,7 @@ export type UnitUncheckedUpdateWithoutCompanyDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitCreateWithoutAddressInput = {
@@ -733,6 +762,7 @@ export type UnitCreateWithoutAddressInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutAddressInput = {
@@ -749,6 +779,7 @@ export type UnitUncheckedCreateWithoutAddressInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutAddressInput = {
@@ -781,6 +812,7 @@ export type UnitUpdateWithoutAddressInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutAddressInput = {
@@ -797,6 +829,7 @@ export type UnitUncheckedUpdateWithoutAddressInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitCreateWithoutDocumentsInput = {
@@ -813,6 +846,7 @@ export type UnitCreateWithoutDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutDocumentsInput = {
@@ -829,6 +863,7 @@ export type UnitUncheckedCreateWithoutDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutDocumentsInput = {
@@ -861,6 +896,7 @@ export type UnitUpdateWithoutDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutDocumentsInput = {
@@ -877,6 +913,7 @@ export type UnitUncheckedUpdateWithoutDocumentsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitCreateWithoutConnectivitiesInput = {
@@ -893,6 +930,7 @@ export type UnitCreateWithoutConnectivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutConnectivitiesInput = {
@@ -909,6 +947,7 @@ export type UnitUncheckedCreateWithoutConnectivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutConnectivitiesInput = {
@@ -941,6 +980,7 @@ export type UnitUpdateWithoutConnectivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutConnectivitiesInput = {
@@ -957,6 +997,7 @@ export type UnitUncheckedUpdateWithoutConnectivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitCreateWithoutImplementationsInput = {
@@ -973,6 +1014,7 @@ export type UnitCreateWithoutImplementationsInput = {
   companyDocuments?: Prisma.ProviderDocumentCreateNestedManyWithoutUnitInput
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutImplementationsInput = {
@@ -989,6 +1031,7 @@ export type UnitUncheckedCreateWithoutImplementationsInput = {
   companyDocuments?: Prisma.ProviderDocumentUncheckedCreateNestedManyWithoutUnitInput
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutImplementationsInput = {
@@ -1021,6 +1064,7 @@ export type UnitUpdateWithoutImplementationsInput = {
   companyDocuments?: Prisma.ProviderDocumentUpdateManyWithoutUnitNestedInput
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutImplementationsInput = {
@@ -1036,6 +1080,91 @@ export type UnitUncheckedUpdateWithoutImplementationsInput = {
   documents?: Prisma.UnitDocumentUncheckedUpdateManyWithoutUnitNestedInput
   companyDocuments?: Prisma.ProviderDocumentUncheckedUpdateManyWithoutUnitNestedInput
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
+}
+
+export type UnitCreateWithoutTicketsInput = {
+  id?: string
+  name: string
+  type: string
+  status?: string
+  observations?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutUnitsInput
+  address?: Prisma.UnitAddressCreateNestedOneWithoutUnitInput
+  documents?: Prisma.UnitDocumentCreateNestedManyWithoutUnitInput
+  companyDocuments?: Prisma.ProviderDocumentCreateNestedManyWithoutUnitInput
+  connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
+  implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUnitInput
+}
+
+export type UnitUncheckedCreateWithoutTicketsInput = {
+  id?: string
+  companyId: string
+  name: string
+  type: string
+  status?: string
+  observations?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  address?: Prisma.UnitAddressUncheckedCreateNestedOneWithoutUnitInput
+  documents?: Prisma.UnitDocumentUncheckedCreateNestedManyWithoutUnitInput
+  companyDocuments?: Prisma.ProviderDocumentUncheckedCreateNestedManyWithoutUnitInput
+  connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
+  implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUnitInput
+}
+
+export type UnitCreateOrConnectWithoutTicketsInput = {
+  where: Prisma.UnitWhereUniqueInput
+  create: Prisma.XOR<Prisma.UnitCreateWithoutTicketsInput, Prisma.UnitUncheckedCreateWithoutTicketsInput>
+}
+
+export type UnitUpsertWithoutTicketsInput = {
+  update: Prisma.XOR<Prisma.UnitUpdateWithoutTicketsInput, Prisma.UnitUncheckedUpdateWithoutTicketsInput>
+  create: Prisma.XOR<Prisma.UnitCreateWithoutTicketsInput, Prisma.UnitUncheckedCreateWithoutTicketsInput>
+  where?: Prisma.UnitWhereInput
+}
+
+export type UnitUpdateToOneWithWhereWithoutTicketsInput = {
+  where?: Prisma.UnitWhereInput
+  data: Prisma.XOR<Prisma.UnitUpdateWithoutTicketsInput, Prisma.UnitUncheckedUpdateWithoutTicketsInput>
+}
+
+export type UnitUpdateWithoutTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutUnitsNestedInput
+  address?: Prisma.UnitAddressUpdateOneWithoutUnitNestedInput
+  documents?: Prisma.UnitDocumentUpdateManyWithoutUnitNestedInput
+  companyDocuments?: Prisma.ProviderDocumentUpdateManyWithoutUnitNestedInput
+  connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
+  implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+}
+
+export type UnitUncheckedUpdateWithoutTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  address?: Prisma.UnitAddressUncheckedUpdateOneWithoutUnitNestedInput
+  documents?: Prisma.UnitDocumentUncheckedUpdateManyWithoutUnitNestedInput
+  companyDocuments?: Prisma.ProviderDocumentUncheckedUpdateManyWithoutUnitNestedInput
+  connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
+  implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
 }
 
@@ -1053,6 +1182,7 @@ export type UnitCreateWithoutActivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentCreateNestedManyWithoutUnitInput
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutUnitInput
 }
 
 export type UnitUncheckedCreateWithoutActivitiesInput = {
@@ -1069,6 +1199,7 @@ export type UnitUncheckedCreateWithoutActivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentUncheckedCreateNestedManyWithoutUnitInput
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutUnitInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutUnitInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutUnitInput
 }
 
 export type UnitCreateOrConnectWithoutActivitiesInput = {
@@ -1101,6 +1232,7 @@ export type UnitUpdateWithoutActivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentUpdateManyWithoutUnitNestedInput
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutActivitiesInput = {
@@ -1117,6 +1249,7 @@ export type UnitUncheckedUpdateWithoutActivitiesInput = {
   companyDocuments?: Prisma.ProviderDocumentUncheckedUpdateManyWithoutUnitNestedInput
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitCreateManyCompanyInput = {
@@ -1143,6 +1276,7 @@ export type UnitUpdateWithoutCompanyInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateWithoutCompanyInput = {
@@ -1159,6 +1293,7 @@ export type UnitUncheckedUpdateWithoutCompanyInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutUnitNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutUnitNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUnitNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutUnitNestedInput
 }
 
 export type UnitUncheckedUpdateManyWithoutCompanyInput = {
@@ -1182,6 +1317,7 @@ export type UnitCountOutputType = {
   connectivities: number
   implementations: number
   activities: number
+  tickets: number
 }
 
 export type UnitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1190,6 +1326,7 @@ export type UnitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   connectivities?: boolean | UnitCountOutputTypeCountConnectivitiesArgs
   implementations?: boolean | UnitCountOutputTypeCountImplementationsArgs
   activities?: boolean | UnitCountOutputTypeCountActivitiesArgs
+  tickets?: boolean | UnitCountOutputTypeCountTicketsArgs
 }
 
 /**
@@ -1237,6 +1374,13 @@ export type UnitCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types
   where?: Prisma.ActivityWhereInput
 }
 
+/**
+ * UnitCountOutputType without action
+ */
+export type UnitCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketWhereInput
+}
+
 
 export type UnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1254,6 +1398,7 @@ export type UnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   connectivities?: boolean | Prisma.Unit$connectivitiesArgs<ExtArgs>
   implementations?: boolean | Prisma.Unit$implementationsArgs<ExtArgs>
   activities?: boolean | Prisma.Unit$activitiesArgs<ExtArgs>
+  tickets?: boolean | Prisma.Unit$ticketsArgs<ExtArgs>
   _count?: boolean | Prisma.UnitCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unit"]>
 
@@ -1301,6 +1446,7 @@ export type UnitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   connectivities?: boolean | Prisma.Unit$connectivitiesArgs<ExtArgs>
   implementations?: boolean | Prisma.Unit$implementationsArgs<ExtArgs>
   activities?: boolean | Prisma.Unit$activitiesArgs<ExtArgs>
+  tickets?: boolean | Prisma.Unit$ticketsArgs<ExtArgs>
   _count?: boolean | Prisma.UnitCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UnitIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1320,6 +1466,7 @@ export type $UnitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     connectivities: Prisma.$UnitConnectivityPayload<ExtArgs>[]
     implementations: Prisma.$ImplementationPayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
+    tickets: Prisma.$TicketPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1731,6 +1878,7 @@ export interface Prisma__UnitClient<T, Null = never, ExtArgs extends runtime.Typ
   connectivities<T extends Prisma.Unit$connectivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unit$connectivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitConnectivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   implementations<T extends Prisma.Unit$implementationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unit$implementationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Unit$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unit$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tickets<T extends Prisma.Unit$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unit$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2305,6 +2453,30 @@ export type Unit$activitiesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ActivityScalarFieldEnum | Prisma.ActivityScalarFieldEnum[]
+}
+
+/**
+ * Unit.tickets
+ */
+export type Unit$ticketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Ticket
+   */
+  select?: Prisma.TicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Ticket
+   */
+  omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  where?: Prisma.TicketWhereInput
+  orderBy?: Prisma.TicketOrderByWithRelationInput | Prisma.TicketOrderByWithRelationInput[]
+  cursor?: Prisma.TicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
 }
 
 /**

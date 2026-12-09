@@ -77,6 +77,9 @@ export const ModelName = {
   Notification: 'Notification',
   ImplementationDocument: 'ImplementationDocument',
   ImplementationEvent: 'ImplementationEvent',
+  TicketReason: 'TicketReason',
+  Ticket: 'Ticket',
+  TicketEvent: 'TicketEvent',
   ImplementationStage: 'ImplementationStage',
   Activity: 'Activity',
   ActivityDependency: 'ActivityDependency',
@@ -544,6 +547,55 @@ export const ImplementationEventScalarFieldEnum = {
 } as const
 
 export type ImplementationEventScalarFieldEnum = (typeof ImplementationEventScalarFieldEnum)[keyof typeof ImplementationEventScalarFieldEnum]
+
+
+export const TicketReasonScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TicketReasonScalarFieldEnum = (typeof TicketReasonScalarFieldEnum)[keyof typeof TicketReasonScalarFieldEnum]
+
+
+export const TicketScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  companyId: 'companyId',
+  unitId: 'unitId',
+  providerId: 'providerId',
+  reasonId: 'reasonId',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  creatorName: 'creatorName',
+  status: 'status',
+  openedAt: 'openedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]
+
+
+export const TicketEventScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  actorUserId: 'actorUserId',
+  actorName: 'actorName',
+  eventType: 'eventType',
+  description: 'description',
+  previousValues: 'previousValues',
+  newValues: 'newValues',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type TicketEventScalarFieldEnum = (typeof TicketEventScalarFieldEnum)[keyof typeof TicketEventScalarFieldEnum]
 
 
 export const ImplementationStageScalarFieldEnum = {

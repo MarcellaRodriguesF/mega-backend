@@ -148,6 +148,21 @@ export type ImplementationDocument = Prisma.ImplementationDocumentModel
  */
 export type ImplementationEvent = Prisma.ImplementationEventModel
 /**
+ * Model TicketReason
+ * 
+ */
+export type TicketReason = Prisma.TicketReasonModel
+/**
+ * Model Ticket
+ * 
+ */
+export type Ticket = Prisma.TicketModel
+/**
+ * Model TicketEvent
+ * 
+ */
+export type TicketEvent = Prisma.TicketEventModel
+/**
  * Model ImplementationStage
  * 
  */

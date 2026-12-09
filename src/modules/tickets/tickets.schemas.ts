@@ -1,0 +1,116 @@
+import { z } from "zod";
+
+export const ticketStatuses = ["OPEN", "IN_PROGRESS", "CLOSED"] as const;
+const uuid = (message: string) => z.string().uuid(message);
+const text = (max: number, message: string) => z.string().trim().min(1, message).max(max);
+const optionalText = (max: number) => z.string().trim().max(max).nullish().transform((value) => value || null);
+
+export const createTicketSchema = z.object({
+  name: text(255, "Informe o nome do chamado."),
+  description: text(10000, "Informe a descrição do chamado."),
+  companyId: uuid("Selecione um cliente válido."),
+  unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
+  providerId: uuid("Selecione um provedor válido."),
+  reasonId: uuid("Selecione um motivo válido."),
+  assignedToId: uuid("Selecione um responsável válido.").nullable().optional(),
+});
+
+export const updateTicketSchema = z.object({
+  name: text(255, "Informe o nome do chamado.").optional(),
+  description: text(10000, "Informe a descrição do chamado.").optional(),
+  companyId: uuid("Selecione um cliente válido.").optional(),
+  unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
+  providerId: uuid("Selecione um provedor válido.").optional(),
+  reasonId: uuid("Selecione um motivo válido.").optional(),
+  assignedToId: uuid("Selecione um responsável válido.").nullable().optional(),
+}).refine((value) => Object.keys(value).length > 0, "Informe ao menos um campo para atualizar.");
+
+export const ticketStatusSchema = z.object({
+  status: z.enum(ticketStatuses),
+  reason: optionalText(2000),
+});
+
+export const createTicketReasonSchema = z.object({
+  name: text(120, "Informe o motivo.").transform((value) => value.replace(/\s+/g, " ")),
+  description: optionalText(500),
+});
+
+export const updateTicketReasonSchema = z.object({
+  name: text(120, "Informe o motivo.").transform((value) => value.replace(/\s+/g, " ")).optional(),
+  description: optionalText(500).optional(),
+  isActive: z.boolean().optional(),
+}).refine((value) => Object.keys(value).length > 0, "Informe ao menos um campo para atualizar.");
+
+const ticketQueryShape = {
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  search: z.string().trim().max(255).optional(),
+  companyId: uuid("Cliente inválido.").optional(),
+  unitId: uuid("Unidade inválida.").optional(),
+  providerId: uuid("Provedor inválido.").optional(),
+  reasonId: uuid("Motivo inválido.").optional(),
+  status: z.enum(ticketStatuses).optional(),
+  openedFrom: z.iso.date().optional(),
+  openedTo: z.iso.date().optional(),
+  closedFrom: z.iso.date().optional(),
+  closedTo: z.iso.date().optional(),
+  sortBy: z.enum(["openedAt", "closedAt", "name", "status", "createdAt", "company", "unit", "provider", "reason"]).default("openedAt"),
+  sortDirection: z.enum(["asc", "desc"]).default("desc"),
+};
+
+const ticketFiltersObjectSchema = z.object({
+  search: ticketQueryShape.search,
+  companyId: ticketQueryShape.companyId,
+  unitId: ticketQueryShape.unitId,
+  providerId: ticketQueryShape.providerId,
+  reasonId: ticketQueryShape.reasonId,
+  status: ticketQueryShape.status,
+  openedFrom: ticketQueryShape.openedFrom,
+  openedTo: ticketQueryShape.openedTo,
+  closedFrom: ticketQueryShape.closedFrom,
+  closedTo: ticketQueryShape.closedTo,
+  sortBy: ticketQueryShape.sortBy,
+  sortDirection: ticketQueryShape.sortDirection,
+});
+
+export const ticketFiltersSchema = ticketFiltersObjectSchema
+  .refine((query) => !query.openedFrom || !query.openedTo || query.openedFrom <= query.openedTo, {
+    message: "O início do período de abertura não pode ser posterior ao fim.", path: ["openedFrom"],
+  })
+  .refine((query) => !query.closedFrom || !query.closedTo || query.closedFrom <= query.closedTo, {
+    message: "O início do período de conclusão não pode ser posterior ao fim.", path: ["closedFrom"],
+  });
+
+export const listTicketsQuerySchema = z.object(ticketQueryShape).refine((query) => !query.openedFrom || !query.openedTo || query.openedFrom <= query.openedTo, {
+  message: "O início do período de abertura não pode ser posterior ao fim.", path: ["openedFrom"],
+}).refine((query) => !query.closedFrom || !query.closedTo || query.closedFrom <= query.closedTo, {
+  message: "O início do período de conclusão não pode ser posterior ao fim.", path: ["closedFrom"],
+});
+
+export const listReasonsQuerySchema = z.object({ includeInactive: z.enum(["true", "false"]).default("false") });
+
+export const importMappingSchema = z.object({
+  name: z.string().optional(),
+  description: z.string().optional(),
+  company: z.string().optional(),
+  unit: z.string().optional(),
+  provider: z.string().optional(),
+  reason: z.string().optional(),
+  status: z.string().optional(),
+  openedAt: z.string().optional(),
+  closedAt: z.string().optional(),
+});
+
+export const importOptionsSchema = z.object({
+  mapping: importMappingSchema.optional(),
+  importValidRowsOnly: z.enum(["true", "false"]).default("false"),
+});
+
+export type CreateTicketInput = z.infer<typeof createTicketSchema>;
+export type UpdateTicketInput = z.infer<typeof updateTicketSchema>;
+export type TicketStatusInput = z.infer<typeof ticketStatusSchema>;
+export type CreateTicketReasonInput = z.infer<typeof createTicketReasonSchema>;
+export type UpdateTicketReasonInput = z.infer<typeof updateTicketReasonSchema>;
+export type ListTicketsQuery = z.infer<typeof listTicketsQuerySchema>;
+export type TicketFilters = z.infer<typeof ticketFiltersSchema>;
+export type ImportMapping = z.infer<typeof importMappingSchema>;

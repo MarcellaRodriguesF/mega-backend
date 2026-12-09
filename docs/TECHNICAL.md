@@ -3,6 +3,7 @@
 ## Stack
 
 ### Frontend
+
 - Next.js
 - TypeScript
 - TanStack Query
@@ -11,6 +12,7 @@
 - CSS Modules
 
 ### Backend
+
 - Node.js
 - TypeScript
 - Express
@@ -18,10 +20,12 @@
 - Zod
 
 ### Database
+
 - PostgreSQL
 - Prisma Migrate
 
 ### Authentication
+
 - JWT
 - bcrypt
 
@@ -168,3 +172,4 @@ Development rules
 - `POST /api/v1/implementations/:id/schedule-import/preview` valida linhas CSV enviadas como JSON; `POST /api/v1/implementations/:id/schedule-import` revalida e grava etapas, atividades, dependencias e atribuicoes em transacao. Ambos exigem `ACTIVITIES_PLAN`. A interface aceita CSV UTF-8 de ate 2 MB/500 linhas e publica um modelo. XLSX segue pendente. Nao ha limite de risco definido; nao inferir um.
 - `GET /api/v1/implementations/dashboard` e a tela `/implementations/dashboard` exibem contagens de ativas, atrasadas, no prazo, aguardando atribuição/recebimento e concluídas, além de progresso e lista de atrasos. Filtros gerenciais e critério de risco configurável ainda estão pendentes.
 - `GET /api/v1/notifications/unread-count` retorna a contagem total para o usuário autenticado; `PATCH /api/v1/notifications/read-all` marca em lote somente as notificações daquele usuário.
+```

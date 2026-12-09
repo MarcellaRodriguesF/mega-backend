@@ -207,6 +207,15 @@ const main = async () => {
       description: "Permite acessar o módulo de chamados",
       module: "OCCURRENCES",
     },
+    { code: "TICKETS_CREATE", name: "Criar chamados", description: "Permite abrir novos chamados", module: "OCCURRENCES" },
+    { code: "TICKETS_UPDATE", name: "Editar chamados", description: "Permite editar dados de chamados", module: "OCCURRENCES" },
+    { code: "TICKETS_CHANGE_STATUS", name: "Alterar status de chamados", description: "Permite iniciar e atualizar chamados", module: "OCCURRENCES" },
+    { code: "TICKETS_CLOSE", name: "Concluir chamados", description: "Permite concluir chamados", module: "OCCURRENCES" },
+    { code: "TICKETS_REOPEN", name: "Reabrir chamados", description: "Permite reabrir chamados concluídos", module: "OCCURRENCES" },
+    { code: "TICKETS_IMPORT", name: "Importar chamados", description: "Permite importar chamados em lote", module: "OCCURRENCES" },
+    { code: "TICKETS_EXPORT", name: "Exportar chamados", description: "Permite exportar chamados", module: "OCCURRENCES" },
+    { code: "TICKETS_HISTORY", name: "Consultar histórico de chamados", description: "Permite consultar histórico de chamados", module: "OCCURRENCES" },
+    { code: "TICKETS_MANAGE_REASONS", name: "Configurar motivos de chamados", description: "Permite cadastrar e manter motivos", module: "OCCURRENCES" },
     {
       code: "REPORTS_ACCESS",
       name: "Acessar relatórios",
@@ -287,6 +296,14 @@ const main = async () => {
     "PROVIDERS_ACCESS",
     "TECHNICIANS_ACCESS",
     "OCCURRENCES_ACCESS",
+    "TICKETS_CREATE",
+    "TICKETS_UPDATE",
+    "TICKETS_CHANGE_STATUS",
+    "TICKETS_CLOSE",
+    "TICKETS_REOPEN",
+    "TICKETS_IMPORT",
+    "TICKETS_EXPORT",
+    "TICKETS_HISTORY",
     "REPORTS_ACCESS",
   ];
 
@@ -302,6 +319,14 @@ const main = async () => {
     "ACTIVITIES_ACCESS",
     "ACTIVITIES_EXECUTE",
     "OCCURRENCES_ACCESS",
+    "TICKETS_CREATE",
+    "TICKETS_UPDATE",
+    "TICKETS_CHANGE_STATUS",
+    "TICKETS_CLOSE",
+    "TICKETS_REOPEN",
+    "TICKETS_IMPORT",
+    "TICKETS_EXPORT",
+    "TICKETS_HISTORY",
   ];
 
   // ==========================================

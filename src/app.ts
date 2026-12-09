@@ -17,6 +17,7 @@ import { formTemplatesRoutes } from "./modules/form-templates/form-templates.rou
 import { implementationsRoutes } from "./modules/implementations/implementations.routes.js";
 import { activitiesRoutes } from "./modules/activities/activities.routes.js";
 import { notificationsRoutes } from "./modules/notifications/notifications.routes.js";
+import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
 const app = express();
 
 app.use(
@@ -41,6 +42,7 @@ app.use("/api/v1/form-templates", formTemplatesRoutes);
 app.use("/api/v1/implementations", implementationsRoutes);
 app.use("/api/v1/activities", activitiesRoutes);
 app.use("/api/v1/notifications", notificationsRoutes);
+app.use("/api/v1/tickets", ticketsRoutes);
 app.use(errorMiddleware);
 
 export { app };
