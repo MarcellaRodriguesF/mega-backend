@@ -8,14 +8,28 @@ const transitions: Record<TicketStatus, TicketStatus[]> = {
   CLOSED: ["OPEN"],
 };
 
-export function assertTicketTransition(current: TicketStatus, next: TicketStatus) {
+export function assertTicketTransition(
+  current: TicketStatus,
+  next: TicketStatus,
+) {
   if (!transitions[current].includes(next)) {
-    throw new ApiError("Transição de status inválida.", 409, "TICKET_STATUS_TRANSITION_INVALID");
+    throw new ApiError(
+      "Transição de status inválida.",
+      409,
+      "TICKET_STATUS_TRANSITION_INVALID",
+    );
   }
 }
 
-export function ticketDurationSeconds(openedAt: Date, closedAt: Date | null, now = new Date()) {
-  return Math.max(0, Math.floor(((closedAt ?? now).getTime() - openedAt.getTime()) / 1000));
+export function ticketDurationSeconds(
+  openedAt: Date,
+  closedAt: Date | null,
+  now = new Date(),
+) {
+  return Math.max(
+    0,
+    Math.floor(((closedAt ?? now).getTime() - openedAt.getTime()) / 1000),
+  );
 }
 
 export function formatTicketDuration(seconds: number) {

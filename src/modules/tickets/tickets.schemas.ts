@@ -2,8 +2,15 @@ import { z } from "zod";
 
 export const ticketStatuses = ["OPEN", "IN_PROGRESS", "CLOSED"] as const;
 const uuid = (message: string) => z.string().uuid(message);
-const text = (max: number, message: string) => z.string().trim().min(1, message).max(max);
-const optionalText = (max: number) => z.string().trim().max(max).nullish().transform((value) => value || null);
+const text = (max: number, message: string) =>
+  z.string().trim().min(1, message).max(max);
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .nullish()
+    .transform((value) => value || null);
 
 export const createTicketSchema = z.object({
   name: text(255, "Informe o nome do chamado."),
@@ -15,15 +22,22 @@ export const createTicketSchema = z.object({
   assignedToId: uuid("Selecione um responsável válido.").nullable().optional(),
 });
 
-export const updateTicketSchema = z.object({
-  name: text(255, "Informe o nome do chamado.").optional(),
-  description: text(10000, "Informe a descrição do chamado.").optional(),
-  companyId: uuid("Selecione um cliente válido.").optional(),
-  unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
-  providerId: uuid("Selecione um provedor válido.").optional(),
-  reasonId: uuid("Selecione um motivo válido.").optional(),
-  assignedToId: uuid("Selecione um responsável válido.").nullable().optional(),
-}).refine((value) => Object.keys(value).length > 0, "Informe ao menos um campo para atualizar.");
+export const updateTicketSchema = z
+  .object({
+    name: text(255, "Informe o nome do chamado.").optional(),
+    description: text(10000, "Informe a descrição do chamado.").optional(),
+    companyId: uuid("Selecione um cliente válido.").optional(),
+    unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
+    providerId: uuid("Selecione um provedor válido.").optional(),
+    reasonId: uuid("Selecione um motivo válido.").optional(),
+    assignedToId: uuid("Selecione um responsável válido.")
+      .nullable()
+      .optional(),
+  })
+  .refine(
+    (value) => Object.keys(value).length > 0,
+    "Informe ao menos um campo para atualizar.",
+  );
 
 export const ticketStatusSchema = z.object({
   status: z.enum(ticketStatuses),
@@ -31,15 +45,24 @@ export const ticketStatusSchema = z.object({
 });
 
 export const createTicketReasonSchema = z.object({
-  name: text(120, "Informe o motivo.").transform((value) => value.replace(/\s+/g, " ")),
+  name: text(120, "Informe o motivo.").transform((value) =>
+    value.replace(/\s+/g, " "),
+  ),
   description: optionalText(500),
 });
 
-export const updateTicketReasonSchema = z.object({
-  name: text(120, "Informe o motivo.").transform((value) => value.replace(/\s+/g, " ")).optional(),
-  description: optionalText(500).optional(),
-  isActive: z.boolean().optional(),
-}).refine((value) => Object.keys(value).length > 0, "Informe ao menos um campo para atualizar.");
+export const updateTicketReasonSchema = z
+  .object({
+    name: text(120, "Informe o motivo.")
+      .transform((value) => value.replace(/\s+/g, " "))
+      .optional(),
+    description: optionalText(500).optional(),
+    isActive: z.boolean().optional(),
+  })
+  .refine(
+    (value) => Object.keys(value).length > 0,
+    "Informe ao menos um campo para atualizar.",
+  );
 
 const ticketQueryShape = {
   page: z.coerce.number().int().min(1).default(1),
@@ -54,7 +77,19 @@ const ticketQueryShape = {
   openedTo: z.iso.date().optional(),
   closedFrom: z.iso.date().optional(),
   closedTo: z.iso.date().optional(),
-  sortBy: z.enum(["openedAt", "closedAt", "name", "status", "createdAt", "company", "unit", "provider", "reason"]).default("openedAt"),
+  sortBy: z
+    .enum([
+      "openedAt",
+      "closedAt",
+      "name",
+      "status",
+      "createdAt",
+      "company",
+      "unit",
+      "provider",
+      "reason",
+    ])
+    .default("openedAt"),
   sortDirection: z.enum(["asc", "desc"]).default("desc"),
 };
 
@@ -74,20 +109,55 @@ const ticketFiltersObjectSchema = z.object({
 });
 
 export const ticketFiltersSchema = ticketFiltersObjectSchema
-  .refine((query) => !query.openedFrom || !query.openedTo || query.openedFrom <= query.openedTo, {
-    message: "O início do período de abertura não pode ser posterior ao fim.", path: ["openedFrom"],
-  })
-  .refine((query) => !query.closedFrom || !query.closedTo || query.closedFrom <= query.closedTo, {
-    message: "O início do período de conclusão não pode ser posterior ao fim.", path: ["closedFrom"],
-  });
+  .refine(
+    (query) =>
+      !query.openedFrom ||
+      !query.openedTo ||
+      query.openedFrom <= query.openedTo,
+    {
+      message: "O início do período de abertura não pode ser posterior ao fim.",
+      path: ["openedFrom"],
+    },
+  )
+  .refine(
+    (query) =>
+      !query.closedFrom ||
+      !query.closedTo ||
+      query.closedFrom <= query.closedTo,
+    {
+      message:
+        "O início do período de conclusão não pode ser posterior ao fim.",
+      path: ["closedFrom"],
+    },
+  );
 
-export const listTicketsQuerySchema = z.object(ticketQueryShape).refine((query) => !query.openedFrom || !query.openedTo || query.openedFrom <= query.openedTo, {
-  message: "O início do período de abertura não pode ser posterior ao fim.", path: ["openedFrom"],
-}).refine((query) => !query.closedFrom || !query.closedTo || query.closedFrom <= query.closedTo, {
-  message: "O início do período de conclusão não pode ser posterior ao fim.", path: ["closedFrom"],
+export const listTicketsQuerySchema = z
+  .object(ticketQueryShape)
+  .refine(
+    (query) =>
+      !query.openedFrom ||
+      !query.openedTo ||
+      query.openedFrom <= query.openedTo,
+    {
+      message: "O início do período de abertura não pode ser posterior ao fim.",
+      path: ["openedFrom"],
+    },
+  )
+  .refine(
+    (query) =>
+      !query.closedFrom ||
+      !query.closedTo ||
+      query.closedFrom <= query.closedTo,
+    {
+      message:
+        "O início do período de conclusão não pode ser posterior ao fim.",
+      path: ["closedFrom"],
+    },
+  );
+
+export const listReasonsQuerySchema = z.object({
+  includeInactive: z.enum(["true", "false"]).default("false"),
 });
-
-export const listReasonsQuerySchema = z.object({ includeInactive: z.enum(["true", "false"]).default("false") });
 
 export const importMappingSchema = z.object({
   name: z.string().optional(),

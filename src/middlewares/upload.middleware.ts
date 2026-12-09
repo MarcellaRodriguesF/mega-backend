@@ -27,29 +27,32 @@ function handleUpload(maxBytes: number) {
   const parseSingleFile = parseUpload(maxBytes);
   return (req: Request, res: Response, next: NextFunction) => {
     parseSingleFile(req, res, (error: unknown) => {
-    if (!error) {
-      next();
-      return;
-    }
+      if (!error) {
+        next();
+        return;
+      }
 
-    if (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE") {
+      if (
+        error instanceof multer.MulterError &&
+        error.code === "LIMIT_FILE_SIZE"
+      ) {
+        next(
+          new ApiError(
+            `O arquivo excede o tamanho máximo de ${formatMaxSize(maxBytes)}.`,
+            413,
+            "FILE_TOO_LARGE",
+          ),
+        );
+        return;
+      }
+
       next(
         new ApiError(
-          `O arquivo excede o tamanho máximo de ${formatMaxSize(maxBytes)}.`,
-          413,
-          "FILE_TOO_LARGE",
+          "Não foi possível processar o arquivo enviado.",
+          400,
+          "FILE_UPLOAD_ERROR",
         ),
       );
-      return;
-    }
-
-    next(
-      new ApiError(
-        "Não foi possível processar o arquivo enviado.",
-        400,
-        "FILE_UPLOAD_ERROR",
-      ),
-    );
     });
   };
 }

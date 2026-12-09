@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import { createHash } from "node:crypto";
@@ -32,11 +31,7 @@ function idFor(key: string) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-async function put(
-  model: string,
-  key: string,
-  data: Record<string, any>,
-) {
+async function put(model: string, key: string, data: Record<string, any>) {
   const id = idFor(key);
 
   return db[model].upsert({
@@ -63,8 +58,7 @@ async function putBy(
   return db[model].create({ data });
 }
 
-const date = (value: string) =>
-  new Date(`${value}T12:00:00.000Z`);
+const date = (value: string) => new Date(`${value}T12:00:00.000Z`);
 
 async function main() {
   console.log("Criando base demonstrativa da Mega...");
@@ -74,21 +68,33 @@ async function main() {
   // ==========================================
 
   const profiles = {
-    admin: await putBy("accessProfile", { name: "ADMINISTRADOR" }, {
-      name: "ADMINISTRADOR",
-      description: "Acesso administrativo do sistema",
-      status: "ACTIVE",
-    }),
-    engineer: await putBy("accessProfile", { name: "ENGENHEIRO" }, {
-      name: "ENGENHEIRO",
-      description: "Gestão técnica e acompanhamento operacional",
-      status: "ACTIVE",
-    }),
-    executor: await putBy("accessProfile", { name: "EXECUTOR" }, {
-      name: "EXECUTOR",
-      description: "Execução e atualização das atividades atribuídas",
-      status: "ACTIVE",
-    }),
+    admin: await putBy(
+      "accessProfile",
+      { name: "ADMINISTRADOR" },
+      {
+        name: "ADMINISTRADOR",
+        description: "Acesso administrativo do sistema",
+        status: "ACTIVE",
+      },
+    ),
+    engineer: await putBy(
+      "accessProfile",
+      { name: "ENGENHEIRO" },
+      {
+        name: "ENGENHEIRO",
+        description: "Gestão técnica e acompanhamento operacional",
+        status: "ACTIVE",
+      },
+    ),
+    executor: await putBy(
+      "accessProfile",
+      { name: "EXECUTOR" },
+      {
+        name: "EXECUTOR",
+        description: "Execução e atualização das atividades atribuídas",
+        status: "ACTIVE",
+      },
+    ),
   };
 
   const permissions = [
@@ -100,10 +106,26 @@ async function main() {
     ["IMPLEMENTATIONS_UPDATE", "Editar implantações", "IMPLEMENTATIONS"],
     ["IMPLEMENTATIONS_CANCEL", "Cancelar implantações", "IMPLEMENTATIONS"],
     ["IMPLEMENTATIONS_MANAGE_STAGES", "Gerenciar etapas", "IMPLEMENTATIONS"],
-    ["IMPLEMENTATIONS_MANAGE_DOCUMENTS", "Gerenciar documentos da implantação", "IMPLEMENTATIONS"],
-    ["IMPLEMENTATIONS_ASSIGN_RESPONSIBLE", "Atribuir responsável de implantação", "IMPLEMENTATIONS"],
-    ["IMPLEMENTATIONS_RECEIVE", "Confirmar recebimento da implantação", "IMPLEMENTATIONS"],
-    ["IMPLEMENTATIONS_RECEIVE_OVERRIDE", "Confirmar recebimento em nome do responsável", "IMPLEMENTATIONS"],
+    [
+      "IMPLEMENTATIONS_MANAGE_DOCUMENTS",
+      "Gerenciar documentos da implantação",
+      "IMPLEMENTATIONS",
+    ],
+    [
+      "IMPLEMENTATIONS_ASSIGN_RESPONSIBLE",
+      "Atribuir responsável de implantação",
+      "IMPLEMENTATIONS",
+    ],
+    [
+      "IMPLEMENTATIONS_RECEIVE",
+      "Confirmar recebimento da implantação",
+      "IMPLEMENTATIONS",
+    ],
+    [
+      "IMPLEMENTATIONS_RECEIVE_OVERRIDE",
+      "Confirmar recebimento em nome do responsável",
+      "IMPLEMENTATIONS",
+    ],
     ["ACTIVITIES_ACCESS", "Visualizar atividades", "ACTIVITIES"],
     ["ACTIVITIES_CREATE", "Criar atividades", "ACTIVITIES"],
     ["ACTIVITIES_UPDATE", "Editar atividades", "ACTIVITIES"],
@@ -130,7 +152,11 @@ async function main() {
     ["REPORTS_ACCESS", "Acessar relatórios", "REPORTS"],
     ["SETTINGS_ACCESS", "Acessar configurações", "SETTINGS"],
     ["USERS_ACCESS", "Acessar usuários", "USERS"],
-    ["ACCESS_PROFILES_ACCESS", "Acessar perfis e permissões", "ACCESS_PROFILES"],
+    [
+      "ACCESS_PROFILES_ACCESS",
+      "Acessar perfis e permissões",
+      "ACCESS_PROFILES",
+    ],
   ] as const;
 
   const permissionRecords: any[] = [];
@@ -206,12 +232,8 @@ async function main() {
   for (const permission of permissionRecords) {
     const profileList = [
       profiles.admin,
-      ...(engineerCodes.has(permission.code)
-        ? [profiles.engineer]
-        : []),
-      ...(executorCodes.has(permission.code)
-        ? [profiles.executor]
-        : []),
+      ...(engineerCodes.has(permission.code) ? [profiles.engineer] : []),
+      ...(executorCodes.has(permission.code) ? [profiles.executor] : []),
     ];
 
     if (
@@ -335,18 +357,14 @@ async function main() {
   const companies: Record<string, any> = {};
 
   for (const item of companiesData) {
-    companies[item.key] = await put(
-      "company",
-      `company:${item.key}`,
-      {
-        corporateName: item.corporateName,
-        tradeName: item.tradeName,
-        cnpj: item.cnpj,
-        relationshipStage: "CUSTOMER",
-        status: "ACTIVE",
-        observations: item.observations,
-      },
-    );
+    companies[item.key] = await put("company", `company:${item.key}`, {
+      corporateName: item.corporateName,
+      tradeName: item.tradeName,
+      cnpj: item.cnpj,
+      relationshipStage: "CUSTOMER",
+      status: "ACTIVE",
+      observations: item.observations,
+    });
   }
 
   // ==========================================
@@ -706,10 +724,7 @@ async function main() {
         ],
         [
           "Entrega",
-          [
-            "Documentar acesso e topologia",
-            "Formalizar ativação e SLA",
-          ],
+          ["Documentar acesso e topologia", "Formalizar ativação e SLA"],
         ],
       ],
     },
@@ -756,10 +771,7 @@ async function main() {
     });
 
     for (let si = 0; si < t.stages.length; si++) {
-      const [stageName, activityNames] = t.stages[si] as [
-        string,
-        string[],
-      ];
+      const [stageName, activityNames] = t.stages[si] as [string, string[]];
 
       const stage = await put(
         "templateStage",
@@ -827,20 +839,8 @@ async function main() {
       true,
       ["Aprovado", "Reprovado", "Não aplicável"],
     ],
-    [
-      "observations",
-      "Observações técnicas",
-      "TEXTAREA",
-      false,
-      null,
-    ],
-    [
-      "completion_date",
-      "Data da validação",
-      "DATE",
-      true,
-      null,
-    ],
+    ["observations", "Observações técnicas", "TEXTAREA", false, null],
+    ["completion_date", "Data da validação", "DATE", true, null],
   ] as const;
 
   for (let i = 0; i < formFields.length; i++) {
@@ -871,12 +871,7 @@ async function main() {
       status: "COMPLETED",
       started: "2026-08-04",
       completed: "2026-08-05",
-      progress: [
-        "COMPLETED",
-        "COMPLETED",
-        "COMPLETED",
-        "COMPLETED",
-      ],
+      progress: ["COMPLETED", "COMPLETED", "COMPLETED", "COMPLETED"],
     },
     {
       key: "delta-quatis",
@@ -886,12 +881,7 @@ async function main() {
       template: "cftv",
       status: "IN_PROGRESS",
       started: "2026-10-20",
-      progress: [
-        "COMPLETED",
-        "IN_PROGRESS",
-        "NOT_STARTED",
-        "NOT_STARTED",
-      ],
+      progress: ["COMPLETED", "IN_PROGRESS", "NOT_STARTED", "NOT_STARTED"],
     },
     {
       key: "alsol-caceres",
@@ -901,11 +891,7 @@ async function main() {
       template: "scada",
       status: "IN_PROGRESS",
       started: "2026-11-03",
-      progress: [
-        "COMPLETED",
-        "IN_PROGRESS",
-        "NOT_STARTED",
-      ],
+      progress: ["COMPLETED", "IN_PROGRESS", "NOT_STARTED"],
     },
     {
       key: "origo-franca",
@@ -915,12 +901,7 @@ async function main() {
       template: "cftv",
       status: "IN_PROGRESS",
       started: "2026-11-10",
-      progress: [
-        "COMPLETED",
-        "IN_PROGRESS",
-        "NOT_STARTED",
-        "NOT_STARTED",
-      ],
+      progress: ["COMPLETED", "IN_PROGRESS", "NOT_STARTED", "NOT_STARTED"],
     },
     {
       key: "vivo-joaodias",
@@ -930,11 +911,7 @@ async function main() {
       template: "scada",
       status: "IN_PROGRESS",
       started: "2026-11-17",
-      progress: [
-        "IN_PROGRESS",
-        "NOT_STARTED",
-        "NOT_STARTED",
-      ],
+      progress: ["IN_PROGRESS", "NOT_STARTED", "NOT_STARTED"],
     },
   ];
 
@@ -971,8 +948,7 @@ async function main() {
                   ? "Franca"
                   : "São Paulo",
         addressState:
-          def.unit === "ivi-vassouras" ||
-          def.unit === "delta-quatis"
+          def.unit === "ivi-vassouras" || def.unit === "delta-quatis"
             ? "RJ"
             : def.unit === "alsol-caceres"
               ? "MT"
@@ -1006,10 +982,7 @@ async function main() {
           description: sourceStage.description,
           order: si + 1,
           status: stageStatus,
-          startedAt:
-            stageStatus === "NOT_STARTED"
-              ? null
-              : date(def.started),
+          startedAt: stageStatus === "NOT_STARTED" ? null : date(def.started),
           completedAt:
             stageStatus === "COMPLETED"
               ? date(def.completed || def.started)
@@ -1017,11 +990,7 @@ async function main() {
         },
       );
 
-      for (
-        let ai = 0;
-        ai < sourceStage.activities.length;
-        ai++
-      ) {
+      for (let ai = 0; ai < sourceStage.activities.length; ai++) {
         const sourceActivity = sourceStage.activities[ai];
 
         const activityStatus =
@@ -1043,8 +1012,7 @@ async function main() {
                   : "São Paulo";
 
         const state =
-          def.unit === "ivi-vassouras" ||
-          def.unit === "delta-quatis"
+          def.unit === "ivi-vassouras" || def.unit === "delta-quatis"
             ? "RJ"
             : def.unit === "alsol-caceres"
               ? "MT"
@@ -1064,9 +1032,7 @@ async function main() {
             order: ai + 1,
             status: activityStatus,
             startedAt:
-              activityStatus === "NOT_STARTED"
-                ? null
-                : date(def.started),
+              activityStatus === "NOT_STARTED" ? null : date(def.started),
             completedAt:
               activityStatus === "COMPLETED"
                 ? date(def.completed || def.started)
@@ -1081,14 +1047,9 @@ async function main() {
         );
 
         const executor =
-          (si + ai) % 2 === 0
-            ? users.executor1
-            : users.executor2;
+          (si + ai) % 2 === 0 ? users.executor1 : users.executor2;
 
-        const supervisor =
-          si % 2 === 0
-            ? users.engineer1
-            : users.engineer2;
+        const supervisor = si % 2 === 0 ? users.engineer1 : users.engineer2;
 
         await put(
           "activityAssignment",
