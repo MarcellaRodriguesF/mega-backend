@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/modules/templates/templates.rules.test.ts src/modules/form-templates/form-templates.rules.test.ts src/modules/implementations/implementations.snapshot.test.ts src/modules/implementations/implementation-documents.schemas.test.ts src/modules/implementations/handoff.rules.test.ts src/modules/implementations/activity-planning.rules.test.ts src/modules/tickets/tickets.schema.test.ts src/modules/tickets/tickets.rules.test.ts src/modules/tickets/tickets.integration.test.ts src/modules/implementations/implementations.integration.test.ts"
+    "test": "tsx --test src/modules/templates/templates.rules.test.ts src/modules/form-templates/form-templates.rules.test.ts src/modules/implementations/implementations.snapshot.test.ts src/modules/implementations/implementation-documents.schemas.test.ts src/modules/implementations/handoff.rules.test.ts src/modules/implementations/activity-planning.rules.test.ts src/modules/tickets/tickets.schema.test.ts src/modules/tickets/tickets.rules.test.ts src/modules/tickets/tickets.reasons.http.test.ts src/modules/tickets/tickets.integration.test.ts src/modules/implementations/implementations.integration.test.ts",
+    "test:tickets-reasons-http": "tsx --test src/modules/tickets/tickets.reasons.http.test.ts"
   },
   "keywords": [],
   "author": "",
