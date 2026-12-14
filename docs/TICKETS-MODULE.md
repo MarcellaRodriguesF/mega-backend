@@ -1,0 +1,50 @@
+# Módulo de Chamados
+
+## Estado e arquitetura
+
+Módulo novo seguindo Express → rotas/controllers → service → Prisma, Zod para validação, `authorizePermission` para autorização, React Query e CSS Modules no frontend. Chamados representam problemas/solicitações e podem existir sem vínculo a atividades, conforme o requisito de não exigir associação atividade-chamado. A permissão global `OCCURRENCES_ACCESS` protege o módulo; o schema atual não implementa escopo usuário–empresa.
+
+## Modelos e relacionamentos
+
+- `Ticket`: nome, descrição, cliente obrigatório, unidade opcional (a unidade deve pertencer ao cliente), provedor obrigatório, motivo, responsável opcional, autor/denominação do criador, status, abertura e conclusão.
+- `TicketReason`: catálogo configurável, iniciado vazio, motivos inativos preservados e não selecionáveis.
+- `TicketEvent`: autor, instante, evento, descrição, JSON anterior/novo e justificativa opcional. Eventos são imutáveis pela API.
+- FKs para Company/Unit/Provider/TicketReason usam `RESTRICT`, usuário de criação/atribuição usa `SET NULL`; eventos acompanham retenção do chamado via cascade.
+
+## Status e duração
+
+Fluxo aprovado: `OPEN → IN_PROGRESS → CLOSED`, com reabertura `CLOSED → OPEN`. Transições inválidas retornam conflito. Reabertura preserva evento da conclusão anterior; `closed_at` volta a vazio para o ciclo atual. Duração é tempo corrido 24/7, calculado em segundos da abertura até conclusão ou consulta atual e formatado em dias/horas/minutos. Nenhum SLA ou calendário de expediente é inferido.
+
+## Permissões
+
+O gate do módulo é `OCCURRENCES_ACCESS`. Permissões operacionais: `TICKETS_CREATE`, `TICKETS_UPDATE`, `TICKETS_CHANGE_STATUS`, `TICKETS_CLOSE`, `TICKETS_REOPEN`, `TICKETS_IMPORT`, `TICKETS_EXPORT`, `TICKETS_HISTORY`, `TICKETS_MANAGE_REASONS`. Engenheiros/admin seed recebem capacidades amplas; executor recebe as operações usuais sem gestão de motivos. `TICKETS_MANAGE_REASONS` também é concedida por `SETTINGS_ACCESS` na migration. Ajustar perfis de produção conforme política real aprovada.
+
+## Endpoints
+
+Prefixo `/api/v1/tickets`, todos autenticados e sob `OCCURRENCES_ACCESS`:
+
+- `GET /catalog`, `GET /catalog/companies/:companyId/units`
+- `GET/POST /reasons`, `PATCH /reasons/:reasonId`
+- `GET /stats`, `GET /`, `POST /`, `GET /:id`, `PATCH /:id`
+- `POST /:id/start`, `/close`, `/reopen`; `GET /:id/events`
+- `GET /export?format=csv|xlsx`
+- `GET /import-template?format=csv|xlsx`
+- `POST /import/preview`, `POST /import` multipart com `file`, opcional `mapping` JSON; para importação parcial explícita, `importValidRowsOnly=true`.
+
+Paginação padrão 20, máximo 100; ordenação server-side também aceita cliente, unidade, provedor e motivo. Importação aceita no máximo 5 MB/500 linhas. Exportação aplica os filtros e ordenação da requisição para todo o resultado; CSV escapa aspas e prefixa células perigosas para neutralizar fórmulas. Não há limite artificial de 10.000 linhas na exportação.
+
+## Importação
+
+Cabeçalhos conhecidos são detectados automaticamente (acentos/aliases normalizados); mapeamento manual é aceito. Prévia valida relações por nomes existentes, status, datas, pertencimento unidade-cliente e possíveis duplicidades. Fórmulas XLSX não são aceitas. XLSX usa `@e965/xlsx` (SheetJS distribution sem dependências transitivas); CSV usa `csv-parse`. Upload limitado a 5 MB/500 linhas; a leitura XLSX limita a faixa carregada antes da validação do teto. Importação é transacional e, por padrão, rejeita lotes com linhas inválidas. O usuário deve marcar explicitamente “importar somente linhas válidas”; possíveis duplicidades continuam bloqueando a gravação para revisão. Não há criação automática de entidades relacionadas.
+
+## Testes e validação
+
+Testes unitários cobrem ciclo de status e duração; testes de integração cobrem CRUD, histórico, integridade cliente-unidade, ordenação relacional, importação CSV/XLSX e CSV injection. Suite atual: 59/59 testes passaram em banco PostgreSQL descartável com migrations. Typecheck/build backend, typecheck frontend e lint focado passaram. Usar banco descartável com migrations; o banco de desenvolvimento não deve ser alvo das suites de integração.
+
+`npm audit --omit=dev` reporta 10 vulnerabilidades em dependências preexistentes (2 moderate, 7 high, 1 critical), incluindo Prisma/`body-parser`/`cross-spawn`/`zod`; a alternativa SheetJS adicionada ao runtime não trouxe dependências transitivas. Atualizar essas dependências globais é trabalho separado e não foi feito nesta entrega.
+
+## Decisões já aprovadas e pendentes
+
+Aprovados pelo solicitante: status acima; cadastro de motivos configurável sem taxonomia inicial; duração corrida 24/7; uso do controle global de permissões atual. O histórico não sofre atualização direta.
+
+Pendente: confirmar quais perfis reais podem criar/editar/importar/exportar; isolamento por cliente/tenant caso passe a ser exigido; tamanho de exportação além do limite atual; integração de chamado com atividades; eventual SLA e calendários úteis; formatos/cabeçalhos adicionais de importação após uso real.
