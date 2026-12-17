@@ -17,6 +17,18 @@ activitiesRoutes.get(
 );
 
 activitiesRoutes.get(
+  "/catalog/filters",
+  authorizePermission(PERMISSIONS.ACTIVITIES),
+  (req, res, next) => controller.centralCatalog(req, res).catch(next),
+);
+
+activitiesRoutes.get(
+  "/summary",
+  authorizePermission(PERMISSIONS.ACTIVITIES),
+  (req, res, next) => controller.summary(req, res).catch(next),
+);
+
+activitiesRoutes.get(
   "/",
   authorizePermission(PERMISSIONS.ACTIVITIES),
   (req, res, next) => controller.findAll(req, res).catch(next),
@@ -81,6 +93,12 @@ activitiesRoutes.post(
   "/:id/complete",
   authorizePermission(PERMISSIONS.ACTIVITIES),
   (req, res, next) => controller.complete(req, res).catch(next),
+);
+
+activitiesRoutes.get(
+  "/:id/history",
+  authorizePermission(PERMISSIONS.ACTIVITIES),
+  (req, res, next) => controller.history(req, res).catch(next),
 );
 
 activitiesRoutes.get(

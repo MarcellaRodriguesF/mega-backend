@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { IMPLEMENTATION_WORK_STATUSES } from "../implementations/implementations.rules.js";
+import { ACTIVITY_ASSIGNEE_VIEWS, ACTIVITY_SITUATIONS } from "./activities.central.js";
 
 const uuid = (message: string) => z.string().uuid(message);
 const optionalUuid = (message: string) =>
@@ -55,14 +56,49 @@ export const scheduleImportSchema = z.object({
   })).min(1).max(500),
 });
 
-export const listActivitiesQuerySchema = z.object({
+const optionalQueryUuid = (message: string) =>
+  z.preprocess((value) => (value === "" ? undefined : value), uuid(message).optional());
+const optionalQueryDate = (message: string) =>
+  z.preprocess((value) => (value === "" ? undefined : value), z.iso.date(message).optional());
+const optionalQueryEnum = <T extends readonly [string, ...string[]]>(values: T) =>
+  z.preprocess((value) => (value === "" ? undefined : value), z.enum(values).optional());
+
+/** Filtros da Central de Atividades: todos combináveis entre si. */
+export const activityCentralFiltersSchema = z
+  .object({
+    scope: z.enum(ACTIVITY_SCOPES).default("all"),
+    assignee: z.enum(ACTIVITY_ASSIGNEE_VIEWS).default("ALL"),
+    status: optionalQueryEnum(IMPLEMENTATION_WORK_STATUSES),
+    situation: optionalQueryEnum(ACTIVITY_SITUATIONS),
+    companyId: optionalQueryUuid("Cliente inválido."),
+    unitId: optionalQueryUuid("Unidade inválida."),
+    implementationId: optionalQueryUuid("Implantação inválida."),
+    executorId: optionalQueryUuid("Executor inválido."),
+    supervisorId: optionalQueryUuid("Supervisor inválido."),
+    from: optionalQueryDate("Data inicial do período inválida."),
+    to: optionalQueryDate("Data final do período inválida."),
+    search: z
+      .string()
+      .trim()
+      .max(120, "A busca aceita até 120 caracteres.")
+      .optional()
+      .transform((value) => (value ? value : undefined)),
+  })
+  .refine((input) => !input.from || !input.to || input.from <= input.to, {
+    message: "A data inicial do período não pode ser posterior à data final.",
+    path: ["from"],
+  });
+
+export const listActivitiesQuerySchema = activityCentralFiltersSchema.and(
+  z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  }),
+);
+
+export const activityHistoryQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().min(1).max(100).default(20),
-  scope: z.enum(ACTIVITY_SCOPES).default("all"),
-  companyId: uuid("Cliente inválido.").optional(),
-  unitId: uuid("Unidade inválida.").optional(),
-  implementationId: uuid("Implantação inválida.").optional(),
-  status: z.enum(IMPLEMENTATION_WORK_STATUSES).optional(),
+  pageSize: z.coerce.number().int().min(1).max(100).default(50),
 });
 
 export const assignmentSchema = z.object({
@@ -88,6 +124,8 @@ export type UpdateActivityPlanningInput = z.infer<typeof updateActivityPlanningS
 export type ActivityDependencyInput = z.infer<typeof activityDependencySchema>;
 export type ScheduleImportInput = z.infer<typeof scheduleImportSchema>;
 export type ListActivitiesQuery = z.infer<typeof listActivitiesQuerySchema>;
+export type ActivityCentralFiltersQuery = z.infer<typeof activityCentralFiltersSchema>;
+export type ActivityHistoryQuery = z.infer<typeof activityHistoryQuerySchema>;
 export type AssignmentInput = z.infer<typeof assignmentSchema>;
 export type PlacementInput = z.infer<typeof placementSchema>;
 export type DetachInput = z.infer<typeof detachSchema>;

@@ -5,7 +5,7 @@ import {
   captureFromUnit,
   type CapturedContext,
 } from "../implementations/implementations.repository.js";
-import type { ListActivitiesQuery } from "./activities.schemas.js";
+import { CENTRAL_ORDER_BY } from "./activities.central.js";
 
 const activityDetailInclude = {
   assignments: { orderBy: { createdAt: "asc" as const } },
@@ -24,8 +24,42 @@ const activityDetailInclude = {
   predecessors: { include: { predecessor: { select: { id: true, name: true, status: true } } } },
   successors: { include: { successor: { select: { id: true, name: true, status: true } } } },
   placements: { orderBy: { createdAt: "desc" as const } },
-  implementation: { select: { id: true, name: true } },
+  implementation: {
+    select: {
+      id: true,
+      name: true,
+      status: true,
+      companyId: true,
+      companyTradeName: true,
+      unitId: true,
+      unitName: true,
+    },
+  },
   stage: { select: { id: true, name: true, implementationId: true } },
+} satisfies Prisma.ActivityInclude;
+
+/** Relações da linha da Central: o suficiente para prazo, bloqueio e ações. */
+export const activityCentralInclude = {
+  assignments: {
+    orderBy: [{ createdAt: "asc" as const }, { id: "asc" as const }],
+    select: { id: true, userId: true, userName: true, role: true },
+  },
+  implementation: {
+    select: {
+      id: true,
+      name: true,
+      status: true,
+      companyId: true,
+      companyTradeName: true,
+      unitId: true,
+      unitName: true,
+    },
+  },
+  stage: { select: { id: true, name: true } },
+  predecessors: {
+    orderBy: { createdAt: "asc" as const },
+    select: { id: true, predecessor: { select: { id: true, name: true, status: true } } },
+  },
 } satisfies Prisma.ActivityInclude;
 
 type Db = Prisma.TransactionClient | typeof prisma;
@@ -33,6 +67,10 @@ type Db = Prisma.TransactionClient | typeof prisma;
 export class ActivitiesRepository {
   findById(id: string, db: Db = prisma) {
     return db.activity.findUnique({ where: { id }, include: activityDetailInclude });
+  }
+
+  findImplementationRefOf(id: string) {
+    return prisma.activity.findUnique({ where: { id }, select: { id: true, implementationId: true } });
   }
 
   findUser(id: string, db: Db = prisma) {
@@ -139,32 +177,100 @@ export class ActivitiesRepository {
     });
   }
 
-  async findPage(query: ListActivitiesQuery) {
-    const where: Prisma.ActivityWhereInput = {
-      ...(query.scope === "independent" ? { implementationId: null } : {}),
-      ...(query.scope === "linked" ? { implementationId: { not: null } } : {}),
-      ...(query.companyId ? { companyId: query.companyId } : {}),
-      ...(query.unitId ? { unitId: query.unitId } : {}),
-      ...(query.implementationId ? { implementationId: query.implementationId } : {}),
-      ...(query.status ? { status: query.status } : {}),
-    };
-    const total = await prisma.activity.count({ where });
-    const items = await prisma.activity.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (query.page - 1) * query.pageSize,
-      take: query.pageSize,
-      include: {
-        assignments: { select: { id: true, userId: true, userName: true, role: true } },
-        implementation: { select: { id: true, name: true } },
-        stage: { select: { id: true, name: true } },
-      },
-    });
+  /**
+   * Página da Central. Total e itens usam o mesmo `where`; as relações vêm em
+   * consultas em lote do Prisma (uma por relação, não uma por atividade).
+   */
+  async findCentralPage(where: Prisma.ActivityWhereInput, page: number, pageSize: number) {
+    const [total, items] = await prisma.$transaction([
+      prisma.activity.count({ where }),
+      prisma.activity.findMany({
+        where,
+        orderBy: CENTRAL_ORDER_BY,
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        include: activityCentralInclude,
+      }),
+    ]);
     return { total, items };
   }
 
-  update(id: string, data: { name: string; description: string | null }) {
-    return prisma.activity.update({ where: { id }, data, select: { id: true } });
+  count(where: Prisma.ActivityWhereInput) {
+    return prisma.activity.count({ where });
+  }
+
+  findHistory(activityId: string, page: number, pageSize: number) {
+    // Eventos gravados pelos services: entidade ACTIVITY (id da atividade) e
+    // ACTIVITY_DEPENDENCY (id da dependência; a atividade fica nos valores).
+    const where: Prisma.ImplementationEventWhereInput = {
+      OR: [
+        { entityType: "ACTIVITY", entityId: activityId },
+        { entityType: "ACTIVITY_DEPENDENCY", newValues: { path: ["successorActivityId"], equals: activityId } },
+        { entityType: "ACTIVITY_DEPENDENCY", newValues: { path: ["predecessorActivityId"], equals: activityId } },
+        { entityType: "ACTIVITY_DEPENDENCY", previousValues: { path: ["successorActivityId"], equals: activityId } },
+        { entityType: "ACTIVITY_DEPENDENCY", previousValues: { path: ["predecessorActivityId"], equals: activityId } },
+      ],
+    };
+    return prisma.$transaction([
+      prisma.implementationEvent.count({ where }),
+      prisma.implementationEvent.findMany({
+        where,
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        select: {
+          id: true,
+          eventType: true,
+          description: true,
+          actorName: true,
+          reason: true,
+          previousValues: true,
+          newValues: true,
+          createdAt: true,
+          implementation: { select: { id: true, name: true } },
+        },
+      }),
+    ]);
+  }
+
+  /** Opções dos filtros: somente o que de fato aparece em alguma atividade. */
+  async findCentralCatalog() {
+    const [implementations, companies, units, executors, supervisors] = await prisma.$transaction([
+      prisma.implementation.findMany({
+        where: { activities: { some: {} } },
+        orderBy: [{ name: "asc" }, { id: "asc" }],
+        select: { id: true, name: true, status: true, companyId: true, unitId: true },
+      }),
+      prisma.company.findMany({
+        where: {
+          OR: [{ activities: { some: {} } }, { implementations: { some: { activities: { some: {} } } } }],
+        },
+        orderBy: [{ tradeName: "asc" }, { id: "asc" }],
+        select: { id: true, tradeName: true },
+      }),
+      prisma.unit.findMany({
+        where: {
+          OR: [{ activities: { some: {} } }, { implementations: { some: { activities: { some: {} } } } }],
+        },
+        orderBy: [{ name: "asc" }, { id: "asc" }],
+        select: { id: true, name: true, companyId: true },
+      }),
+      prisma.user.findMany({
+        where: { activityAssignments: { some: { role: "EXECUTOR" } } },
+        orderBy: [{ name: "asc" }, { email: "asc" }],
+        select: { id: true, name: true, email: true, status: true },
+      }),
+      prisma.user.findMany({
+        where: { activityAssignments: { some: { role: "SUPERVISOR" } } },
+        orderBy: [{ name: "asc" }, { email: "asc" }],
+        select: { id: true, name: true, email: true, status: true },
+      }),
+    ]);
+    return { implementations, companies, units, executors, supervisors };
+  }
+
+  update(id: string, data: { name: string; description: string | null }, db: Db = prisma) {
+    return db.activity.update({ where: { id }, data, select: { id: true } });
   }
 
   place(
@@ -254,12 +360,21 @@ export class ActivitiesRepository {
     return db.implementationEvent.create({ data });
   }
 
-  setStatus(
+  /**
+   * Transição condicional: só grava se o status ainda for um dos esperados.
+   * Devolve quantas linhas mudaram (0 = outra requisição chegou antes).
+   */
+  async transitionStatus(
     id: string,
+    expected: ("NOT_STARTED" | "IN_PROGRESS")[],
     data: { status: "IN_PROGRESS" | "COMPLETED"; startedAt?: Date; completedAt?: Date },
     db: Db = prisma,
   ) {
-    return db.activity.update({ where: { id }, data, select: { id: true } });
+    const result = await db.activity.updateMany({
+      where: { id, status: { in: expected } },
+      data,
+    });
+    return result.count;
   }
 }
 

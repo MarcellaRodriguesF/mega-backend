@@ -10,16 +10,28 @@ import {
   resolveOrganization,
   wouldCreateActivityDependencyCycle,
 } from "../implementations/implementations.rules.js";
+import { operationalToday } from "../implementations/implementation-deadline.js";
 import {
   assertCanComplete,
   assertCanExecute,
+  permissionCodesOf,
   type Actor,
 } from "./activities.authorization.js";
+import {
+  buildCentralWhere,
+  resolveCompleteBlock,
+  resolveStartBlock,
+  situationWhere,
+  withExtra,
+} from "./activities.central.js";
+import { presentDerived, toCentralItem } from "./activities.presenter.js";
 import {
   ActivitiesRepository,
   captureFromUnit,
 } from "./activities.repository.js";
 import type {
+  ActivityCentralFiltersQuery,
+  ActivityHistoryQuery,
   AssignmentInput,
   CreateActivityInput,
   DetachInput,
@@ -141,55 +153,153 @@ export class ActivitiesService {
     return this.findById(id);
   }
 
-  async findAll(query: ListActivitiesQuery) {
-    const page = await this.repository.findPage(query);
+  /**
+   * Central de Atividades. Todas as atividades são visíveis a quem tem
+   * ACTIVITIES_ACCESS (controle de rota): não existe hoje escopo por
+   * implantação/empresa no modelo de acesso.
+   */
+  async findAll(actor: Actor, query: ListActivitiesQuery) {
+    const today = operationalToday();
+    const where = buildCentralWhere(query, actor.id, today);
+    const [codes, page] = await Promise.all([
+      permissionCodesOf(actor),
+      this.repository.findCentralPage(where, query.page, query.pageSize),
+    ]);
+    const viewer = { id: actor.id, codes };
     return {
-      items: page.items.map((item) => ({
-        id: item.id,
-        name: item.name,
-        description: item.description,
-        status: item.status,
-        startedAt: item.startedAt,
-        completedAt: item.completedAt,
-        plannedStartAt: item.plannedStartAt,
-        plannedEndAt: item.plannedEndAt,
-        plannedDurationDays: item.plannedDurationDays,
-        planningNotes: item.planningNotes,
-        companyId: item.companyId,
-        companyTradeName: item.companyTradeName,
-        unitId: item.unitId,
-        unitName: item.unitName,
-        implementation: item.implementation,
-        stage: item.stage,
-        assignments: item.assignments,
-        independent: item.implementationId === null,
-      })),
+      items: page.items.map((item) => toCentralItem(item, viewer, today)),
       page: query.page,
       pageSize: query.pageSize,
       total: page.total,
       totalPages: page.total === 0 ? 0 : Math.ceil(page.total / query.pageSize),
+      referenceDate: today.toISOString().slice(0, 10),
     };
   }
 
-  async findById(id: string) {
-    const activity = await this.repository.findById(id);
+  /**
+   * Contagens facetadas: cada número considera todos os filtros atuais, exceto
+   * a própria dimensão. Selecionar a opção devolve exatamente esse total.
+   */
+  async summary(actor: Actor, filters: ActivityCentralFiltersQuery) {
+    const today = operationalToday();
+    const withoutAssignee = buildCentralWhere(filters, actor.id, today, "assignee");
+    const withoutStatus = buildCentralWhere(filters, actor.id, today, "status");
+    const withoutSituation = buildCentralWhere(filters, actor.id, today, "situation");
+    const count = (where: Prisma.ActivityWhereInput) => this.repository.count(where);
+    const [
+      total,
+      assigneeAll,
+      assigneeMine,
+      statusAll,
+      notStarted,
+      inProgress,
+      completed,
+      situationAll,
+      overdue,
+      dueToday,
+      upcoming,
+      blocked,
+    ] = await Promise.all([
+      count(buildCentralWhere(filters, actor.id, today)),
+      count(withoutAssignee),
+      count(withExtra(withoutAssignee, { assignments: { some: { userId: actor.id } } })),
+      count(withoutStatus),
+      count(withExtra(withoutStatus, { status: "NOT_STARTED" })),
+      count(withExtra(withoutStatus, { status: "IN_PROGRESS" })),
+      count(withExtra(withoutStatus, { status: "COMPLETED" })),
+      count(withoutSituation),
+      count(withExtra(withoutSituation, situationWhere("OVERDUE", today))),
+      count(withExtra(withoutSituation, situationWhere("TODAY", today))),
+      count(withExtra(withoutSituation, situationWhere("UPCOMING", today))),
+      count(withExtra(withoutSituation, situationWhere("BLOCKED", today))),
+    ]);
+    return {
+      total,
+      referenceDate: today.toISOString().slice(0, 10),
+      assignee: { ALL: assigneeAll, MINE: assigneeMine },
+      status: { ALL: statusAll, NOT_STARTED: notStarted, IN_PROGRESS: inProgress, COMPLETED: completed },
+      situation: { ALL: situationAll, OVERDUE: overdue, TODAY: dueToday, UPCOMING: upcoming, BLOCKED: blocked },
+    };
+  }
+
+  async centralCatalog() {
+    const catalog = await this.repository.findCentralCatalog();
+    const label = (user: { name: string | null; email: string }) => user.name?.trim() || user.email;
+    return {
+      implementations: catalog.implementations,
+      companies: catalog.companies.map((item) => ({ id: item.id, name: item.tradeName })),
+      units: catalog.units,
+      executors: catalog.executors.map((user) => ({ id: user.id, name: label(user), active: user.status === "ACTIVE" })),
+      supervisors: catalog.supervisors.map((user) => ({ id: user.id, name: label(user), active: user.status === "ACTIVE" })),
+    };
+  }
+
+  async history(id: string, query: ActivityHistoryQuery) {
+    const exists = await this.repository.findImplementationRefOf(id);
+    if (!exists) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+    const [total, items] = await this.repository.findHistory(id, query.page, query.pageSize);
+    return {
+      items,
+      page: query.page,
+      pageSize: query.pageSize,
+      total,
+      totalPages: total === 0 ? 0 : Math.ceil(total / query.pageSize),
+    };
+  }
+
+  /**
+   * Detalhe da atividade. Com `actor`, inclui as ações que ele pode executar
+   * e o motivo de cada impedimento; sem `actor`, as ações vêm não autorizadas.
+   */
+  async findById(id: string, actor?: Actor) {
+    const today = operationalToday();
+    const [activity, codes] = await Promise.all([
+      this.repository.findById(id),
+      actor ? permissionCodesOf(actor) : Promise.resolve(new Set<string>()),
+    ]);
     if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+    const derived = presentDerived(activity, { id: actor?.id ?? "", codes }, today);
     return {
       ...activity,
+      ...derived,
+      implementation: activity.implementation
+        ? { id: activity.implementation.id, name: activity.implementation.name, status: activity.implementation.status }
+        : null,
+      predecessors: activity.predecessors.map((item) => ({ dependencyId: item.id, ...item.predecessor })),
+      successors: activity.successors.map((item) => ({ dependencyId: item.id, ...item.successor })),
       independent: activity.implementationId === null,
-      supervisor:
-        activity.assignments.find((item) => item.role === "SUPERVISOR") ?? null,
-      executors: activity.assignments.filter(
-        (item) => item.role === "EXECUTOR",
-      ),
+      referenceDate: today.toISOString().slice(0, 10),
     };
   }
 
-  async update(id: string, input: UpdateActivityInput) {
-    const activity = await this.findById(id);
+  /**
+   * Edita nome e descrição. Quando há implantação e algo mudou, registra
+   * evento com valores anterior/novo na mesma transação (histórico da atividade).
+   */
+  async update(id: string, input: UpdateActivityInput, actor?: Actor) {
+    const activity = await this.repository.findById(id);
+    if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
     await this.assertImplementationReceived(activity.implementationId);
-    await this.repository.update(id, input);
-    return this.findById(id);
+    const changed =
+      activity.name !== input.name || (activity.description ?? null) !== input.description;
+    await prisma.$transaction(async (tx) => {
+      await this.repository.update(id, input, tx);
+      if (!changed || !activity.implementationId || !actor) return;
+      const user = await this.repository.findUser(actor.id, tx);
+      if (!user) notFound("Usuário não encontrado.", "USER_NOT_FOUND");
+      await this.repository.createImplementationEvent(tx, {
+        implementationId: activity.implementationId,
+        actorUserId: actor.id,
+        actorName: (user.name?.trim() || user.email).slice(0, 150),
+        eventType: "ACTIVITY_UPDATED",
+        description: `Atividade “${input.name}” atualizada.`.slice(0, 500),
+        entityType: "ACTIVITY",
+        entityId: id,
+        previousValues: { name: activity.name, description: activity.description },
+        newValues: { name: input.name, description: input.description },
+      });
+    });
+    return this.findById(id, actor);
   }
 
   async updatePlanning(
@@ -244,7 +354,7 @@ export class ActivitiesService {
         });
       }
     });
-    return this.findById(id);
+    return this.findById(id, actor);
   }
 
   async addDependency(
@@ -315,7 +425,7 @@ export class ActivitiesService {
         newValues: { predecessorActivityId, successorActivityId: activityId },
       });
     });
-    return this.findById(activityId);
+    return this.findById(activityId, actor);
   }
 
   async removeDependency(
@@ -362,7 +472,7 @@ export class ActivitiesService {
         },
       });
     });
-    return this.findById(activityId);
+    return this.findById(activityId, actor);
   }
 
   async assign(actor: Actor, id: string, input: AssignmentInput) {
@@ -444,7 +554,7 @@ export class ActivitiesService {
       throw error;
     }
 
-    return this.findById(id);
+    return this.findById(id, actor);
   }
 
   async removeAssignment(
@@ -490,7 +600,7 @@ export class ActivitiesService {
           });
       }
     });
-    return this.findById(activityId);
+    return this.findById(activityId, actor);
   }
 
   async place(actor: Actor, id: string, input: PlacementInput) {
@@ -581,7 +691,7 @@ export class ActivitiesService {
       });
     });
 
-    return this.findById(id);
+    return this.findById(id, actor);
   }
 
   async detach(actor: Actor, id: string, input: DetachInput) {
@@ -641,77 +751,69 @@ export class ActivitiesService {
       });
     });
 
-    return this.findById(id);
+    return this.findById(id, actor);
   }
 
+  /**
+   * Inicia a execução. Ordem: existência → autorização (403) → estado
+   * (implantação, dependências). Tudo dentro da transação, com transição
+   * condicional para que duas requisições simultâneas não gravem duas vezes.
+   * Iniciar uma atividade já em andamento continua sendo idempotente.
+   */
   async start(actor: Actor, id: string) {
-    const activity = await this.repository.findById(id);
-    if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
-    await this.assertImplementationReceived(activity.implementationId);
-    const blockers = activity.predecessors.filter(
-      (item) => item.predecessor.status !== "COMPLETED",
-    );
-    if (blockers.length) {
-      throw new ApiError(
-        `A atividade está bloqueada pelas predecessoras: ${blockers.map((item) => item.predecessor.name).join(", ")}.`,
-        409,
-        "ACTIVITY_DEPENDENCIES_BLOCKED",
+    await prisma.$transaction(async (tx) => {
+      const activity = await this.repository.findById(id, tx);
+      if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+      await assertCanExecute(actor, activity.assignments);
+      if (activity.status === "IN_PROGRESS") return;
+      const block = resolveStartBlock(this.executionContext(activity));
+      if (block) throw new ApiError(block.message, block.httpStatus, block.code);
+      const startedAt = activity.startedAt ?? new Date();
+      const changed = await this.repository.transitionStatus(
+        id,
+        ["NOT_STARTED"],
+        { status: "IN_PROGRESS", startedAt },
+        tx,
       );
-    }
-    await assertCanExecute(actor, activity.assignments);
-    if (activity.status === "COMPLETED") {
-      throw new ApiError(
-        "A atividade já foi concluída.",
-        409,
-        "ACTIVITY_ALREADY_COMPLETED",
-      );
-    }
-    if (activity.status !== "IN_PROGRESS")
-      await prisma.$transaction(async (tx) => {
-        const startedAt = activity.startedAt ?? new Date();
-        await this.repository.setStatus(
-          id,
-          { status: "IN_PROGRESS", startedAt },
-          tx,
-        );
-        if (activity.implementationId) {
-          const user = await this.repository.findUser(actor.id, tx);
-          if (user)
-            await this.repository.createImplementationEvent(tx, {
-              implementationId: activity.implementationId,
-              actorUserId: actor.id,
-              actorName: (user.name?.trim() || user.email).slice(0, 150),
-              eventType: "ACTIVITY_STARTED",
-              description: `Atividade “${activity.name}” iniciada.`,
-              entityType: "ACTIVITY",
-              entityId: id,
-              previousValues: { status: activity.status },
-              newValues: {
-                status: "IN_PROGRESS",
-                startedAt: startedAt.toISOString(),
-              },
-            });
-        }
-      });
-    return this.findById(id);
+      if (!changed) this.concurrentChange();
+      if (activity.implementationId) {
+        const user = await this.repository.findUser(actor.id, tx);
+        if (user)
+          await this.repository.createImplementationEvent(tx, {
+            implementationId: activity.implementationId,
+            actorUserId: actor.id,
+            actorName: (user.name?.trim() || user.email).slice(0, 150),
+            eventType: "ACTIVITY_STARTED",
+            description: `Atividade “${activity.name}” iniciada.`,
+            entityType: "ACTIVITY",
+            entityId: id,
+            previousValues: { status: activity.status },
+            newValues: {
+              status: "IN_PROGRESS",
+              startedAt: startedAt.toISOString(),
+            },
+          });
+      }
+    });
+    return this.findById(id, actor);
   }
 
+  /**
+   * Conclui a atividade. A regra de dependências (só executa com todas as
+   * predecessoras concluídas) vale também aqui: concluir implica ter executado.
+   * Concluir uma atividade ainda não iniciada continua permitido, como antes.
+   */
   async complete(actor: Actor, id: string) {
-    const activity = await this.repository.findById(id);
-    if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
-    await this.assertImplementationReceived(activity.implementationId);
-    await assertCanComplete(actor, activity.assignments);
-    if (activity.status === "COMPLETED") {
-      throw new ApiError(
-        "A atividade já foi concluída.",
-        409,
-        "ACTIVITY_ALREADY_COMPLETED",
-      );
-    }
     await prisma.$transaction(async (tx) => {
+      const activity = await this.repository.findById(id, tx);
+      if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+      await assertCanComplete(actor, activity.assignments);
+      const block = resolveCompleteBlock(this.executionContext(activity));
+      if (block) throw new ApiError(block.message, block.httpStatus, block.code);
       const completedAt = new Date();
-      await this.repository.setStatus(
+      const changed = await this.repository.transitionStatus(
         id,
+        ["NOT_STARTED", "IN_PROGRESS"],
         {
           status: "COMPLETED",
           startedAt: activity.startedAt ?? completedAt,
@@ -719,6 +821,7 @@ export class ActivitiesService {
         },
         tx,
       );
+      if (!changed) this.concurrentChange();
       if (activity.implementationId) {
         const user = await this.repository.findUser(actor.id, tx);
         if (user)
@@ -738,7 +841,29 @@ export class ActivitiesService {
           });
       }
     });
-    return this.findById(id);
+    return this.findById(id, actor);
+  }
+
+  private executionContext(activity: {
+    status: string;
+    implementation: { status: string } | null;
+    predecessors: { predecessor: { name: string; status: string } }[];
+  }) {
+    return {
+      status: activity.status,
+      implementation: activity.implementation,
+      pendingPredecessors: activity.predecessors
+        .filter((item) => item.predecessor.status !== "COMPLETED")
+        .map((item) => item.predecessor),
+    };
+  }
+
+  private concurrentChange(): never {
+    throw new ApiError(
+      "A atividade foi alterada por outra pessoa. Atualize a página e tente novamente.",
+      409,
+      "ACTIVITY_CONCURRENT_UPDATE",
+    );
   }
 
   private async assertImplementationReceived(implementationId: string | null) {

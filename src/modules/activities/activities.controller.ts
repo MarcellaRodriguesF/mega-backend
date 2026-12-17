@@ -3,6 +3,8 @@ import type { Request, Response } from "express";
 import { ApiError } from "../../shared/http/api-error.js";
 import { successResponse } from "../../shared/http/api-response.js";
 import {
+  activityCentralFiltersSchema,
+  activityHistoryQuerySchema,
   assignmentSchema,
   createActivitySchema,
   detachSchema,
@@ -40,20 +42,38 @@ export class ActivitiesController {
 
   findAll = async (req: Request, res: Response) => {
     const query = listActivitiesQuerySchema.parse(req.query);
-    const activities = await this.service.findAll(query);
+    const activities = await this.service.findAll(actor(req), query);
     return successResponse(res, activities, "Atividades listadas com sucesso.");
+  };
+
+  summary = async (req: Request, res: Response) => {
+    const filters = activityCentralFiltersSchema.parse(req.query);
+    const summary = await this.service.summary(actor(req), filters);
+    return successResponse(res, summary, "Resumo das atividades calculado com sucesso.");
+  };
+
+  centralCatalog = async (_req: Request, res: Response) => {
+    const catalog = await this.service.centralCatalog();
+    return successResponse(res, catalog, "Opções de filtro listadas com sucesso.");
+  };
+
+  history = async (req: Request, res: Response) => {
+    const id = routeParam(req.params.id, "ID da atividade inválido.");
+    const query = activityHistoryQuerySchema.parse(req.query);
+    const history = await this.service.history(id, query);
+    return successResponse(res, history, "Histórico da atividade listado com sucesso.");
   };
 
   findById = async (req: Request, res: Response) => {
     const id = routeParam(req.params.id, "ID da atividade inválido.");
-    const activity = await this.service.findById(id);
+    const activity = await this.service.findById(id, actor(req));
     return successResponse(res, activity, "Atividade encontrada com sucesso.");
   };
 
   update = async (req: Request, res: Response) => {
     const id = routeParam(req.params.id, "ID da atividade inválido.");
     const data = updateActivitySchema.parse(req.body);
-    const activity = await this.service.update(id, data);
+    const activity = await this.service.update(id, data, actor(req));
     return successResponse(res, activity, "Atividade atualizada com sucesso.");
   };
 

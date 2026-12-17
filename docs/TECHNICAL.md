@@ -194,3 +194,34 @@ Ver `docs/DEMO-ENVIRONMENT.md`. Resumo:
 - `npm run test:integration` exige `TEST_DATABASE_URL`, apontando para um banco terminado em `_test`.
 - `npm run typecheck` também verifica `prisma/` e `scripts/` (`tsconfig.scripts.json`).
 - O servidor passa a respeitar `PORT` (antes estava fixo em 3000).
+
+## Central de Atividades (Entrega 2, 17/12/2026)
+
+Regras em `src/modules/activities/activities.central.ts` (puras, com testes unitários) e apresentação em `activities.presenter.ts`. Listagem, detalhe e as ações de iniciar/concluir usam as mesmas funções, para que a tela nunca mostre como disponível algo que o backend recusa.
+
+Endpoints (todos exigem `ACTIVITIES_ACCESS`):
+
+- `GET /api/v1/activities`: o contrato anterior foi preservado e ampliado. Filtros combináveis, validados com Zod (erro 422): `assignee` (`ALL`/`MINE`, pelas atribuições do usuário autenticado), `status`, `situation` (`OVERDUE`, `TODAY`, `UPCOMING`, `BLOCKED`), `implementationId`, `companyId`, `unitId`, `executorId`, `supervisorId`, `from`/`to` (o intervalo planejado precisa cruzar o período), `search` (nome da atividade ou da implantação) e `scope`. Cada item traz cliente/unidade (da atividade ou, na falta, da implantação), executores, supervisor, `deadline`, `dependencies` (pendentes e satisfeitas) e `actions.start`/`actions.complete` (`authorized`, `available`, `reason`).
+- `GET /api/v1/activities/summary`: contagens facetadas. Cada número aplica todos os filtros, menos a própria dimensão, e é igual ao total da listagem quando a opção é selecionada.
+- `GET /api/v1/activities/catalog/filters`: implantações, clientes, unidades, executores e supervisores que aparecem em alguma atividade.
+- `GET /api/v1/activities/:id/history`: eventos de `ImplementationEvent` da atividade e das dependências dela, paginados.
+- `GET /api/v1/activities/:id`: `predecessors`/`successors` agora vêm no mesmo formato do detalhe da implantação (`{ dependencyId, id, name, status }`), que o frontend já esperava. Também inclui os campos derivados da listagem.
+
+Regras aplicadas:
+
+- Ordenação determinística (conclusão planejada, início, nome e `id`), com contagem e página lidas na mesma transação: a paginação não repete nem perde registros. As relações vêm em consultas em lote (sem N+1).
+- "Hoje" é calculado no fuso `America/Sao_Paulo` (`operationalToday`). Atrasada, para hoje e próxima valem só para atividades não concluídas, independentes ou de implantação `IN_PROGRESS`, que é a mesma premissa do prazo da implantação.
+- Bloqueada = não concluída e com pelo menos uma predecessora não concluída.
+- Iniciar e concluir: existência → autorização (403) → estado (409), tudo dentro da transação, com transição condicional (`updateMany` por status esperado) contra cliques duplicados ou concorrentes. Iniciar uma atividade já em andamento continua idempotente.
+- Concluir exige predecessoras concluídas (`ACTIVITY_DEPENDENCIES_BLOCKED`). Concluir uma atividade não iniciada continua permitido, como antes.
+- Implantação aguardando atribuição/recebimento: `IMPLEMENTATION_RECEIPT_REQUIRED` (regra existente). Implantação cancelada ou concluída: `IMPLEMENTATION_CLOSED` (nova guarda para iniciar/concluir, alinhada à importação de cronograma; ver BUSINESS-RULES).
+- Matriz de autorização inalterada: iniciar = `ACTIVITIES_MANAGE` ou `ACTIVITIES_EXECUTE` + executor atribuído; concluir = `ACTIVITIES_MANAGE` ou `ACTIVITIES_COMPLETE` + supervisor atribuído. O responsável geral não recebe poderes automáticos.
+- Visibilidade: todas as atividades para quem tem `ACTIVITIES_ACCESS`. Não existe escopo por implantação ou empresa no modelo de acesso atual.
+
+Testes: `activities.central.test.ts` (unitário) e `activities.central.integration.test.ts` (cenários 1–16, em `TEST_DATABASE_URL`). Não houve migration.
+
+### Edição pelo detalhe da atividade
+
+- O detalhe da atividade (`/activities/:id`) passou a ter "Editar" (nome e descrição, `PATCH /activities/:id`, exige `ACTIVITIES_UPDATE`) e "Editar planejamento" (datas, duração calculada e observações, `PATCH /activities/:id/planning`, exige `ACTIVITIES_PLAN`). Também vale para atividades independentes.
+- `PATCH /activities/:id` agora registra o evento `ACTIVITY_UPDATED` com nome/descrição anteriores e novos, na mesma transação, quando a atividade pertence a uma implantação e algo mudou. Salvar sem alteração não gera evento.
+- As regras anteriores continuam valendo: implantação aguardando atribuição/recebimento bloqueia a edição, e alterar datas já definidas exige justificativa.

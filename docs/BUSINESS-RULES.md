@@ -182,3 +182,12 @@ docs/
 - A tela mostra uma linha do tempo basica de intervalos planejados. Escalas, dependencias visuais completas e criterios de risco gerencial seguem EM VALIDACAO.
 - Importacao CSV estruturada possui pre-visualizacao e rejeita cronograma invalido sem gravacao parcial. Executores sao identificados por e-mail ativo; predecessoras usam a chave de importacao. XLSX, acompanhamento comercial dedicado, notificacoes de vencimento/risco e auditoria de todas as mutacoes permanecem pendentes.
 - A primeira visão gerencial mede atraso somente quando a implantação está ativa e a previsão operacional atual passou; não existe classificador de risco porque o critério comercial ainda não foi definido.
+
+### Central de Atividades (Entrega 2)
+
+- A situação do prazo da atividade é calculada pela data planejada de conclusão, só para atividade não concluída e independente ou de implantação em andamento. Não existe "em risco".
+- Concluir uma atividade exige as predecessoras concluídas, a mesma condição de início. Concluir uma atividade não iniciada continua permitido, como no comportamento anterior.
+- 🟡 EM VALIDAÇÃO: bloquear iniciar/concluir atividades de implantação cancelada ou concluída. Implementado como guarda de consistência, alinhado à importação de cronograma, que já recusa implantação encerrada. Confirmar com a MEGA.
+- 🟡 EM VALIDAÇÃO: se a conclusão direta, sem início registrado, deve continuar permitida ao supervisor/gestão.
+- 🟡 EM VALIDAÇÃO: se o responsável geral pode iniciar/concluir atividades da sua implantação. Hoje não pode sem atribuição ou `ACTIVITIES_MANAGE`.
+- 🟡 EM VALIDAÇÃO: se a visibilidade das atividades deve ser restrita por implantação/equipe. Hoje, quem tem `ACTIVITIES_ACCESS` vê todas.
