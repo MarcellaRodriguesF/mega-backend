@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import {
+  createTicketSchema,
   listTicketsQuerySchema,
   ticketFiltersSchema,
+  updateTicketSchema,
 } from "./tickets.schemas.js";
 
 it("validates list and aggregation filters without runtime refinements", () => {
@@ -18,6 +20,46 @@ it("validates list and aggregation filters without runtime refinements", () => {
     ticketFiltersSchema.safeParse({
       openedFrom: "2026-12-10",
       openedTo: "2026-12-01",
+    }).success,
+    false,
+  );
+});
+
+it("accepts optional title/description and initial status with ISO instants", () => {
+  const parsed = createTicketSchema.parse({
+    companyId: "e74da7ac-9c95-42d2-b882-a692f1084ea3",
+    providerId: "e74da7ac-9c95-42d2-b882-a692f1084ea3",
+    reasonId: "e74da7ac-9c95-42d2-b882-a692f1084ea3",
+    description: null,
+    status: "CLOSED",
+    openedAt: "2026-12-10T10:00:00-03:00",
+  });
+  assert.equal(parsed.name, undefined);
+  assert.equal(parsed.description, null);
+  assert.equal(parsed.status, "CLOSED");
+  assert.equal(parsed.openedAt, "2026-12-10T10:00:00-03:00");
+});
+
+it("rejects inconsistent create dates and status edits through the generic update schema", () => {
+  const id = "e74da7ac-9c95-42d2-b882-a692f1084ea3";
+  assert.equal(
+    createTicketSchema.safeParse({
+      companyId: id,
+      providerId: id,
+      reasonId: id,
+      status: "OPEN",
+      closedAt: "2026-12-10T10:00:00Z",
+    }).success,
+    false,
+  );
+  assert.equal(
+    updateTicketSchema.safeParse({ status: "CLOSED" }).success,
+    false,
+  );
+  assert.equal(
+    updateTicketSchema.safeParse({
+      openedAt: "2026-12-10T11:00:00Z",
+      closedAt: "2026-12-10T10:00:00Z",
     }).success,
     false,
   );

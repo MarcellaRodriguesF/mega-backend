@@ -563,6 +563,7 @@ export type TicketReasonScalarFieldEnum = (typeof TicketReasonScalarFieldEnum)[k
 
 export const TicketScalarFieldEnum = {
   id: 'id',
+  number: 'number',
   name: 'name',
   description: 'description',
   companyId: 'companyId',
@@ -575,6 +576,9 @@ export const TicketScalarFieldEnum = {
   status: 'status',
   openedAt: 'openedAt',
   closedAt: 'closedAt',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  deletedByName: 'deletedByName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

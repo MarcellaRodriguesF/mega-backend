@@ -30,6 +30,7 @@ model User {
   createdActivityDependencies     ActivityDependency[]
   createdTickets                  Ticket[]                 @relation("TicketCreator")
   assignedTickets                 Ticket[]                 @relation("TicketAssignee")
+  deletedTickets                  Ticket[]                 @relation("TicketDeleter")
   ticketEvents                    TicketEvent[]
   accessProfile                   AccessProfile            @relation(fields: [accessProfileId], references: [id])
 
@@ -775,8 +776,9 @@ model TicketReason {
 
 model Ticket {
   id           String       @id @default(uuid()) @db.Uuid
+  number       Int          @unique @default(autoincrement())
   name         String       @db.VarChar(255)
-  description  String       @db.Text
+  description  String?      @db.Text
   companyId    String       @map("company_id") @db.Uuid
   unitId       String?      @map("unit_id") @db.Uuid
   providerId   String       @map("provider_id") @db.Uuid
@@ -787,6 +789,9 @@ model Ticket {
   status       TicketStatus @default(OPEN)
   openedAt     DateTime     @default(now()) @map("opened_at")
   closedAt     DateTime?    @map("closed_at")
+  deletedAt    DateTime?    @map("deleted_at")
+  deletedById  String?      @map("deleted_by_id") @db.Uuid
+  deletedByName String?     @map("deleted_by_name") @db.VarChar(150)
   createdAt    DateTime     @default(now()) @map("created_at")
   updatedAt    DateTime     @updatedAt @map("updated_at")
 
@@ -796,6 +801,7 @@ model Ticket {
   reason     TicketReason @relation(fields: [reasonId], references: [id], onDelete: Restrict)
   assignedTo User?       @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
   createdBy  User?       @relation("TicketCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  deletedBy  User?       @relation("TicketDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   events     TicketEvent[]
 
   @@index([name])
@@ -806,6 +812,7 @@ model Ticket {
   @@index([status, openedAt])
   @@index([closedAt])
   @@index([assignedToId, status])
+  @@index([deletedAt])
   @@map("tickets")
 }
 

@@ -146,6 +146,15 @@ export class TicketsController {
       ),
       "Chamado atualizado.",
     );
+  softDelete = async (req: Request, res: Response) =>
+    successResponse(
+      res,
+      await this.service.softDelete(
+        param(req.params.id, "Chamado"),
+        actorId(req),
+      ),
+      "Chamado excluído.",
+    );
   start = async (req: Request, res: Response) =>
     successResponse(
       res,
@@ -167,6 +176,7 @@ export class TicketsController {
         ticketStatusSchema.parse({
           status: "CLOSED",
           reason: req.body?.reason,
+          closedAt: req.body?.closedAt,
         }),
         actorId(req),
       ),

@@ -11,21 +11,58 @@ const optionalText = (max: number) =>
     .max(max)
     .nullish()
     .transform((value) => value || null);
+const isoDateTime = z.iso.datetime({ offset: true });
 
-export const createTicketSchema = z.object({
-  name: text(255, "Informe o nome do chamado."),
-  description: text(10000, "Informe a descrição do chamado."),
-  companyId: uuid("Selecione um cliente válido."),
-  unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
-  providerId: uuid("Selecione um provedor válido."),
-  reasonId: uuid("Selecione um motivo válido."),
-  assignedToId: uuid("Selecione um responsável válido.").nullable().optional(),
-});
+export const createTicketSchema = z
+  .object({
+    name: text(255, "Informe o nome do chamado.").optional(),
+    description: optionalText(10000),
+    companyId: uuid("Selecione um cliente válido."),
+    unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
+    providerId: uuid("Selecione um provedor válido."),
+    reasonId: uuid("Selecione um motivo válido."),
+    assignedToId: uuid("Selecione um responsável válido.")
+      .nullable()
+      .optional(),
+    status: z.enum(ticketStatuses).default("OPEN"),
+    openedAt: isoDateTime.optional(),
+    closedAt: isoDateTime.nullable().optional(),
+  })
+  .superRefine((value, context) => {
+    if (value.status !== "CLOSED" && value.closedAt) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message:
+          "A data de conclusão só pode ser informada para chamados fechados.",
+      });
+    }
+    if (
+      value.openedAt &&
+      value.closedAt &&
+      new Date(value.closedAt) < new Date(value.openedAt)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A conclusão não pode anteceder a abertura.",
+      });
+    }
+    if (value.closedAt && new Date(value.closedAt) > new Date()) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A conclusão não pode estar no futuro.",
+      });
+    }
+  });
 
 export const updateTicketSchema = z
   .object({
     name: text(255, "Informe o nome do chamado.").optional(),
-    description: text(10000, "Informe a descrição do chamado.").optional(),
+    description: optionalText(10000).optional(),
+    openedAt: isoDateTime.optional(),
+    closedAt: isoDateTime.nullable().optional(),
     companyId: uuid("Selecione um cliente válido.").optional(),
     unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
     providerId: uuid("Selecione um provedor válido.").optional(),
@@ -34,15 +71,54 @@ export const updateTicketSchema = z
       .nullable()
       .optional(),
   })
+  .strict()
+  .superRefine((value, context) => {
+    if (
+      value.openedAt &&
+      value.closedAt &&
+      new Date(value.closedAt) < new Date(value.openedAt)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A conclusão não pode anteceder a abertura.",
+      });
+    }
+    if (value.closedAt && new Date(value.closedAt) > new Date()) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A conclusão não pode estar no futuro.",
+      });
+    }
+  })
   .refine(
     (value) => Object.keys(value).length > 0,
     "Informe ao menos um campo para atualizar.",
   );
 
-export const ticketStatusSchema = z.object({
-  status: z.enum(ticketStatuses),
-  reason: optionalText(2000),
-});
+export const ticketStatusSchema = z
+  .object({
+    status: z.enum(ticketStatuses),
+    reason: optionalText(2000),
+    closedAt: isoDateTime.optional(),
+  })
+  .superRefine((value, context) => {
+    if (value.status !== "CLOSED" && value.closedAt) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A data de conclusão só pode ser informada ao concluir.",
+      });
+    }
+    if (value.closedAt && new Date(value.closedAt) > new Date()) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A conclusão não pode estar no futuro.",
+      });
+    }
+  });
 
 export const createTicketReasonSchema = z.object({
   name: text(120, "Informe o motivo.").transform((value) =>
@@ -82,6 +158,7 @@ const ticketQueryShape = {
       "openedAt",
       "closedAt",
       "name",
+      "number",
       "status",
       "createdAt",
       "company",
@@ -160,6 +237,7 @@ export const listReasonsQuerySchema = z.object({
 });
 
 export const importMappingSchema = z.object({
+  number: z.string().optional(),
   name: z.string().optional(),
   description: z.string().optional(),
   company: z.string().optional(),
@@ -176,7 +254,7 @@ export const importOptionsSchema = z.object({
   importValidRowsOnly: z.enum(["true", "false"]).default("false"),
 });
 
-export type CreateTicketInput = z.infer<typeof createTicketSchema>;
+export type CreateTicketInput = z.input<typeof createTicketSchema>;
 export type UpdateTicketInput = z.infer<typeof updateTicketSchema>;
 export type TicketStatusInput = z.infer<typeof ticketStatusSchema>;
 export type CreateTicketReasonInput = z.infer<typeof createTicketReasonSchema>;

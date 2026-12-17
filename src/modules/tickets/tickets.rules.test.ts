@@ -28,5 +28,9 @@ describe("ciclo de vida do chamado", () => {
       "1 d 3 h",
     );
     assert.equal(ticketDurationSeconds(opened, null, closed), 97_440);
+    assert.equal(
+      ticketDurationSeconds(new Date("2026-01-03T00:00:00.000Z"), null, opened),
+      0,
+    );
   });
 });

@@ -1,6 +1,10 @@
 import { Router } from "express";
 import { authMiddleware } from "../../middlewares/auth.middleware.js";
-import { authorizePermission } from "../../middlewares/authorization.middleware.js";
+import {
+  authorizeTicketCloseDate,
+  authorizePermission,
+  authorizeTicketCreateStatus,
+} from "../../middlewares/authorization.middleware.js";
 import { uploadSingleFileWithLimit } from "../../middlewares/upload.middleware.js";
 import { PERMISSIONS } from "../authorization/authorization.permissions.js";
 import { TicketsController } from "./tickets.controller.js";
@@ -58,7 +62,13 @@ routes.get("/", (req, res, next) => controller.list(req, res).catch(next));
 routes.post(
   "/",
   authorizePermission(PERMISSIONS.TICKETS_CREATE),
+  authorizeTicketCreateStatus(),
   (req, res, next) => controller.create(req, res).catch(next),
+);
+routes.delete(
+  "/:id",
+  authorizePermission(PERMISSIONS.TICKETS_DELETE),
+  (req, res, next) => controller.softDelete(req, res).catch(next),
 );
 routes.get(
   "/:id/events",
@@ -86,6 +96,7 @@ routes.get("/:id", (req, res, next) =>
 routes.patch(
   "/:id",
   authorizePermission(PERMISSIONS.TICKETS_UPDATE),
+  authorizeTicketCloseDate(),
   (req, res, next) => controller.update(req, res).catch(next),
 );
 

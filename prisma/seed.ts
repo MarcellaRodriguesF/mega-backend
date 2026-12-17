@@ -31,6 +31,10 @@ const main = async () => {
   // PERFIS DE ACESSO
   // ==========================================
 
+  const existingAdministratorProfile = await prisma.accessProfile.findUnique({
+    where: { name: "ADMINISTRADOR" },
+    select: { id: true },
+  });
   const administratorProfile = await prisma.accessProfile.upsert({
     where: { name: "ADMINISTRADOR" },
     update: {},
@@ -283,6 +287,12 @@ const main = async () => {
       module: "OCCURRENCES",
     },
     {
+      code: "TICKETS_DELETE",
+      name: "Excluir chamados",
+      description: "Permite excluir chamados de forma lógica",
+      module: "OCCURRENCES",
+    },
+    {
       code: "REPORTS_ACCESS",
       name: "Acessar relatórios",
       description: "Permite acessar o módulo de relatórios",
@@ -330,9 +340,12 @@ const main = async () => {
   // PERMISSÕES DO ADMINISTRADOR
   // ==========================================
 
-  const administratorPermissionCodes = permissions.map(
-    (permission) => permission.code,
-  );
+  const administratorPermissionCodes = permissions
+    .map((permission) => permission.code)
+    .filter(
+      (code) =>
+        code !== "TICKETS_DELETE" || existingAdministratorProfile === null,
+    );
 
   // ==========================================
   // PERMISSÕES DO ENGENHEIRO

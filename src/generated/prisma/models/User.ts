@@ -226,6 +226,7 @@ export type UserWhereInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyListRelationFilter
   createdTickets?: Prisma.TicketListRelationFilter
   assignedTickets?: Prisma.TicketListRelationFilter
+  deletedTickets?: Prisma.TicketListRelationFilter
   ticketEvents?: Prisma.TicketEventListRelationFilter
   accessProfile?: Prisma.XOR<Prisma.AccessProfileScalarRelationFilter, Prisma.AccessProfileWhereInput>
 }
@@ -252,6 +253,7 @@ export type UserOrderByWithRelationInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyOrderByRelationAggregateInput
   createdTickets?: Prisma.TicketOrderByRelationAggregateInput
   assignedTickets?: Prisma.TicketOrderByRelationAggregateInput
+  deletedTickets?: Prisma.TicketOrderByRelationAggregateInput
   ticketEvents?: Prisma.TicketEventOrderByRelationAggregateInput
   accessProfile?: Prisma.AccessProfileOrderByWithRelationInput
 }
@@ -281,6 +283,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdActivityDependencies?: Prisma.ActivityDependencyListRelationFilter
   createdTickets?: Prisma.TicketListRelationFilter
   assignedTickets?: Prisma.TicketListRelationFilter
+  deletedTickets?: Prisma.TicketListRelationFilter
   ticketEvents?: Prisma.TicketEventListRelationFilter
   accessProfile?: Prisma.XOR<Prisma.AccessProfileScalarRelationFilter, Prisma.AccessProfileWhereInput>
 }, "id" | "email">
@@ -336,6 +339,7 @@ export type UserCreateInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -362,6 +366,7 @@ export type UserUncheckedCreateInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -386,6 +391,7 @@ export type UserUpdateInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -412,6 +418,7 @@ export type UserUncheckedUpdateInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -700,6 +707,12 @@ export type UserCreateNestedOneWithoutCreatedTicketsInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutDeletedTicketsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeletedTicketsInput, Prisma.UserUncheckedCreateWithoutDeletedTicketsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeletedTicketsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneWithoutAssignedTicketsNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedTicketsInput, Prisma.UserUncheckedCreateWithoutAssignedTicketsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedTicketsInput
@@ -718,6 +731,16 @@ export type UserUpdateOneWithoutCreatedTicketsNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedTicketsInput, Prisma.UserUpdateWithoutCreatedTicketsInput>, Prisma.UserUncheckedUpdateWithoutCreatedTicketsInput>
+}
+
+export type UserUpdateOneWithoutDeletedTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeletedTicketsInput, Prisma.UserUncheckedCreateWithoutDeletedTicketsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeletedTicketsInput
+  upsert?: Prisma.UserUpsertWithoutDeletedTicketsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDeletedTicketsInput, Prisma.UserUpdateWithoutDeletedTicketsInput>, Prisma.UserUncheckedUpdateWithoutDeletedTicketsInput>
 }
 
 export type UserCreateNestedOneWithoutTicketEventsInput = {
@@ -787,6 +810,7 @@ export type UserCreateWithoutAccessProfileInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
 }
 
@@ -811,6 +835,7 @@ export type UserUncheckedCreateWithoutAccessProfileInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -875,6 +900,7 @@ export type UserCreateWithoutAssignedOpportunitiesInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -900,6 +926,7 @@ export type UserUncheckedCreateWithoutAssignedOpportunitiesInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -939,6 +966,7 @@ export type UserUpdateWithoutAssignedOpportunitiesInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -964,6 +992,7 @@ export type UserUncheckedUpdateWithoutAssignedOpportunitiesInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -987,6 +1016,7 @@ export type UserCreateWithoutOwnedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1012,6 +1042,7 @@ export type UserUncheckedCreateWithoutOwnedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1040,6 +1071,7 @@ export type UserCreateWithoutAssignedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1065,6 +1097,7 @@ export type UserUncheckedCreateWithoutAssignedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1093,6 +1126,7 @@ export type UserCreateWithoutReceivedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1118,6 +1152,7 @@ export type UserUncheckedCreateWithoutReceivedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1157,6 +1192,7 @@ export type UserUpdateWithoutOwnedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1182,6 +1218,7 @@ export type UserUncheckedUpdateWithoutOwnedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1216,6 +1253,7 @@ export type UserUpdateWithoutAssignedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1241,6 +1279,7 @@ export type UserUncheckedUpdateWithoutAssignedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1275,6 +1314,7 @@ export type UserUpdateWithoutReceivedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1300,6 +1340,7 @@ export type UserUncheckedUpdateWithoutReceivedImplementationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1323,6 +1364,7 @@ export type UserCreateWithoutNotificationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1348,6 +1390,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1387,6 +1430,7 @@ export type UserUpdateWithoutNotificationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1412,6 +1456,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1435,6 +1480,7 @@ export type UserCreateWithoutUploadedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1460,6 +1506,7 @@ export type UserUncheckedCreateWithoutUploadedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1488,6 +1535,7 @@ export type UserCreateWithoutDeletedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1513,6 +1561,7 @@ export type UserUncheckedCreateWithoutDeletedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1552,6 +1601,7 @@ export type UserUpdateWithoutUploadedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1577,6 +1627,7 @@ export type UserUncheckedUpdateWithoutUploadedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1611,6 +1662,7 @@ export type UserUpdateWithoutDeletedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1636,6 +1688,7 @@ export type UserUncheckedUpdateWithoutDeletedImplementationDocumentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1659,6 +1712,7 @@ export type UserCreateWithoutImplementationEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1684,6 +1738,7 @@ export type UserUncheckedCreateWithoutImplementationEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1723,6 +1778,7 @@ export type UserUpdateWithoutImplementationEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1748,6 +1804,7 @@ export type UserUncheckedUpdateWithoutImplementationEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1771,6 +1828,7 @@ export type UserCreateWithoutAssignedTicketsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1796,6 +1854,7 @@ export type UserUncheckedCreateWithoutAssignedTicketsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -1824,6 +1883,7 @@ export type UserCreateWithoutCreatedTicketsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -1849,12 +1909,68 @@ export type UserUncheckedCreateWithoutCreatedTicketsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTicketsInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTicketsInput, Prisma.UserUncheckedCreateWithoutCreatedTicketsInput>
+}
+
+export type UserCreateWithoutDeletedTicketsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
+  accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutDeletedTicketsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  accessProfileId: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutDeletedTicketsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeletedTicketsInput, Prisma.UserUncheckedCreateWithoutDeletedTicketsInput>
 }
 
 export type UserUpsertWithoutAssignedTicketsInput = {
@@ -1888,6 +2004,7 @@ export type UserUpdateWithoutAssignedTicketsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1913,6 +2030,7 @@ export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1947,6 +2065,7 @@ export type UserUpdateWithoutCreatedTicketsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -1972,6 +2091,68 @@ export type UserUncheckedUpdateWithoutCreatedTicketsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutDeletedTicketsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDeletedTicketsInput, Prisma.UserUncheckedUpdateWithoutDeletedTicketsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeletedTicketsInput, Prisma.UserUncheckedCreateWithoutDeletedTicketsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDeletedTicketsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDeletedTicketsInput, Prisma.UserUncheckedUpdateWithoutDeletedTicketsInput>
+}
+
+export type UserUpdateWithoutDeletedTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
+  accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDeletedTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  accessProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -1996,6 +2177,7 @@ export type UserCreateWithoutTicketEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2021,6 +2203,7 @@ export type UserUncheckedCreateWithoutTicketEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
 }
 
 export type UserCreateOrConnectWithoutTicketEventsInput = {
@@ -2060,6 +2243,7 @@ export type UserUpdateWithoutTicketEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2085,6 +2269,7 @@ export type UserUncheckedUpdateWithoutTicketEventsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
 }
 
 export type UserCreateWithoutCreatedActivityDependenciesInput = {
@@ -2107,6 +2292,7 @@ export type UserCreateWithoutCreatedActivityDependenciesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -2132,6 +2318,7 @@ export type UserUncheckedCreateWithoutCreatedActivityDependenciesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -2171,6 +2358,7 @@ export type UserUpdateWithoutCreatedActivityDependenciesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -2196,6 +2384,7 @@ export type UserUncheckedUpdateWithoutCreatedActivityDependenciesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -2219,6 +2408,7 @@ export type UserCreateWithoutActivityAssignmentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
@@ -2244,6 +2434,7 @@ export type UserUncheckedCreateWithoutActivityAssignmentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
   createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -2283,6 +2474,7 @@ export type UserUpdateWithoutActivityAssignmentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -2308,6 +2500,7 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -2343,6 +2536,7 @@ export type UserUpdateWithoutAccessProfileInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
 }
 
@@ -2367,6 +2561,7 @@ export type UserUncheckedUpdateWithoutAccessProfileInput = {
   createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
   createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -2399,6 +2594,7 @@ export type UserCountOutputType = {
   createdActivityDependencies: number
   createdTickets: number
   assignedTickets: number
+  deletedTickets: number
   ticketEvents: number
 }
 
@@ -2415,6 +2611,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdActivityDependencies?: boolean | UserCountOutputTypeCountCreatedActivityDependenciesArgs
   createdTickets?: boolean | UserCountOutputTypeCountCreatedTicketsArgs
   assignedTickets?: boolean | UserCountOutputTypeCountAssignedTicketsArgs
+  deletedTickets?: boolean | UserCountOutputTypeCountDeletedTicketsArgs
   ticketEvents?: boolean | UserCountOutputTypeCountTicketEventsArgs
 }
 
@@ -2515,6 +2712,13 @@ export type UserCountOutputTypeCountAssignedTicketsArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountDeletedTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountTicketEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TicketEventWhereInput
 }
@@ -2542,6 +2746,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdActivityDependencies?: boolean | Prisma.User$createdActivityDependenciesArgs<ExtArgs>
   createdTickets?: boolean | Prisma.User$createdTicketsArgs<ExtArgs>
   assignedTickets?: boolean | Prisma.User$assignedTicketsArgs<ExtArgs>
+  deletedTickets?: boolean | Prisma.User$deletedTicketsArgs<ExtArgs>
   ticketEvents?: boolean | Prisma.User$ticketEventsArgs<ExtArgs>
   accessProfile?: boolean | Prisma.AccessProfileDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -2599,6 +2804,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdActivityDependencies?: boolean | Prisma.User$createdActivityDependenciesArgs<ExtArgs>
   createdTickets?: boolean | Prisma.User$createdTicketsArgs<ExtArgs>
   assignedTickets?: boolean | Prisma.User$assignedTicketsArgs<ExtArgs>
+  deletedTickets?: boolean | Prisma.User$deletedTicketsArgs<ExtArgs>
   ticketEvents?: boolean | Prisma.User$ticketEventsArgs<ExtArgs>
   accessProfile?: boolean | Prisma.AccessProfileDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -2625,6 +2831,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdActivityDependencies: Prisma.$ActivityDependencyPayload<ExtArgs>[]
     createdTickets: Prisma.$TicketPayload<ExtArgs>[]
     assignedTickets: Prisma.$TicketPayload<ExtArgs>[]
+    deletedTickets: Prisma.$TicketPayload<ExtArgs>[]
     ticketEvents: Prisma.$TicketEventPayload<ExtArgs>[]
     accessProfile: Prisma.$AccessProfilePayload<ExtArgs>
   }
@@ -3044,6 +3251,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdActivityDependencies<T extends Prisma.User$createdActivityDependenciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdActivityDependenciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdTickets<T extends Prisma.User$createdTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedTickets<T extends Prisma.User$assignedTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deletedTickets<T extends Prisma.User$deletedTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$deletedTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ticketEvents<T extends Prisma.User$ticketEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ticketEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accessProfile<T extends Prisma.AccessProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccessProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__AccessProfileClient<runtime.Types.Result.GetResult<Prisma.$AccessProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -3752,6 +3960,30 @@ export type User$createdTicketsArgs<ExtArgs extends runtime.Types.Extensions.Int
  * User.assignedTickets
  */
 export type User$assignedTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Ticket
+   */
+  select?: Prisma.TicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Ticket
+   */
+  omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  where?: Prisma.TicketWhereInput
+  orderBy?: Prisma.TicketOrderByWithRelationInput | Prisma.TicketOrderByWithRelationInput[]
+  cursor?: Prisma.TicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
+}
+
+/**
+ * User.deletedTickets
+ */
+export type User$deletedTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Ticket
    */

@@ -33,6 +33,7 @@ const ticketInclude = {
 
 type Db = Prisma.TransactionClient | typeof prisma;
 type ImportField =
+  | "number"
   | "name"
   | "description"
   | "company"
@@ -44,8 +45,8 @@ type ImportField =
   | "closedAt";
 type ImportIssue = { line: number; field: string; message: string };
 type ImportValue = {
-  name: string;
-  description: string;
+  name: string | null;
+  description: string | null;
   companyId: string;
   unitId: string | null;
   providerId: string;
@@ -91,6 +92,7 @@ function withDuration<T extends { openedAt: Date; closedAt: Date | null }>(
 
 function buildWhere(query: Partial<ListTicketsQuery>): Prisma.TicketWhereInput {
   return {
+    deletedAt: null,
     ...(query.search
       ? {
           OR: [
@@ -144,7 +146,14 @@ function ticketOrderBy(
     ...(sortBy === "unit" ? { unit: { name: direction } } : {}),
     ...(sortBy === "provider" ? { provider: { name: direction } } : {}),
     ...(sortBy === "reason" ? { reason: { name: direction } } : {}),
-    ...(["openedAt", "closedAt", "name", "status", "createdAt"].includes(sortBy)
+    ...([
+      "openedAt",
+      "closedAt",
+      "name",
+      "status",
+      "createdAt",
+      "number",
+    ].includes(sortBy)
       ? { [sortBy]: direction }
       : {}),
   } as Prisma.TicketOrderByWithRelationInput;
@@ -165,6 +174,7 @@ function normalizeHeader(value: unknown) {
 }
 
 const headerAliases: Record<ImportField, string[]> = {
+  number: ["numero", "number", "ticket_number"],
   name: ["nome", "name", "titulo", "title", "chamado"],
   description: ["descricao", "description", "detalhes"],
   company: ["cliente", "empresa", "company", "client"],
@@ -189,6 +199,7 @@ const headerAliases: Record<ImportField, string[]> = {
 };
 
 const importFields: ImportField[] = [
+  "number",
   "name",
   "description",
   "company",
@@ -219,9 +230,7 @@ function cellValue(value: unknown): unknown {
 function parseImportDate(value: unknown): Date | null {
   if (value === null || value === undefined || value === "") return null;
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    return new Date(
-      Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()),
-    );
+    return new Date(value.getTime());
   }
   if (
     typeof value === "number" &&
@@ -233,6 +242,13 @@ function parseImportDate(value: unknown): Date | null {
     return date ? new Date(Date.UTC(date.y, date.m - 1, date.d)) : null;
   }
   const text = String(value).trim();
+  if (
+    /^\d{4}-\d{2}-\d{2}T/.test(text) &&
+    /(?:Z|[+-]\d{2}:\d{2})$/i.test(text)
+  ) {
+    const instant = new Date(text);
+    return Number.isNaN(instant.getTime()) ? null : instant;
+  }
   const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
   const local = /^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/.exec(text);
   let year: number;
@@ -281,6 +297,18 @@ function csvCell(value: unknown) {
 
 function dateIso(value: Date | null) {
   return value ? value.toISOString() : null;
+}
+
+function generatedTicketName(ticket: {
+  number: number;
+  unit: { name: string } | null;
+  company: { tradeName: string };
+  reason: { name: string };
+}) {
+  return `${String(ticket.number).padStart(4, "0")} - ${ticket.unit?.name ?? ticket.company.tradeName} - ${ticket.reason.name}`.slice(
+    0,
+    255,
+  );
 }
 
 export class TicketsService {
@@ -381,11 +409,26 @@ export class TicketsService {
         "Usuário autenticado não encontrado.",
       );
       await this.validateRelations(tx, input);
-      const ticket = await tx.ticket.create({
+      const status = input.status ?? "OPEN";
+      const openedAt = input.openedAt ? new Date(input.openedAt) : new Date();
+      const closedAt =
+        status === "CLOSED"
+          ? input.closedAt
+            ? new Date(input.closedAt)
+            : new Date()
+          : null;
+      if (closedAt && closedAt < openedAt) {
+        throw new ApiError(
+          "A conclusão não pode anteceder a abertura.",
+          422,
+          "TICKET_DATES_INVALID",
+        );
+      }
+      let ticket = await tx.ticket.create({
         data: {
           id: ticketId,
-          name: input.name,
-          description: input.description,
+          name: input.name ?? "Chamado",
+          description: input.description ?? null,
           companyId: input.companyId,
           unitId: input.unitId ?? null,
           providerId: input.providerId,
@@ -393,10 +436,19 @@ export class TicketsService {
           assignedToId: input.assignedToId ?? null,
           createdById: actor.id,
           creatorName: actorDisplay(actor),
-          status: "OPEN",
+          status,
+          openedAt,
+          closedAt,
         },
         include: ticketInclude,
       });
+      if (!input.name) {
+        ticket = await tx.ticket.update({
+          where: { id: ticket.id },
+          data: { name: generatedTicketName(ticket) },
+          include: ticketInclude,
+        });
+      }
       await this.logEvent(tx, {
         ticketId,
         actorId,
@@ -480,30 +532,45 @@ export class TicketsService {
       companies.map((item) => [item.id, item.tradeName]),
     );
     const reasonNames = new Map(reasons.map((item) => [item.id, item.name]));
+    const sortGroups = <T extends { id: string; name: string; count: number }>(
+      groups: T[],
+    ) =>
+      groups.sort(
+        (a, b) =>
+          b.count - a.count ||
+          a.name.localeCompare(b.name) ||
+          a.id.localeCompare(b.id),
+      );
     return {
       total,
       byStatus: statusCounts,
-      byProvider: byProvider.map((row) => ({
-        id: row.providerId,
-        name: providerNames.get(row.providerId) ?? "Provedor removido",
-        count: row._count._all,
-      })),
-      byCompany: byCompany.map((row) => ({
-        id: row.companyId,
-        name: companyNames.get(row.companyId) ?? "Cliente removido",
-        count: row._count._all,
-      })),
-      byReason: byReason.map((row) => ({
-        id: row.reasonId,
-        name: reasonNames.get(row.reasonId) ?? "Motivo removido",
-        count: row._count._all,
-      })),
+      byProvider: sortGroups(
+        byProvider.map((row) => ({
+          id: row.providerId,
+          name: providerNames.get(row.providerId) ?? "Provedor removido",
+          count: row._count._all,
+        })),
+      ),
+      byCompany: sortGroups(
+        byCompany.map((row) => ({
+          id: row.companyId,
+          name: companyNames.get(row.companyId) ?? "Cliente removido",
+          count: row._count._all,
+        })),
+      ),
+      byReason: sortGroups(
+        byReason.map((row) => ({
+          id: row.reasonId,
+          name: reasonNames.get(row.reasonId) ?? "Motivo removido",
+          count: row._count._all,
+        })),
+      ),
     };
   }
 
   async findById(id: string) {
-    const ticket = await prisma.ticket.findUnique({
-      where: { id },
+    const ticket = await prisma.ticket.findFirst({
+      where: { id, deletedAt: null },
       include: ticketInclude,
     });
     if (!ticket) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
@@ -512,8 +579,8 @@ export class TicketsService {
 
   async update(id: string, input: UpdateTicketInput, actorId: string) {
     return prisma.$transaction(async (tx) => {
-      const current = await tx.ticket.findUnique({
-        where: { id },
+      const current = await tx.ticket.findFirst({
+        where: { id, deletedAt: null },
         include: ticketInclude,
       });
       if (!current) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
@@ -531,46 +598,73 @@ export class TicketsService {
         assignedToId: next.assignedToId,
         allowInactiveReasonId: current.reasonId,
       });
-      const updated = await tx.ticket.update({
-        where: { id },
-        data: input,
+
+      const openedAt = input.openedAt
+        ? new Date(input.openedAt)
+        : current.openedAt;
+      const closedAt =
+        input.closedAt === undefined
+          ? current.closedAt
+          : input.closedAt
+            ? new Date(input.closedAt)
+            : null;
+      if (
+        (current.status === "CLOSED") !== Boolean(closedAt) ||
+        (closedAt && closedAt < openedAt)
+      ) {
+        throw new ApiError(
+          "As datas devem corresponder ao status atual e a conclusão não pode anteceder a abertura.",
+          422,
+          "TICKET_DATES_INVALID",
+        );
+      }
+
+      const { closedAt: _closedAtInput, ...editableFields } = input;
+      const closedAtChanged = input.closedAt !== undefined;
+      const data = {
+        ...editableFields,
+        openedAt,
+        ...(closedAtChanged ? { closedAt } : {}),
+      };
+      const result = await tx.ticket.updateMany({
+        where: { id, deletedAt: null, status: current.status },
+        data,
+      });
+      if (result.count !== 1) {
+        throw new ApiError(
+          "O chamado foi alterado por outra operação. Atualize os dados e tente novamente.",
+          409,
+          "TICKET_UPDATE_CONFLICT",
+        );
+      }
+      const updated = await tx.ticket.findFirst({
+        where: { id, deletedAt: null },
         include: ticketInclude,
       });
-      const previousValues: Record<string, Prisma.InputJsonValue> = {};
-      const newValues: Record<string, Prisma.InputJsonValue> = {};
-      for (const key of [
-        "name",
-        "description",
-        "companyId",
-        "unitId",
-        "providerId",
-        "reasonId",
-        "assignedToId",
-      ] as const) {
-        if (input[key] !== undefined && input[key] !== current[key]) {
-          previousValues[key] = (current[key] ?? null) as Prisma.InputJsonValue;
-          newValues[key] = (updated[key] ?? null) as Prisma.InputJsonValue;
-        }
-      }
-      if (Object.keys(newValues).length) {
-        await this.logEvent(tx, {
-          ticketId: id,
-          actorId,
-          actorName: actorDisplay(actor),
-          eventType: "TICKET_UPDATED",
-          description: "Dados do chamado atualizados.",
-          previousValues,
-          newValues,
-        });
-      }
+      if (!updated) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
+      await this.logEvent(tx, {
+        ticketId: id,
+        actorId,
+        actorName: actorDisplay(actor),
+        eventType: "TICKET_UPDATED",
+        description: "Dados do chamado atualizados.",
+        previousValues: {
+          ...this.auditValues(current),
+          ...(closedAtChanged ? { closedAt: dateIso(current.closedAt) } : {}),
+        },
+        newValues: {
+          ...this.auditValues(updated),
+          ...(closedAtChanged ? { closedAt: dateIso(updated.closedAt) } : {}),
+        },
+      });
       return withDuration(updated);
     });
   }
 
   async changeStatus(id: string, input: TicketStatusInput, actorId: string) {
     return prisma.$transaction(async (tx) => {
-      const current = await tx.ticket.findUnique({
-        where: { id },
+      const current = await tx.ticket.findFirst({
+        where: { id, deletedAt: null },
         include: ticketInclude,
       });
       if (!current) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
@@ -580,12 +674,35 @@ export class TicketsService {
         "Usuário autenticado não encontrado.",
       );
       assertTicketTransition(current.status as TicketStatus, input.status);
-      const closedAt = input.status === "CLOSED" ? new Date() : null;
-      const updated = await tx.ticket.update({
-        where: { id },
+      const closedAt =
+        input.status === "CLOSED"
+          ? input.closedAt
+            ? new Date(input.closedAt)
+            : new Date()
+          : null;
+      if (closedAt && closedAt < current.openedAt) {
+        throw new ApiError(
+          "A conclusão não pode anteceder a abertura.",
+          422,
+          "TICKET_DATES_INVALID",
+        );
+      }
+      const changed = await tx.ticket.updateMany({
+        where: { id, status: current.status, deletedAt: null },
         data: { status: input.status, closedAt },
+      });
+      if (changed.count !== 1) {
+        throw new ApiError(
+          "O status do chamado foi alterado por outra operação. Atualize os dados e tente novamente.",
+          409,
+          "TICKET_STATUS_CONFLICT",
+        );
+      }
+      const updated = await tx.ticket.findFirst({
+        where: { id, deletedAt: null },
         include: ticketInclude,
       });
+      if (!updated) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
       const eventType =
         input.status === "CLOSED"
           ? "TICKET_CLOSED"
@@ -619,8 +736,59 @@ export class TicketsService {
     });
   }
 
+  async softDelete(id: string, actorId: string) {
+    return prisma.$transaction(async (tx) => {
+      const current = await tx.ticket.findFirst({
+        where: { id, deletedAt: null },
+        include: ticketInclude,
+      });
+      if (!current) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
+      const actor = await this.requireActiveUser(
+        tx,
+        actorId,
+        "Usuário autenticado não encontrado.",
+      );
+      const deletedAt = new Date();
+      const deletedByName = actorDisplay(actor);
+      const result = await tx.ticket.updateMany({
+        where: { id, deletedAt: null },
+        data: { deletedAt, deletedById: actor.id, deletedByName },
+      });
+      if (result.count !== 1) {
+        throw new ApiError(
+          "O chamado já foi removido por outra operação.",
+          409,
+          "TICKET_DELETE_CONFLICT",
+        );
+      }
+      await this.logEvent(tx, {
+        ticketId: id,
+        actorId,
+        actorName: deletedByName,
+        eventType: "TICKET_DELETED",
+        description: `Chamado nº ${current.number} “${current.name}” excluído.`,
+        previousValues: this.auditValues(current),
+        newValues: {
+          ...this.auditValues(current),
+          deletedAt: deletedAt.toISOString(),
+          deletedById: actor.id,
+          deletedByName,
+        },
+      });
+      return {
+        id: current.id,
+        number: current.number,
+        deletedAt,
+        deletedById: actor.id,
+        deletedByName,
+      };
+    });
+  }
+
   async events(id: string, page = 1, pageSize = 25) {
-    const exists = await prisma.ticket.findUnique({
+    const exists = await prisma.ticket.findFirst({
+      // Deleted tickets remain hidden from operational endpoints, but their
+      // immutable audit trail remains available to callers with HISTORY access.
       where: { id },
       select: { id: true },
     });
@@ -629,7 +797,7 @@ export class TicketsService {
       prisma.ticketEvent.count({ where: { ticketId: id } }),
       prisma.ticketEvent.findMany({
         where: { ticketId: id },
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
         skip: (page - 1) * pageSize,
         take: pageSize,
       }),
@@ -650,6 +818,7 @@ export class TicketsService {
       include: ticketInclude,
     });
     const columns = [
+      "Número",
       "Nome",
       "Descrição",
       "Cliente",
@@ -662,6 +831,7 @@ export class TicketsService {
       "Duração",
     ];
     const rows = tickets.map((ticket) => [
+      ticket.number,
       ticket.name,
       ticket.description,
       ticket.company.tradeName,
@@ -703,6 +873,7 @@ export class TicketsService {
 
   async importTemplate(format: "csv" | "xlsx") {
     const columns = [
+      "Número",
       "Nome",
       "Descrição",
       "Cliente",
@@ -803,10 +974,10 @@ export class TicketsService {
       async (tx) => {
         for (const row of parsed.valid) {
           const ticketId = randomUUID();
-          const ticket = await tx.ticket.create({
+          let ticket = await tx.ticket.create({
             data: {
               id: ticketId,
-              name: row.values.name,
+              name: row.values.name ?? "Chamado",
               description: row.values.description,
               companyId: row.values.companyId,
               unitId: row.values.unitId,
@@ -818,25 +989,22 @@ export class TicketsService {
               createdById: actor.id,
               creatorName: actorDisplay(actor),
             },
-            select: {
-              id: true,
-              name: true,
-              status: true,
-              openedAt: true,
-              closedAt: true,
-            },
+            include: ticketInclude,
           });
+          if (!row.values.name) {
+            ticket = await tx.ticket.update({
+              where: { id: ticket.id },
+              data: { name: generatedTicketName(ticket) },
+              include: ticketInclude,
+            });
+          }
           await this.logEvent(tx, {
             ticketId,
             actorId,
             actorName: actorDisplay(actor),
             eventType: "TICKET_IMPORTED",
             description: `Chamado “${ticket.name}” importado da linha ${row.line}.`,
-            newValues: {
-              status: ticket.status,
-              openedAt: ticket.openedAt.toISOString(),
-              closedAt: dateIso(ticket.closedAt),
-            },
+            newValues: this.auditValues(ticket),
           });
         }
       },
@@ -994,6 +1162,7 @@ export class TicketsService {
     const validKeys = new Set<string>();
     const existing = await prisma.ticket.findMany({
       where: {
+        deletedAt: null,
         name: {
           in: mappedRows
             .map((row) => String(row.value.name ?? "").trim())
@@ -1008,23 +1177,13 @@ export class TicketsService {
     for (const row of mappedRows) {
       const lineErrors: ImportIssue[] = [...row.errors];
       const value = row.value;
-      const name = String(value.name ?? "").trim();
-      const description = String(value.description ?? "").trim();
+      const rawName = String(value.name ?? "").trim();
+      const name = rawName || null;
+      const rawDescription = String(value.description ?? "").trim();
+      const description = rawDescription || null;
       const companyName = String(value.company ?? "").trim();
       const providerName = String(value.provider ?? "").trim();
       const reasonName = String(value.reason ?? "").trim();
-      if (!name)
-        lineErrors.push({
-          line: row.line,
-          field: "name",
-          message: "O nome é obrigatório.",
-        });
-      if (!description)
-        lineErrors.push({
-          line: row.line,
-          field: "description",
-          message: "A descrição é obrigatória.",
-        });
       const companyMatches = byName(companies, companyName);
       const providerMatches = byName(providers, providerName);
       const reasonMatches = byName(reasons, reasonName);
@@ -1094,21 +1253,27 @@ export class TicketsService {
           message:
             "Status inválido. Use OPEN/ABERTO, IN_PROGRESS/EM ANDAMENTO ou CLOSED/CONCLUÍDO.",
         });
-      const openedAt = parseImportDate(value.openedAt);
-      const closedAt = parseImportDate(value.closedAt);
-      if (!openedAt)
+      const openedAtValue = String(value.openedAt ?? "").trim();
+      const closedAtValue = String(value.closedAt ?? "").trim();
+      const parsedOpenedAt = parseImportDate(value.openedAt);
+      const openedAt = parsedOpenedAt ?? new Date();
+      const parsedClosedAt = parseImportDate(value.closedAt);
+      let closedAt = parsedClosedAt;
+      if (openedAtValue && !parsedOpenedAt)
         lineErrors.push({
           line: row.line,
           field: "openedAt",
           message:
-            "Data de abertura inválida ou ausente. Aceitos AAAA-MM-DD e DD/MM/AAAA.",
+            "Data de abertura inválida. Aceitos ISO datetime, AAAA-MM-DD e DD/MM/AAAA.",
         });
-      if (status === "CLOSED" && !closedAt)
+      if (closedAtValue && !parsedClosedAt)
         lineErrors.push({
           line: row.line,
           field: "closedAt",
-          message: "Informe a data de conclusão para chamados fechados.",
+          message:
+            "Data de conclusão inválida. Aceitos ISO datetime, AAAA-MM-DD e DD/MM/AAAA.",
         });
+      if (status === "CLOSED" && !closedAt) closedAt = new Date();
       if (status !== "CLOSED" && closedAt)
         lineErrors.push({
           line: row.line,
@@ -1122,13 +1287,19 @@ export class TicketsService {
           field: "closedAt",
           message: "A conclusão não pode anteceder a abertura.",
         });
-      if (name.length > 255)
+      if (closedAt && closedAt > new Date())
+        lineErrors.push({
+          line: row.line,
+          field: "closedAt",
+          message: "A conclusão não pode estar no futuro.",
+        });
+      if (name && name.length > 255)
         lineErrors.push({
           line: row.line,
           field: "name",
           message: "O nome excede 255 caracteres.",
         });
-      if (description.length > 10000)
+      if (description && description.length > 10000)
         lineErrors.push({
           line: row.line,
           field: "description",
@@ -1137,7 +1308,7 @@ export class TicketsService {
       const company = companyMatches.length === 1 ? companyMatches[0] : null;
       const provider = providerMatches.length === 1 ? providerMatches[0] : null;
       const reason = reasonMatches.length === 1 ? reasonMatches[0] : null;
-      const duplicateKey = `${normalizeHeader(name)}|${company?.id ?? companyName}|${provider?.id ?? providerName}`;
+      const duplicateKey = `${normalizeHeader(name ?? "")}|${company?.id ?? companyName}|${provider?.id ?? providerName}`;
       const possibleDuplicate = Boolean(
         (name &&
           existing.some(
@@ -1171,25 +1342,21 @@ export class TicketsService {
             closedAt,
           },
         });
-        validKeys.add(duplicateKey);
+        if (name) validKeys.add(duplicateKey);
       }
       issues.push(...lineErrors);
       previewRows.push({
         line: row.line,
         values: {
-          name: name || null,
-          description: description || null,
+          name,
+          description,
           company: companyName || null,
           unit: unitName || null,
           provider: providerName || null,
           reason: reasonName || null,
           status: String(value.status ?? "") || null,
-          openedAt:
-            openedAt?.toISOString().slice(0, 10) ??
-            (String(value.openedAt ?? "") || null),
-          closedAt:
-            closedAt?.toISOString().slice(0, 10) ??
-            (String(value.closedAt ?? "") || null),
+          openedAt: openedAt.toISOString(),
+          closedAt: closedAt?.toISOString() ?? null,
         },
         valid: lineErrors.length === 0,
         possibleDuplicate,
@@ -1232,12 +1399,10 @@ export class TicketsService {
     const headers = data[0]!.map((value) => String(value ?? "").trim());
     return {
       headers,
-      rows: data
-        .slice(1)
-        .map((values, index) => ({
-          line: index + 2,
-          values: values.map(cellValue),
-        })),
+      rows: data.slice(1).map((values, index) => ({
+        line: index + 2,
+        values: values.map(cellValue),
+      })),
     };
   }
 
@@ -1384,22 +1549,39 @@ export class TicketsService {
   }
 
   private auditValues(ticket: {
+    number: number;
     name: string;
-    description: string;
+    description: string | null;
     companyId: string;
     unitId: string | null;
     providerId: string;
     reasonId: string;
     status: string;
+    openedAt: Date;
+    closedAt: Date | null;
+    company: { tradeName: string };
+    unit: { name: string } | null;
+    provider: { name: string };
+    reason: { name: string };
+    assignedTo: { name: string | null; email: string } | null;
   }) {
     return {
+      number: ticket.number,
       name: ticket.name,
       description: ticket.description,
       companyId: ticket.companyId,
+      companyName: ticket.company.tradeName,
       unitId: ticket.unitId,
+      unitName: ticket.unit?.name ?? null,
       providerId: ticket.providerId,
+      providerName: ticket.provider.name,
       reasonId: ticket.reasonId,
+      reasonName: ticket.reason.name,
+      assignedToName:
+        ticket.assignedTo?.name || ticket.assignedTo?.email || null,
       status: ticket.status,
+      openedAt: ticket.openedAt.toISOString(),
+      closedAt: dateIso(ticket.closedAt),
     };
   }
 
