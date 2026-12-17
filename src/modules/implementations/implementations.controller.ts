@@ -100,6 +100,10 @@ export class ImplementationsController {
     return successResponse(res, companies, "Clientes listados com sucesso.");
   };
 
+  listResponsiblesInUse = async (_req: Request, res: Response) => {
+    return successResponse(res, await this.service.listResponsiblesInUse(), "Responsáveis listados com sucesso.");
+  };
+
   listResponsibleCandidates = async (_req: Request, res: Response) => {
     const users = await this.service.listResponsibleCandidates();
     return successResponse(res, users.map((user) => ({ id: user.id, name: user.name?.trim() || user.email })), "Responsáveis listados com sucesso.");

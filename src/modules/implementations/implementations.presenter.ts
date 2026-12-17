@@ -1,3 +1,5 @@
+import type { ImplementationDeadlineStatus } from "./implementation-deadline.js";
+
 export interface AddressView {
   zipCode: string | null;
   street: string | null;
@@ -168,8 +170,15 @@ export function toImplementationSummary(item: {
   templateName: string | null;
   initialProviderId: string | null;
   initialProviderName: string | null;
+  originalExpectedCompletionAt: Date | null;
+  currentExpectedCompletionAt: Date | null;
+  responsibleAssignedAt: Date | null;
+  receivedAt: Date | null;
+  responsibleUser: { id: string; name: string | null; email: string } | null;
   _count: { stages: number; activities: number };
   completedActivityCount: number;
+  deadline: { status: ImplementationDeadlineStatus; daysOverdue: number | null };
+  activities?: SummaryActivitySource[] | undefined;
 }) {
   return {
     id: item.id,
@@ -189,7 +198,48 @@ export function toImplementationSummary(item: {
     stageCount: item._count.stages,
     activityCount: item._count.activities,
     completedActivityCount: item.completedActivityCount,
+    responsible: item.responsibleUser
+      ? { id: item.responsibleUser.id, name: item.responsibleUser.name?.trim() || item.responsibleUser.email }
+      : null,
+    responsibleAssignedAt: item.responsibleAssignedAt,
+    receivedAt: item.receivedAt,
+    originalExpectedCompletionAt: item.originalExpectedCompletionAt,
+    currentExpectedCompletionAt: item.currentExpectedCompletionAt,
+    deadlineStatus: item.deadline.status,
+    daysOverdue: item.deadline.daysOverdue,
+    ...(item.activities ? { activities: toSummaryActivities(item.activities) } : {}),
   };
+}
+
+export interface SummaryActivitySource {
+  id: string;
+  name: string;
+  status: string;
+  order: number;
+  plannedStartAt: Date | null;
+  plannedEndAt: Date | null;
+  completedAt: Date | null;
+  stage: { name: string; order: number } | null;
+  assignments: { userName: string; role: string }[];
+}
+
+/** Atividades compactas para a expansão da listagem: diretas primeiro, depois por etapa. */
+function toSummaryActivities(activities: SummaryActivitySource[]) {
+  return [...activities]
+    .sort(
+      (left, right) =>
+        (left.stage?.order ?? -1) - (right.stage?.order ?? -1) || left.order - right.order,
+    )
+    .map((activity) => ({
+      id: activity.id,
+      name: activity.name,
+      status: activity.status,
+      stageName: activity.stage?.name ?? null,
+      plannedStartAt: activity.plannedStartAt,
+      plannedEndAt: activity.plannedEndAt,
+      completedAt: activity.completedAt,
+      assignments: activity.assignments,
+    }));
 }
 
 interface StoredActivity {

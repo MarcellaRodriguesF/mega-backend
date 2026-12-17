@@ -24,3 +24,13 @@ Thumbs.db
 
 # Arquivos enviados pelos usuários
 /storage/
+/storage-demo/
+
+# Backups e dumps de banco (nunca versionar)
+*.dump
+*.backup
+*.sql.gz
+/backups/
+
+# Credenciais e anotações locais (ex.: docs/DEMO-CREDENTIALS.local.md)
+*.local.md

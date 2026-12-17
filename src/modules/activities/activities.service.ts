@@ -408,7 +408,7 @@ export class ActivitiesService {
                 150,
               ),
               eventType: "ACTIVITY_ASSIGNED",
-              description: `${input.role === "SUPERVISOR" ? "Supervisor" : "Executor"} atribuÃ­do Ã  atividade â€œ${activity.name}â€.`,
+              description: `${input.role === "SUPERVISOR" ? "Supervisor" : "Executor"} atribuído à atividade “${activity.name}”.`,
               entityType: "ACTIVITY",
               entityId: id,
               newValues: {
@@ -422,8 +422,8 @@ export class ActivitiesService {
             data: {
               userId: user.id,
               type: "ACTIVITY_ASSIGNED",
-              title: "Atividade atribuÃ­da",
-              message: `${activity.name} foi atribuÃ­da a vocÃª na implantaÃ§Ã£o ${activity.implementation?.name ?? ""}.`,
+              title: "Atividade atribuída",
+              message: `${activity.name} foi atribuída a você na implantação ${activity.implementation?.name ?? ""}.`,
               entityType: "ACTIVITY",
               entityId: id,
             },

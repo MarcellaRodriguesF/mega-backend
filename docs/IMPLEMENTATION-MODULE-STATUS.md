@@ -43,3 +43,9 @@ Os diretórios vazios `20261127113000_user_company_scope`, `20261127121000_activ
 - Playwright autenticado verificou fluxos selecionados em frontend/API e banco descartáveis: listagem/detalhe, atribuição/recebimento, previsão, etapa/atividade, atribuição de executor, planejamento, dependência/bloqueio, documentos (upload, download/preview, exclusão lógica), notificações, dashboard e Gantt; dados selecionados persistiram após reload. Não foi concluído o fluxo autenticado de conclusão de atividade; cobertura completa de permissões e responsividade ainda pendente.
 - O banco local foi sincronizado com as 20 migrations válidas. A suite E2E não foi apontada ao banco real.
 - Após correção de timezone: frontend typecheck, lint focado e build de produção passaram; a reprodução em fuso `America/Sao_Paulo` preservou 20/01/2027.
+
+## Atualização 17/12/2026 (Entrega 1)
+
+- A listagem mostra o responsável geral, a previsão original e a atual, a data de recebimento e a situação do prazo, com filtros por responsável e por prazo. Os textos fixos "Não informada" e "Não informado" foram removidos. A expansão das linhas usa as atividades da própria listagem (sem N+1) e mostra o prazo planejado de cada atividade.
+- As notificações de atribuição de atividade deixaram de gravar texto corrompido (mojibake).
+- Pendências mantidas: conclusão da implantação (não existe transição para `COMPLETED`), política de estados terminais, autoria da criação, matriz de permissões do responsável geral, critério de risco e notificações por prazo.

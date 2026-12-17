@@ -1,4 +1,5 @@
-import "dotenv/config";
+// Grava e remove dados: só roda no banco descartável de teste (TEST_DATABASE_URL).
+import "../src/test/integration-database.js";
 
 import { prisma } from "../src/database/prisma.js";
 import { ApiError } from "../src/shared/http/api-error.js";

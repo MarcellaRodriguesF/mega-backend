@@ -1,3 +1,5 @@
+// Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
+import "../../test/integration-database.js";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 
@@ -46,6 +48,9 @@ after(async () => {
   for (const storageKey of storedKeys) {
     await fileStorage.remove("documents", storageKey).catch(() => undefined);
   }
+  // A unidade precisa sair antes da empresa (FK Restrict).
+  const testCompanyIds = [companyId, otherCompanyId].filter(Boolean);
+  await prisma.unit.deleteMany({ where: { companyId: { in: testCompanyIds } } });
   if (companyId) await prisma.company.deleteMany({ where: { id: companyId } });
   if (otherCompanyId) {
     await prisma.company.deleteMany({ where: { id: otherCompanyId } });

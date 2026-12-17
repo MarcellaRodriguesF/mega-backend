@@ -11,6 +11,7 @@ import { ApiError } from "../../shared/http/api-error.js";
 import type { ImplementationSnapshot } from "./implementations.snapshot.js";
 import type { ListImplementationsQuery } from "./implementations.schemas.js";
 import { resolveInitialProvider } from "./implementations.rules.js";
+import { deadlineWhere } from "./implementation-deadline.js";
 
 const templateForCopyInclude = {
   stages: {
@@ -290,11 +291,15 @@ export class ImplementationsRepository {
     });
   }
 
-  async findPage(query: ListImplementationsQuery) {
+  async findPage(query: ListImplementationsQuery, today: Date) {
     const where: Prisma.ImplementationWhereInput = {
-      ...(query.unitId ? { unitId: query.unitId } : {}),
-      ...(query.companyId ? { companyId: query.companyId } : {}),
-      ...(query.status ? { status: query.status } : {}),
+      AND: [
+        query.unitId ? { unitId: query.unitId } : {},
+        query.companyId ? { companyId: query.companyId } : {},
+        query.status ? { status: query.status } : {},
+        query.responsibleId ? { responsibleUserId: query.responsibleId } : {},
+        query.deadline ? deadlineWhere(query.deadline, today) : {},
+      ],
     };
     const total = await prisma.implementation.count({ where });
     const items = await prisma.implementation.findMany({
@@ -316,6 +321,11 @@ export class ImplementationsRepository {
         templateName: true,
         initialProviderId: true,
         initialProviderName: true,
+        originalExpectedCompletionAt: true,
+        currentExpectedCompletionAt: true,
+        responsibleAssignedAt: true,
+        receivedAt: true,
+        responsibleUser: { select: { id: true, name: true, email: true } },
         _count: { select: { stages: true, activities: true } },
       },
     });
@@ -330,9 +340,31 @@ export class ImplementationsRepository {
         })
       : [];
 
+    // Uma única consulta para as atividades de toda a página (evita N+1 na expansão das linhas).
+    const activities =
+      query.includeActivities && items.length
+        ? await prisma.activity.findMany({
+            where: { implementationId: { in: items.map((item) => item.id) } },
+            orderBy: [{ stage: { order: "asc" } }, { order: "asc" }],
+            select: {
+              id: true,
+              implementationId: true,
+              name: true,
+              status: true,
+              order: true,
+              plannedStartAt: true,
+              plannedEndAt: true,
+              completedAt: true,
+              stage: { select: { name: true, order: true } },
+              assignments: { orderBy: { createdAt: "asc" }, select: { userName: true, role: true } },
+            },
+          })
+        : null;
+
     return {
       total,
       items,
+      activities,
       completedActivityCountByImplementationId: Object.fromEntries(
         completedActivityCounts.map((item) => [
           item.implementationId!,
@@ -372,6 +404,15 @@ export class ImplementationsRepository {
           },
         ],
       },
+      orderBy: [{ name: "asc" }, { email: "asc" }],
+      select: { id: true, name: true, email: true },
+    });
+  }
+
+  /** Usuários que hoje respondem por ao menos uma implantação (opções de filtro). */
+  listResponsiblesInUse() {
+    return prisma.user.findMany({
+      where: { ownedImplementations: { some: {} } },
       orderBy: [{ name: "asc" }, { email: "asc" }],
       select: { id: true, name: true, email: true },
     });

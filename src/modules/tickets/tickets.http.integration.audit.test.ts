@@ -1,3 +1,5 @@
+// Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
+import "../../test/integration-database.js";
 import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import { after, before, describe, it, mock } from "node:test";

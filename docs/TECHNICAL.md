@@ -173,3 +173,24 @@ Development rules
 - `GET /api/v1/implementations/dashboard` e a tela `/implementations/dashboard` exibem contagens de ativas, atrasadas, no prazo, aguardando atribuição/recebimento e concluídas, além de progresso e lista de atrasos. Filtros gerenciais e critério de risco configurável ainda estão pendentes.
 - `GET /api/v1/notifications/unread-count` retorna a contagem total para o usuário autenticado; `PATCH /api/v1/notifications/read-all` marca em lote somente as notificações daquele usuário.
 ```
+
+## Listagem gerencial de implantações (Entrega 1, 17/12/2026)
+
+- `GET /api/v1/implementations` devolve no resumo: `responsible` (`{ id, name }` ou `null`), `responsibleAssignedAt`, `receivedAt`, `originalExpectedCompletionAt`, `currentExpectedCompletionAt`, `deadlineStatus` e `daysOverdue`.
+- Novos filtros: `responsibleId` e `deadline`, este com os valores `OVERDUE`, `ON_TIME`, `NO_FORECAST` e `COMPLETED`. Os dois se combinam com os filtros existentes (cliente, unidade e status).
+- `includeActivities=true` devolve as atividades compactas da página (`activities[]`) numa única consulta adicional. A expansão das linhas no frontend deixou de chamar o detalhe de cada implantação.
+- `GET /api/v1/implementations/catalog/responsibles` (exige `IMPLEMENTATIONS_ACCESS`) lista quem responde hoje por alguma implantação, para alimentar o filtro.
+- A regra do prazo está em `implementation-deadline.ts` e é a mesma usada pelo painel:
+  - só implantações `IN_PROGRESS` são classificadas como atrasada, no prazo ou sem previsão, sempre pela previsão operacional **atual**;
+  - `WAITING_*` aparece como `AWAITING_HANDOFF`;
+  - "hoje" é calculado no fuso `America/Sao_Paulo`. O painel calculava em UTC antes e já foi alinhado.
+- Não existe classificação "em risco"; o critério segue EM VALIDAÇÃO.
+
+## Seeds, bancos descartáveis e testes (Entrega 1)
+
+Ver `docs/DEMO-ENVIRONMENT.md`. Resumo:
+
+- `npm test` executa apenas os testes unitários.
+- `npm run test:integration` exige `TEST_DATABASE_URL`, apontando para um banco terminado em `_test`.
+- `npm run typecheck` também verifica `prisma/` e `scripts/` (`tsconfig.scripts.json`).
+- O servidor passa a respeitar `PORT` (antes estava fixo em 3000).

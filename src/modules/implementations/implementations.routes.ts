@@ -40,6 +40,12 @@ implementationsRoutes.get(
 );
 
 implementationsRoutes.get(
+  "/catalog/responsibles",
+  authorizePermission(PERMISSIONS.IMPLEMENTATIONS),
+  (req, res, next) => controller.listResponsiblesInUse(req, res).catch(next),
+);
+
+implementationsRoutes.get(
   "/catalog/responsible-users",
   authorizePermission(PERMISSIONS.IMPLEMENTATIONS_ASSIGN_RESPONSIBLE),
   (req, res, next) => controller.listResponsibleCandidates(req, res).catch(next),

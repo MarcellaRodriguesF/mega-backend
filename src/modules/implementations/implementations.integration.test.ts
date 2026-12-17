@@ -1,3 +1,5 @@
+// Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
+import "../../test/integration-database.js";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 
@@ -24,6 +26,7 @@ const ids = {
   templateId: "",
   draftId: "",
   archivedId: "",
+  listCompanyId: "",
   implementationIds: [] as string[],
   activityIds: [] as string[],
   profileIds: [] as string[],
@@ -255,6 +258,7 @@ after(async () => {
   await quiet(() =>
     prisma.company.delete({ where: { id: ids.otherCompanyId } }),
   );
+  await quiet(() => prisma.company.delete({ where: { id: ids.listCompanyId } }));
   await prisma.$disconnect();
 });
 
@@ -907,5 +911,82 @@ describe("schedule import transaction", () => {
       }),
       0,
     );
+  });
+});
+
+describe("listagem gerencial: responsável, previsões e situação do prazo", () => {
+  it("expõe responsável e previsões no resumo e filtra por responsável e prazo", async () => {
+    const company = await prisma.company.create({ data: { tradeName: `Listagem ${suffix}` } });
+    ids.listCompanyId = company.id;
+    const create = async (name: string, original: string | null) => {
+      const created = await implementations.create({
+        name: `${name} ${suffix}`,
+        description: null,
+        templateId: null,
+        companyId: company.id,
+        unitId: null,
+        originalExpectedCompletionAt: original,
+        commercialNotes: null,
+      });
+      ids.implementationIds.push(created.id);
+      return created;
+    };
+    const receive = async (id: string) => {
+      await implementations.assignResponsible(id, actors.operacao!.id, actors.gestor!.id);
+      await implementations.confirmReceipt(id, actors.operacao!.id, false);
+    };
+
+    const overdue = await create("Atrasada", "2020-01-10");
+    await receive(overdue.id);
+    const waiting = await create("Aguardando", "2999-01-01");
+    const revised = await create("Revisada", "2020-01-10");
+    await receive(revised.id);
+    await implementations.updateCurrentForecast(revised.id, actors.operacao!.id, "2999-06-30", "Provedor reagendou.");
+    await activities.create({
+      name: `Atividade listada ${suffix}`,
+      description: null,
+      companyId: null,
+      unitId: null,
+      implementationId: revised.id,
+      stageId: null,
+    }, actors.operacao!.id);
+
+    const all = await implementations.findAll({ page: 1, pageSize: 20, companyId: company.id, includeActivities: false });
+    assert.equal(all.total, 3);
+    const byName = (prefix: string) => all.items.find((item) => item.name.startsWith(prefix))!;
+
+    const overdueItem = byName("Atrasada");
+    assert.equal(overdueItem.responsible?.id, actors.operacao!.id);
+    assert.ok(overdueItem.receivedAt);
+    assert.equal(overdueItem.deadlineStatus, "OVERDUE");
+    assert.ok((overdueItem.daysOverdue ?? 0) > 0);
+    assert.equal("activities" in overdueItem, false);
+
+    const waitingItem = byName("Aguardando");
+    assert.equal(waitingItem.responsible, null);
+    assert.equal(waitingItem.deadlineStatus, "AWAITING_HANDOFF");
+
+    const revisedItem = byName("Revisada");
+    assert.equal(revisedItem.deadlineStatus, "ON_TIME");
+    assert.equal(revisedItem.originalExpectedCompletionAt?.toISOString().slice(0, 10), "2020-01-10");
+    assert.equal(revisedItem.currentExpectedCompletionAt?.toISOString().slice(0, 10), "2999-06-30");
+
+    const overdueOnly = await implementations.findAll({ page: 1, pageSize: 20, companyId: company.id, deadline: "OVERDUE", includeActivities: false });
+    assert.deepEqual(overdueOnly.items.map((item) => item.id), [overdue.id]);
+
+    const onTime = await implementations.findAll({ page: 1, pageSize: 20, companyId: company.id, deadline: "ON_TIME", includeActivities: false });
+    assert.deepEqual(onTime.items.map((item) => item.id), [revised.id]);
+
+    const byResponsible = await implementations.findAll({ page: 1, pageSize: 20, companyId: company.id, responsibleId: actors.operacao!.id, includeActivities: false });
+    assert.deepEqual(new Set(byResponsible.items.map((item) => item.id)), new Set([overdue.id, revised.id]));
+
+    const withActivities = await implementations.findAll({ page: 1, pageSize: 20, companyId: company.id, includeActivities: true });
+    const listed = withActivities.items.find((item) => item.id === revised.id)!;
+    assert.equal(listed.activities?.length, 1);
+    assert.equal(listed.activities?.[0]?.stageName, null);
+    assert.deepEqual(withActivities.items.find((item) => item.id === waiting.id)!.activities, []);
+
+    const responsibles = await implementations.listResponsiblesInUse();
+    assert.ok(responsibles.some((user) => user.id === actors.operacao!.id));
   });
 });

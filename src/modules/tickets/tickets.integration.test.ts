@@ -1,3 +1,5 @@
+// Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
+import "../../test/integration-database.js";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import * as XLSX from "@e965/xlsx";

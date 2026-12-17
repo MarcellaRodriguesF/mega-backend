@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { IMPLEMENTATION_DEADLINE_FILTERS } from "./implementation-deadline.js";
 import { IMPLEMENTATION_STATUSES } from "./implementations.rules.js";
 
 const uuid = (message: string) => z.string().uuid(message);
@@ -45,6 +46,12 @@ export const listImplementationsQuerySchema = z.object({
   unitId: uuid("Unidade inválida.").optional(),
   companyId: uuid("Empresa inválida.").optional(),
   status: z.enum(IMPLEMENTATION_STATUSES).optional(),
+  responsibleId: uuid("Responsável inválido.").optional(),
+  deadline: z.enum(IMPLEMENTATION_DEADLINE_FILTERS).optional(),
+  includeActivities: z
+    .enum(["true", "false"])
+    .optional()
+    .transform((value) => value === "true"),
 });
 
 export const implementationDashboardQuerySchema = z.object({
@@ -54,7 +61,7 @@ export const implementationDashboardQuerySchema = z.object({
   status: z.enum(IMPLEMENTATION_STATUSES).optional(),
   from: z.iso.date().optional(),
   to: z.iso.date().optional(),
-  deadline: z.enum(["OVERDUE", "ON_TIME", "NO_FORECAST", "COMPLETED"]).optional(),
+  deadline: z.enum(IMPLEMENTATION_DEADLINE_FILTERS).optional(),
 }).refine((filters) => !filters.from || !filters.to || filters.from <= filters.to, { message: "O início do período não pode ser posterior ao fim.", path: ["from"] });
 
 export const catalogUnitsQuerySchema = z.object({

@@ -3,6 +3,7 @@ import { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../database/prisma.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import { assertSameIdSet } from "../templates/templates.rules.js";
+import { operationalToday, resolveDeadline } from "./implementation-deadline.js";
 import {
   captureFromUnit,
   ImplementationsRepository,
@@ -113,13 +114,16 @@ export class ImplementationsService {
   }
 
   async findAll(query: ListImplementationsQuery) {
-    const page = await this.repository.findPage(query);
+    const today = operationalToday();
+    const page = await this.repository.findPage(query, today);
     return {
       items: page.items.map((item) =>
         toImplementationSummary({
           ...item,
           completedActivityCount:
             page.completedActivityCountByImplementationId[item.id] ?? 0,
+          deadline: resolveDeadline(item, today),
+          activities: page.activities?.filter((activity) => activity.implementationId === item.id),
         }),
       ),
       page: query.page,
@@ -131,8 +135,8 @@ export class ImplementationsService {
 
   async dashboard(filters: ImplementationDashboardQuery) {
     const rows = await this.repository.findDashboardRows();
-    const today = new Date();
-    today.setUTCHours(0, 0, 0, 0);
+    const today = operationalToday();
+    const deadlineOf = (row: typeof rows[number]) => resolveDeadline(row, today).status;
     const isActive = (status: string) => status === "IN_PROGRESS";
     const flatten = (row: typeof rows[number]) => [...row.activities, ...row.stages.flatMap((stage) => stage.activities)];
     const progress = (row: typeof rows[number]) => {
@@ -146,13 +150,10 @@ export class ImplementationsService {
       if (filters.status && row.status !== filters.status) return false;
       if (filters.from && (!row.currentExpectedCompletionAt || row.currentExpectedCompletionAt < new Date(`${filters.from}T00:00:00.000Z`))) return false;
       if (filters.to && (!row.currentExpectedCompletionAt || row.currentExpectedCompletionAt > new Date(`${filters.to}T23:59:59.999Z`))) return false;
-      if (filters.deadline === "OVERDUE" && !(isActive(row.status) && row.currentExpectedCompletionAt && row.currentExpectedCompletionAt < today)) return false;
-      if (filters.deadline === "ON_TIME" && !(isActive(row.status) && row.currentExpectedCompletionAt && row.currentExpectedCompletionAt >= today)) return false;
-      if (filters.deadline === "NO_FORECAST" && !(isActive(row.status) && !row.currentExpectedCompletionAt)) return false;
-      if (filters.deadline === "COMPLETED" && row.status !== "COMPLETED") return false;
+      if (filters.deadline && deadlineOf(row) !== filters.deadline) return false;
       return true;
     });
-    const overdue = selectedRows.filter((row) => isActive(row.status) && row.currentExpectedCompletionAt && row.currentExpectedCompletionAt < today);
+    const overdue = selectedRows.filter((row) => deadlineOf(row) === "OVERDUE");
     const attention = overdue.slice(0, 50).map((row) => ({
       id: row.id,
       name: row.name,
@@ -162,14 +163,14 @@ export class ImplementationsService {
       responsible: row.responsibleUser?.name?.trim() || row.responsibleUser?.email || null,
       originalExpectedCompletionAt: row.originalExpectedCompletionAt,
       currentExpectedCompletionAt: row.currentExpectedCompletionAt,
-      daysLate: Math.floor((today.getTime() - row.currentExpectedCompletionAt!.getTime()) / 86_400_000),
+      daysLate: resolveDeadline(row, today).daysOverdue ?? 0,
       progress: progress(row),
     }));
     return {
       counts: {
         active: selectedRows.filter((row) => isActive(row.status)).length,
         overdue: overdue.length,
-        onTime: selectedRows.filter((row) => isActive(row.status) && row.currentExpectedCompletionAt && row.currentExpectedCompletionAt >= today).length,
+        onTime: selectedRows.filter((row) => deadlineOf(row) === "ON_TIME").length,
         awaitingAssignment: selectedRows.filter((row) => row.status === "WAITING_ASSIGNMENT").length,
         awaitingReceipt: selectedRows.filter((row) => row.status === "WAITING_RECEIPT").length,
         completed: selectedRows.filter((row) => row.status === "COMPLETED").length,
@@ -191,6 +192,11 @@ export class ImplementationsService {
       ? await this.repository.findUnitContext(implementation.unitId)
       : null;
     return toImplementationDetail(implementation, liveUnit);
+  }
+
+  async listResponsiblesInUse() {
+    const users = await this.repository.listResponsiblesInUse();
+    return users.map((user) => ({ id: user.id, name: user.name?.trim() || user.email }));
   }
 
   async listResponsibleCandidates() {
