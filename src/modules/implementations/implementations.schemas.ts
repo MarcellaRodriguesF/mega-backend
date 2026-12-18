@@ -27,11 +27,42 @@ export const createImplementationSchema = z.object({
   commercialNotes: descriptionSchema,
 });
 
-export const updateImplementationSchema = z.object({
-  name: z.string().trim().min(1, "Informe o nome da implantação.").max(255),
-  description: descriptionSchema,
-  commercialNotes: descriptionSchema.optional(),
-});
+/**
+ * PATCH parcial: campo omitido = mantém o valor atual; `null` ou texto vazio
+ * = limpa explicitamente. (Antes, omitir `description` apagava a descrição.)
+ * A previsão original e o status não são editáveis por aqui.
+ */
+const patchTextSchema = z
+  .string()
+  .trim()
+  .max(5000)
+  .nullable()
+  .optional()
+  .transform((value) => (value === undefined ? undefined : value === null || value.length === 0 ? null : value));
+
+export const updateImplementationSchema = z
+  .object({
+    name: z.string().trim().min(1, "Informe o nome da implantação.").max(255).optional(),
+    description: patchTextSchema,
+    commercialNotes: patchTextSchema,
+  })
+  .strict()
+  .refine((input) => Object.values(input).some((value) => value !== undefined), {
+    message: "Informe ao menos um campo para atualização.",
+  });
+
+/** Cancelamento: motivo opcional (a obrigatoriedade não foi definida pela MEGA). */
+export const cancelImplementationSchema = z
+  .object({
+    reason: z.string().trim().max(2000).optional().transform((value) => (value ? value : undefined)),
+  })
+  .strict();
+
+/**
+ * Conclusão: corpo vazio. A data é sempre a do servidor; campos como
+ * `completedAt` enviados pelo cliente são recusados.
+ */
+export const completeImplementationSchema = z.object({}).strict();
 
 export const assignImplementationResponsibleSchema = z.object({ userId: z.string().uuid() });
 export const confirmImplementationReceiptSchema = z.object({ reason: z.string().trim().min(1).max(2000).optional() });
@@ -87,6 +118,7 @@ type ParsedCreateImplementation = z.infer<typeof createImplementationSchema>;
 export type CreateImplementationInput = Omit<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes"> &
   Partial<Pick<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes">>;
 export type UpdateImplementationInput = z.infer<typeof updateImplementationSchema>;
+export type CancelImplementationInput = z.infer<typeof cancelImplementationSchema>;
 export type ListImplementationsQuery = z.infer<typeof listImplementationsQuerySchema>;
 export type ImplementationDashboardQuery = z.infer<typeof implementationDashboardQuerySchema>;
 export type CatalogUnitsQuery = z.infer<typeof catalogUnitsQuerySchema>;

@@ -10,6 +10,10 @@ authRouter.post("/login", (req, res, next) => {
   authController.login(req, res).catch(next);
 });
 
+authRouter.post("/refresh", (req, res, next) => {
+  authController.refresh(req, res).catch(next);
+});
+
 authRouter.get("/me", authMiddleware, (req, res, next) => {
   authController.me(req, res).catch(next);
 });

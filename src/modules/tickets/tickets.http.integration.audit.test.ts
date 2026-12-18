@@ -90,14 +90,22 @@ before(async () => {
     testUsers.set(user.id, { accessProfileId: profile.id });
   }
 
-  mock.method(AuthRepository.prototype, "findById", async (id: string) => {
+  // Sessão ativa simulada ("session-<usuário>"): o perfil vem do banco, nunca do token.
+  mock.method(AuthRepository.prototype, "findSessionForAuth", async (sessionId: string) => {
+    const id = sessionId.replace(/^session-/, "");
     const user = testUsers.get(id);
     return user
       ? {
-          id,
-          status: "ACTIVE",
-          accessProfileId: user.accessProfileId,
-          accessProfile: { status: "ACTIVE" },
+          id: sessionId,
+          userId: id,
+          expiresAt: new Date(Date.now() + 60_000),
+          revokedAt: null,
+          user: {
+            id,
+            status: "ACTIVE",
+            accessProfileId: user.accessProfileId,
+            accessProfile: { status: "ACTIVE" },
+          },
         }
       : null;
   });
@@ -157,9 +165,11 @@ after(async () => {
 });
 
 function token(key: keyof typeof profiles) {
-  return jwt.sign({ accessProfileId: "untrusted-jwt-profile" }, secret, {
-    subject: idFor(key),
-  });
+  return jwt.sign(
+    { accessProfileId: "untrusted-jwt-profile", sid: `session-${idFor(key)}`, typ: "access" },
+    secret,
+    { subject: idFor(key) },
+  );
 }
 
 async function request(

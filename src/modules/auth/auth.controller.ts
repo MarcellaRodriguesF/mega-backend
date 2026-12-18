@@ -1,30 +1,67 @@
 import type { Request, Response } from "express";
 
 import { loginSchema } from "./auth.schemas.js";
-import { AuthService } from "./auth.service.js";
+import { AuthService, type IssuedTokens } from "./auth.service.js";
 import { successResponse } from "../../shared/http/api-response.js";
 import { ApiError } from "../../shared/http/api-error.js";
+import {
+  ACCESS_COOKIE,
+  REFRESH_COOKIE,
+  accessCookieOptions,
+  clearAccessCookieOptions,
+  clearRefreshCookieOptions,
+  readCookie,
+  refreshCookieOptions,
+} from "../../shared/security/cookies.js";
+
+function clientMeta(req: Request) {
+  const userAgent = req.get("user-agent");
+  return { ip: req.ip ?? null, userAgent: userAgent ?? null };
+}
+
+function setSessionCookies(res: Response, tokens: IssuedTokens) {
+  res.cookie(ACCESS_COOKIE, tokens.accessToken, accessCookieOptions());
+  if (tokens.refreshToken) {
+    res.cookie(REFRESH_COOKIE, tokens.refreshToken, refreshCookieOptions());
+  }
+}
+
+function clearSessionCookies(res: Response) {
+  res.clearCookie(ACCESS_COOKIE, clearAccessCookieOptions());
+  res.clearCookie(REFRESH_COOKIE, clearRefreshCookieOptions());
+}
 
 export class AuthController {
   private readonly authService = new AuthService();
 
   async login(req: Request, res: Response) {
     const input = loginSchema.parse(req.body);
-    const result = await this.authService.login(input);
+    const result = await this.authService.login(input, clientMeta(req));
 
-    res.cookie("mega_session", result.accessToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 15 * 60 * 1000,
-      path: "/",
-    });
+    setSessionCookies(res, result);
+    // Tokens só em cookies httpOnly: nunca no corpo da resposta.
+    res.setHeader("Cache-Control", "no-store");
 
     return successResponse(
       res,
       { user: result.user },
       "Login realizado com sucesso.",
     );
+  }
+
+  async refresh(req: Request, res: Response) {
+    try {
+      const tokens = await this.authService.refresh(readCookie(req, REFRESH_COOKIE));
+      setSessionCookies(res, tokens);
+      res.setHeader("Cache-Control", "no-store");
+      return successResponse(res, null, "Sessão renovada com sucesso.");
+    } catch (error) {
+      // Renovação recusada: o navegador não deve manter cookies inúteis.
+      if (error instanceof ApiError && (error.statusCode === 401 || error.statusCode === 403)) {
+        clearSessionCookies(res);
+      }
+      throw error;
+    }
   }
 
   async me(req: Request, res: Response) {
@@ -37,13 +74,15 @@ export class AuthController {
     return successResponse(res, { user }, "Sessão consultada com sucesso.");
   }
 
-  async logout(_req: Request, res: Response) {
-    res.clearCookie("mega_session", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-    });
+  async logout(req: Request, res: Response) {
+    try {
+      await this.authService.logout({
+        refreshToken: readCookie(req, REFRESH_COOKIE),
+        accessToken: readCookie(req, ACCESS_COOKIE),
+      });
+    } finally {
+      clearSessionCookies(res);
+    }
 
     return successResponse(res, null, "Logout realizado com sucesso.");
   }

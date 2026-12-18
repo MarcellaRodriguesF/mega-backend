@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 
 import { ApiError } from "../../shared/http/api-error.js";
+import { PERMISSIONS } from "../authorization/authorization.permissions.js";
 import { successResponse } from "../../shared/http/api-response.js";
 import {
   catalogUnitsQuerySchema,
@@ -12,6 +13,8 @@ import {
   reorderStagesSchema,
   stageSchema,
   updateImplementationSchema,
+  cancelImplementationSchema,
+  completeImplementationSchema,
   updateImplementationForecastSchema,
 } from "./implementations.schemas.js";
 import { ImplementationsService } from "./implementations.service.js";
@@ -47,7 +50,11 @@ export class ImplementationsController {
 
   dashboard = async (req: Request, res: Response) => {
     const filters = implementationDashboardQuerySchema.parse(req.query);
-    return successResponse(res, await this.service.dashboard(filters), "Painel de implantações carregado.");
+    // Indicadores de atividades só para quem tem acesso ao módulo de atividades.
+    const includeActivities = req.user
+      ? await new AuthorizationRepository().hasPermission(req.user.accessProfileId, PERMISSIONS.ACTIVITIES)
+      : false;
+    return successResponse(res, await this.service.dashboard(filters, { includeActivities }), "Painel de implantações carregado.");
   };
 
   findById = async (req: Request, res: Response) => {
@@ -59,7 +66,7 @@ export class ImplementationsController {
   update = async (req: Request, res: Response) => {
     const id = routeParam(req.params.id, "ID da implantação inválido.");
     const data = updateImplementationSchema.parse(req.body);
-    const implementation = await this.service.update(id, data);
+    const implementation = await this.service.update(id, data, actorId(req));
     return successResponse(res, implementation, "Implantação atualizada com sucesso.");
   };
 
@@ -74,8 +81,16 @@ export class ImplementationsController {
 
   cancel = async (req: Request, res: Response) => {
     const id = routeParam(req.params.id, "ID da implantação inválido.");
-    const implementation = await this.service.cancel(id, actorId(req));
+    const data = cancelImplementationSchema.parse(req.body ?? {});
+    const implementation = await this.service.cancel(id, actorId(req), data);
     return successResponse(res, implementation, "Implantação cancelada com sucesso.");
+  };
+
+  complete = async (req: Request, res: Response) => {
+    const id = routeParam(req.params.id, "ID da implantação inválido.");
+    completeImplementationSchema.parse(req.body ?? {});
+    const implementation = await this.service.complete(id, actorId(req));
+    return successResponse(res, implementation, "Implantação concluída com sucesso.");
   };
 
   listPublishedTemplates = async (_req: Request, res: Response) => {

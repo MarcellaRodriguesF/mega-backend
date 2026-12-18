@@ -8,6 +8,11 @@ import { ApiError } from "../../shared/http/api-error.js";
 
 const accessProfilesService = new AccessProfilesService();
 
+function actor(req: Request) {
+  if (!req.user) throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
+  return req.user;
+}
+
 export class AccessProfilesController {
   async findAll(_req: Request, res: Response, next: NextFunction) {
     try {
@@ -75,7 +80,7 @@ export class AccessProfilesController {
         );
       }
 
-      const data = await accessProfilesService.create(validation.data);
+      const data = await accessProfilesService.create(validation.data, actor(req));
 
       return res.status(201).json({
         status: "success",
@@ -111,7 +116,7 @@ export class AccessProfilesController {
         );
       }
 
-      const data = await accessProfilesService.update(id, validation.data);
+      const data = await accessProfilesService.update(id, validation.data, actor(req));
 
       return res.status(200).json({
         status: "success",

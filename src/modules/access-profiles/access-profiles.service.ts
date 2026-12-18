@@ -1,14 +1,46 @@
-import { AccessProfilesRepository } from "./access-profiles.repository.js";
+import type { z } from "zod";
+
+import type { Prisma } from "../../generated/prisma/client.js";
+import { prisma } from "../../database/prisma.js";
 import { ApiError } from "../../shared/http/api-error.js";
+import {
+  assertAdministratorRemains,
+  assertCanDelegate,
+  lockAdministration,
+} from "../authorization/administration.js";
+import { AccessProfilesRepository } from "./access-profiles.repository.js";
 import type {
   createAccessProfileSchema,
   updateAccessProfileSchema,
 } from "./access-profiles.schemas.js";
-import type { z } from "zod";
 
 type CreateAccessProfileData = z.infer<typeof createAccessProfileSchema>;
 type UpdateAccessProfileData = z.infer<typeof updateAccessProfileSchema>;
 
+export interface ProfilesActor {
+  id: string;
+  accessProfileId: string;
+}
+
+async function actorCodes(tx: Prisma.TransactionClient, accessProfileId: string) {
+  const rows = await tx.profilePermission.findMany({
+    where: { accessProfileId },
+    select: { permission: { select: { code: true } } },
+  });
+  return new Set(rows.map((row) => row.permission.code));
+}
+
+const notFound = () =>
+  new ApiError("Perfil de acesso não encontrado.", 404, "ACCESS_PROFILE_NOT_FOUND");
+
+/**
+ * Gestão de perfis (rota exige ACCESS_PROFILES_ACCESS). Regras da Entrega 3:
+ * - permissões precisam existir no catálogo (desconhecidas são recusadas);
+ * - só se concede o que quem age possui;
+ * - perfil com permissões além das de quem age não pode ser editado por ele;
+ * - alterações de permissões/status são serializadas e não podem deixar o
+ *   sistema sem administrador ativo.
+ */
 export class AccessProfilesService {
   private repository = new AccessProfilesRepository();
 
@@ -18,15 +50,7 @@ export class AccessProfilesService {
 
   async findById(id: string) {
     const profile = await this.repository.findById(id);
-
-    if (!profile) {
-      throw new ApiError(
-        "Perfil de acesso não encontrado.",
-        404,
-        "ACCESS_PROFILE_NOT_FOUND",
-      );
-    }
-
+    if (!profile) throw notFound();
     return profile;
   }
 
@@ -34,44 +58,9 @@ export class AccessProfilesService {
     return this.repository.findPermissions();
   }
 
-  async create(data: CreateAccessProfileData) {
-    const existingProfile = await this.repository.findByName(data.name);
-
-    if (existingProfile) {
-      throw new ApiError(
-        "Já existe um perfil com esse nome.",
-        409,
-        "ACCESS_PROFILE_ALREADY_EXISTS",
-      );
-    }
-
-    const permissions = await this.validatePermissionCodes(
-      data.permissionCodes,
-    );
-
-    return this.repository.create({
-      name: data.name,
-      description: data.description,
-      permissionIds: permissions.map((permission) => permission.id),
-    });
-  }
-
-  async update(id: string, data: UpdateAccessProfileData) {
-    const profile = await this.repository.findById(id);
-
-    if (!profile) {
-      throw new ApiError(
-        "Perfil de acesso não encontrado.",
-        404,
-        "ACCESS_PROFILE_NOT_FOUND",
-      );
-    }
-
-    if (data.name) {
-      const existingProfile = await this.repository.findByNameExcludingId(
-        data.name,
-        id,
-      );
+  async create(data: CreateAccessProfileData, actor: ProfilesActor) {
+    return prisma.$transaction(async (tx) => {
+      const existingProfile = await this.repository.findByName(data.name, tx);
 
       if (existingProfile) {
         throw new ApiError(
@@ -80,41 +69,89 @@ export class AccessProfilesService {
           "ACCESS_PROFILE_ALREADY_EXISTS",
         );
       }
-    }
 
-    if (data.status === "INACTIVE" && profile.status === "ACTIVE") {
-      const usersCount = await this.repository.findUsersCountByProfileId(id);
+      const permissions = await this.validatePermissionCodes(data.permissionCodes, tx);
+      assertCanDelegate(await actorCodes(tx, actor.accessProfileId), data.permissionCodes);
 
-      if (usersCount > 0) {
-        throw new ApiError(
-          "Não é possível inativar um perfil que possui usuários vinculados.",
-          409,
-          "ACCESS_PROFILE_HAS_USERS",
-        );
-      }
-    }
-
-    let permissionIds: string[] | undefined;
-
-    if (data.permissionCodes !== undefined) {
-      const permissions = await this.validatePermissionCodes(
-        data.permissionCodes,
+      return this.repository.create(
+        {
+          name: data.name,
+          description: data.description,
+          permissionIds: permissions.map((permission) => permission.id),
+        },
+        tx,
       );
-      permissionIds = permissions.map((permission) => permission.id);
-    }
-
-    return this.repository.update(id, {
-      name: data.name,
-      description: data.description,
-      status: data.status,
-      permissionIds,
     });
   }
 
-  private async validatePermissionCodes(codes: string[]) {
+  async update(id: string, data: UpdateAccessProfileData, actor: ProfilesActor) {
+    return prisma.$transaction(async (tx) => {
+      await lockAdministration(tx);
+
+      const profile = await this.repository.findById(id, tx);
+      if (!profile) throw notFound();
+
+      const codes = await actorCodes(tx, actor.accessProfileId);
+      assertCanDelegate(
+        codes,
+        profile.profilePermissions.map((item) => item.permission.code),
+        "Você não pode alterar um perfil com permissões que você não possui.",
+      );
+
+      if (data.name) {
+        const existingProfile = await this.repository.findByNameExcludingId(data.name, id, tx);
+
+        if (existingProfile) {
+          throw new ApiError(
+            "Já existe um perfil com esse nome.",
+            409,
+            "ACCESS_PROFILE_ALREADY_EXISTS",
+          );
+        }
+      }
+
+      if (data.status === "INACTIVE" && profile.status === "ACTIVE") {
+        const usersCount = await this.repository.findUsersCountByProfileId(id, tx);
+
+        if (usersCount > 0) {
+          throw new ApiError(
+            "Não é possível inativar um perfil que possui usuários vinculados.",
+            409,
+            "ACCESS_PROFILE_HAS_USERS",
+          );
+        }
+      }
+
+      let permissionIds: string[] | undefined;
+
+      if (data.permissionCodes !== undefined) {
+        const permissions = await this.validatePermissionCodes(data.permissionCodes, tx);
+        assertCanDelegate(codes, data.permissionCodes);
+        permissionIds = permissions.map((permission) => permission.id);
+      }
+
+      const updated = await this.repository.update(
+        id,
+        {
+          name: data.name,
+          description: data.description,
+          status: data.status,
+          permissionIds,
+        },
+        tx,
+      );
+
+      if (permissionIds !== undefined || data.status !== undefined) {
+        await assertAdministratorRemains(tx);
+      }
+
+      return updated;
+    });
+  }
+
+  private async validatePermissionCodes(codes: string[], tx: Prisma.TransactionClient) {
     const uniqueCodes = [...new Set(codes)];
-    const permissions =
-      await this.repository.findPermissionsByCodes(uniqueCodes);
+    const permissions = await this.repository.findPermissionsByCodes(uniqueCodes, tx);
 
     if (permissions.length !== uniqueCodes.length) {
       const validCodes = new Set(

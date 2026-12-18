@@ -2,7 +2,7 @@ import { prisma } from "../../database/prisma.js";
 
 export class ImplementationDocumentsRepository {
   findImplementation(id: string) {
-    return prisma.implementation.findUnique({ where: { id }, select: { id: true } });
+    return prisma.implementation.findUnique({ where: { id }, select: { id: true, status: true } });
   }
 
   findAll(implementationId: string) {

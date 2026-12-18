@@ -11,6 +11,13 @@ import {
   wouldCreateActivityDependencyCycle,
 } from "../implementations/implementations.rules.js";
 import { operationalToday } from "../implementations/implementation-deadline.js";
+import { dispatchNotifications } from "../notifications/notification-dispatcher.js";
+import { activityNotifications } from "../notifications/notification-messages.js";
+import {
+  assertImplementationOperation,
+  assertImplementationOperationLocked,
+  lockImplementationStatus,
+} from "../implementations/implementation-lifecycle.js";
 import {
   assertCanComplete,
   assertCanExecute,
@@ -81,26 +88,13 @@ export class ActivitiesService {
       const implementationId =
         input.implementationId ?? stage?.implementationId ?? null;
       if (implementationId) {
-        const implementation = await this.repository.findImplementation(
-          implementationId,
-          tx,
-        );
-        if (
-          implementation &&
-          (implementation.status === "WAITING_ASSIGNMENT" ||
-            implementation.status === "WAITING_RECEIPT")
-        ) {
-          throw new ApiError(
-            "A implantação precisa ser recebida antes do planejamento operacional.",
-            409,
-            "IMPLEMENTATION_RECEIPT_REQUIRED",
-          );
-        }
-        if (!implementation)
+        const status = await lockImplementationStatus(tx, implementationId);
+        if (!status)
           notFound(
             "Implantação não encontrada.",
             "ACTIVITY_IMPLEMENTATION_NOT_FOUND",
           );
+        assertImplementationOperation(status, "PLANNING");
       }
 
       assertActivityContext({
@@ -424,6 +418,16 @@ export class ActivitiesService {
         entityId: created.id,
         newValues: { predecessorActivityId, successorActivityId: activityId },
       });
+      // Executores precisam saber que não podem iniciar até a predecessora terminar.
+      if (predecessor.status !== "COMPLETED" && successor.status !== "COMPLETED") {
+        await dispatchNotifications(
+          tx,
+          successor.assignments
+            .filter((item) => item.role === "EXECUTOR")
+            .map((item) => activityNotifications.blocked(item.userId, successor, predecessor.name)),
+          actor.id,
+        );
+      }
     });
     return this.findById(activityId, actor);
   }
@@ -498,9 +502,9 @@ export class ActivitiesService {
             "ASSIGNMENT_DUPLICATE",
           );
         }
-        const user = await this.repository.findUser(input.userId, tx);
+        const user = await this.repository.findAssignableUser(input.userId, tx);
         if (!user)
-          notFound("Usuário não encontrado.", "ACTIVITY_USER_NOT_FOUND");
+          notFound("Usuário ativo não encontrado para a atribuição.", "ACTIVITY_USER_NOT_FOUND");
         await this.repository.assign(tx, {
           activityId: id,
           userId: user.id,
@@ -528,17 +532,13 @@ export class ActivitiesService {
               },
             });
           }
-          await tx.notification.create({
-            data: {
-              userId: user.id,
-              type: "ACTIVITY_ASSIGNED",
-              title: "Atividade atribuída",
-              message: `${activity.name} foi atribuída a você na implantação ${activity.implementation?.name ?? ""}.`,
-              entityType: "ACTIVITY",
-              entityId: id,
-            },
-          });
         }
+        // Vale também para atividade independente (antes só notificava com implantação).
+        await dispatchNotifications(
+          tx,
+          [activityNotifications.assigned(user.id, { id, name: activity.name }, input.role, activity.implementation?.name ?? null)],
+          actor.id,
+        );
       });
     } catch (error) {
       if (
@@ -578,6 +578,11 @@ export class ActivitiesService {
         tx,
       );
       await this.repository.deleteAssignment(assignmentId, tx);
+      await dispatchNotifications(
+        tx,
+        [activityNotifications.unassigned(assignment.userId, assignment.activity, assignment.role)],
+        actor.id,
+      );
       if (assignment.activity.implementationId) {
         const actingUser = await this.repository.findUser(actor.id, tx);
         if (actingUser)
@@ -617,22 +622,10 @@ export class ActivitiesService {
           "Implantação não encontrada.",
           "ACTIVITY_IMPLEMENTATION_NOT_FOUND",
         );
-      if (implementation.status === "CANCELLED") {
-        throw new ApiError(
-          "Não é possível vincular uma atividade a uma implantação cancelada.",
-          422,
-          "IMPLEMENTATION_CANCELLED",
-        );
-      }
-      if (
-        implementation.status === "WAITING_ASSIGNMENT" ||
-        implementation.status === "WAITING_RECEIPT"
-      ) {
-        throw new ApiError(
-          "A implantação precisa ser recebida antes do planejamento operacional.",
-          409,
-          "IMPLEMENTATION_RECEIPT_REQUIRED",
-        );
+      // Destino e origem precisam aceitar alteração de planejamento.
+      await assertImplementationOperationLocked(tx, implementation.id, "PLANNING");
+      if (activity.implementationId && activity.implementationId !== implementation.id) {
+        await assertImplementationOperationLocked(tx, activity.implementationId, "PLANNING");
       }
       const stage = input.stageId
         ? await this.repository.findStage(input.stageId, tx)
@@ -762,8 +755,7 @@ export class ActivitiesService {
    */
   async start(actor: Actor, id: string) {
     await prisma.$transaction(async (tx) => {
-      const activity = await this.repository.findById(id, tx);
-      if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+      const activity = await this.loadForExecution(id, tx);
       await assertCanExecute(actor, activity.assignments);
       if (activity.status === "IN_PROGRESS") return;
       const block = resolveStartBlock(this.executionContext(activity));
@@ -776,6 +768,16 @@ export class ActivitiesService {
         tx,
       );
       if (!changed) this.concurrentChange();
+      await this.markStageStarted(tx, activity, actor, startedAt);
+      // Supervisores acompanham (e concluem) o que foi iniciado.
+      const starterName = await this.displayName(tx, actor.id);
+      await dispatchNotifications(
+        tx,
+        activity.assignments
+          .filter((item) => item.role === "SUPERVISOR")
+          .map((item) => activityNotifications.started(item.userId, activity, starterName)),
+        actor.id,
+      );
       if (activity.implementationId) {
         const user = await this.repository.findUser(actor.id, tx);
         if (user)
@@ -805,8 +807,7 @@ export class ActivitiesService {
    */
   async complete(actor: Actor, id: string) {
     await prisma.$transaction(async (tx) => {
-      const activity = await this.repository.findById(id, tx);
-      if (!activity) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+      const activity = await this.loadForExecution(id, tx);
       await assertCanComplete(actor, activity.assignments);
       const block = resolveCompleteBlock(this.executionContext(activity));
       if (block) throw new ApiError(block.message, block.httpStatus, block.code);
@@ -822,6 +823,9 @@ export class ActivitiesService {
         tx,
       );
       if (!changed) this.concurrentChange();
+      // Concluir direto (sem início registrado) também marca o início da etapa.
+      await this.markStageStarted(tx, activity, actor, activity.startedAt ?? completedAt);
+      await this.notifyCompletion(tx, activity, actor);
       if (activity.implementationId) {
         const user = await this.repository.findUser(actor.id, tx);
         if (user)
@@ -842,6 +846,20 @@ export class ActivitiesService {
       }
     });
     return this.findById(id, actor);
+  }
+
+  /**
+   * Lê a atividade travando antes a linha da implantação: execução e
+   * encerramento da implantação não se cruzam (ver implementation-lifecycle).
+   */
+  private async loadForExecution(id: string, tx: Prisma.TransactionClient) {
+    const first = await this.repository.findById(id, tx);
+    if (!first) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+    if (!first.implementationId) return first;
+    await lockImplementationStatus(tx, first.implementationId);
+    const locked = await this.repository.findById(id, tx);
+    if (!locked) notFound("Atividade não encontrada.", "ACTIVITY_NOT_FOUND");
+    return locked;
   }
 
   private executionContext(activity: {
@@ -866,20 +884,16 @@ export class ActivitiesService {
     );
   }
 
+  /**
+   * Alterações de planejamento (dados, datas, atribuições, dependências,
+   * vínculo) seguem a regra central do ciclo de vida: exigem implantação
+   * recebida e não encerrada. Atividade independente não tem essa restrição.
+   */
   private async assertImplementationReceived(implementationId: string | null) {
     if (!implementationId) return;
     const implementation =
       await this.repository.findImplementation(implementationId);
-    if (
-      implementation?.status === "WAITING_ASSIGNMENT" ||
-      implementation?.status === "WAITING_RECEIPT"
-    ) {
-      throw new ApiError(
-        "A implantação precisa ser recebida antes da execução operacional.",
-        409,
-        "IMPLEMENTATION_RECEIPT_REQUIRED",
-      );
-    }
+    if (implementation) assertImplementationOperation(implementation.status, "PLANNING");
   }
 
   private async assertImplementationReceivedInTransaction(
@@ -887,19 +901,69 @@ export class ActivitiesService {
     tx: Prisma.TransactionClient,
   ) {
     if (!implementationId) return;
-    const implementation = await this.repository.findImplementation(
-      implementationId,
+    await assertImplementationOperationLocked(tx, implementationId, "PLANNING");
+  }
+
+  private async displayName(tx: Prisma.TransactionClient, userId: string) {
+    const user = await this.repository.findUser(userId, tx);
+    return (user?.name?.trim() || user?.email || "Um usuário").slice(0, 150);
+  }
+
+  /**
+   * Conclusão: avisa executores e supervisores da atividade e, nas sucessoras
+   * que acabaram de ficar sem predecessora pendente, os executores — que agora
+   * podem agir. Roda depois da transição, na mesma transação.
+   */
+  private async notifyCompletion(
+    tx: Prisma.TransactionClient,
+    activity: { id: string; name: string; assignments: { userId: string; role: string }[] },
+    actor: Actor,
+  ) {
+    const name = await this.displayName(tx, actor.id);
+    const unblocked = await tx.activity.findMany({
+      where: {
+        AND: [
+          { predecessors: { some: { predecessorActivityId: activity.id } } },
+          { predecessors: { every: { predecessor: { status: "COMPLETED" } } } },
+          { status: { not: "COMPLETED" } },
+        ],
+      },
+      select: { id: true, name: true, assignments: { where: { role: "EXECUTOR" }, select: { userId: true } } },
+    });
+    await dispatchNotifications(
       tx,
+      [
+        ...activity.assignments.map((item) => activityNotifications.completed(item.userId, activity, name)),
+        ...unblocked.flatMap((successor) =>
+          successor.assignments.map((item) => activityNotifications.unblocked(item.userId, successor)),
+        ),
+      ],
+      actor.id,
     );
-    if (
-      implementation?.status === "WAITING_ASSIGNMENT" ||
-      implementation?.status === "WAITING_RECEIPT"
-    ) {
-      throw new ApiError(
-        "A implantação precisa ser recebida antes da execução operacional.",
-        409,
-        "IMPLEMENTATION_RECEIPT_REQUIRED",
-      );
-    }
+  }
+
+  /** Primeira atividade iniciada numa etapa marca o início da etapa (fato, não conclusão automática). */
+  private async markStageStarted(
+    tx: Prisma.TransactionClient,
+    activity: { stageId: string | null; implementationId: string | null; stage: { name: string } | null },
+    actor: Actor,
+    startedAt: Date,
+  ) {
+    if (!activity.stageId || !activity.implementationId) return;
+    const started = await this.repository.startStageIfNotStarted(activity.stageId, startedAt, tx);
+    if (!started) return;
+    const user = await this.repository.findUser(actor.id, tx);
+    if (!user) return;
+    await this.repository.createImplementationEvent(tx, {
+      implementationId: activity.implementationId,
+      actorUserId: actor.id,
+      actorName: (user.name?.trim() || user.email).slice(0, 150),
+      eventType: "STAGE_STARTED",
+      description: `Etapa “${activity.stage?.name ?? ""}” iniciada com a primeira atividade.`,
+      entityType: "IMPLEMENTATION_STAGE",
+      entityId: activity.stageId,
+      previousValues: { status: "NOT_STARTED" },
+      newValues: { status: "IN_PROGRESS", startedAt: startedAt.toISOString() },
+    });
   }
 }

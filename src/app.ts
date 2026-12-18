@@ -1,11 +1,12 @@
 import express from "express";
 import cors from "cors";
 
+import { env } from "./config/env.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { companiesRoutes } from "./modules/companies/companies.routes.js";
 import { usersRoutes } from "./modules/users/users.routes.js";
 
-import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { errorMiddleware, notFoundMiddleware } from "./middlewares/error.middleware.js";
 import { accessProfilesRoutes } from "./modules/access-profiles/access-profiles.routes.js";
 
 import { providersRoutes } from "./modules/providers/providers.routes.js";
@@ -18,16 +19,24 @@ import { implementationsRoutes } from "./modules/implementations/implementations
 import { activitiesRoutes } from "./modules/activities/activities.routes.js";
 import { notificationsRoutes } from "./modules/notifications/notifications.routes.js";
 import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
+import {
+  corsOptions,
+  originGuard,
+  securityHeaders,
+} from "./shared/security/http-security.js";
+
 const app = express();
 
-app.use(
-  cors({
-    origin: ["http://localhost:3001", "http://192.168.101.6:3001"],
-    credentials: true,
-  }),
-);
+// IP real atrás de proxy reverso (rate limit do login). Desligado por padrão.
+app.set("trust proxy", env.trustProxy);
+app.disable("x-powered-by");
 
-app.use(express.json());
+app.use(securityHeaders());
+app.use(cors(corsOptions()));
+app.use(originGuard());
+
+// Importação de cronograma envia até 500 linhas (CSV de até 2 MB) como JSON.
+app.use(express.json({ limit: "4mb" }));
 
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/companies", companiesRoutes);
@@ -43,6 +52,7 @@ app.use("/api/v1/implementations", implementationsRoutes);
 app.use("/api/v1/activities", activitiesRoutes);
 app.use("/api/v1/notifications", notificationsRoutes);
 app.use("/api/v1/tickets", ticketsRoutes);
+app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
 export { app };

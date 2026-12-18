@@ -191,3 +191,51 @@ docs/
 - 🟡 EM VALIDAÇÃO: se a conclusão direta, sem início registrado, deve continuar permitida ao supervisor/gestão.
 - 🟡 EM VALIDAÇÃO: se o responsável geral pode iniciar/concluir atividades da sua implantação. Hoje não pode sem atribuição ou `ACTIVITIES_MANAGE`.
 - 🟡 EM VALIDAÇÃO: se a visibilidade das atividades deve ser restrita por implantação/equipe. Hoje, quem tem `ACTIVITIES_ACCESS` vê todas.
+
+### Segurança e administração (Entrega 3)
+
+- Delegação: só se concede o que se possui. Ninguém altera o próprio perfil ou status, e o sistema não pode ficar sem um administrador ativo (gestão de usuários e de perfis). Essas regras limitam as permissões existentes sem criar uma matriz nova.
+- 🟡 EM VALIDAÇÃO: a definição de "administrador" usada na proteção do último administrador (usuário ativo cujo perfil tem gestão de usuários **e** de perfis). Confirmar se é esse o critério da MEGA.
+- 🟡 EM VALIDAÇÃO: isolamento por empresa/cliente. Hoje a plataforma é interna: quem tem a permissão de um módulo vê todos os registros. Se clientes ou parceiros receberem acesso, o escopo precisa ser definido antes.
+- 🟡 EM VALIDAÇÃO: tempo de sessão. O padrão atual é access de 15 min e sessão de 7 dias sem uso, renovada enquanto houver uso. Confirmar se há exigência de tempo máximo absoluto ou de encerramento por inatividade menor.
+
+### Ciclo de vida da implantação (Entrega 4)
+
+Classificação usada nesta entrega:
+
+**Regras definidas e aplicadas**
+- Estados: aguardando atribuição → aguardando recebimento → em andamento → concluída ou cancelada. Planejamento e execução só depois do recebimento (regra já existente).
+- Previsão original imutável; revisões da previsão atual com justificativa (já existente).
+- Alterações relevantes ficam no histórico, com autor, data e valores anteriores e novos.
+
+**Comportamentos atuais preservados**
+- Matriz de execução de atividades (Entrega 2): iniciar exige executor atribuído com `ACTIVITIES_EXECUTE`, concluir exige supervisor atribuído com `ACTIVITIES_COMPLETE`, e `ACTIVITIES_MANAGE` permite as duas ações.
+- Concluir atividade sem iniciá-la continua permitido (Q6).
+- O responsável geral não tem poderes automáticos sobre atividades, nem para concluir ou cancelar a implantação (Q4). O que ele faz depende das permissões do perfil dele.
+
+**Proteções provisórias, até a decisão de negócio**
+- 🟡 Q5: concluir a implantação exige estar em andamento e não ter nenhuma atividade pendente. Pode concluir quem tiver a permissão `IMPLEMENTATIONS_COMPLETE` (hoje só o ADMINISTRADOR). A MEGA decide quais perfis recebem a permissão e se a conclusão pode acontecer com pendências (por exemplo, com justificativa).
+- 🟡 Q9: implantação concluída ou cancelada não aceita alterações de dados, responsável, previsão, planejamento ou execução, e não pode ser reaberta nem cancelada depois de concluída. Anexar documento continua permitido.
+- 🟡 Q10: remover documento é só exclusão lógica (o arquivo é mantido). Não existe expurgo de arquivos até haver política de retenção.
+- 🟡 Cancelamento: o motivo é opcional, porque a obrigatoriedade não foi definida.
+- 🟡 Etapas: o início é registrado com a primeira atividade iniciada. A conclusão automática da etapa quando todas as atividades terminam não foi implementada, por não estar definida.
+
+**Pendentes de decisão (Gustavo/MEGA)**
+- Q4: poderes do responsável geral (concluir/cancelar a implantação, iniciar/concluir atividades, substituir executor).
+- Q5: quem conclui atividades e implantações, e em que condições (exigir todas as atividades concluídas, aceitar pendências com justificativa, aprovação).
+- Q6: concluir atividade sem iniciá-la.
+- Q9: o que pode ser alterado após cancelamento ou conclusão; reabertura.
+- Q10: retenção, prazo e exclusão física de documentos.
+
+### Notificações (Entrega 5)
+
+- Notificação comunica; o histórico registra. Os dois são gravados juntos, na mesma operação.
+- O autor de uma ação não é notificado sobre ela. Usuários inativos e sem acesso ao módulo não recebem.
+- 🟡 EM VALIDAÇÃO: quem são os "envolvidos" avisados no cancelamento e na conclusão. Implementado como responsável geral, quem o atribuiu e os executores e supervisores das atividades.
+- 🟡 EM VALIDAÇÃO: chamados avisam o responsável (atribuição/troca) e, na mudança de status, o responsável e quem abriu o chamado.
+- 🟡 Notificações automáticas: infraestrutura pronta e **desligada**. Falta a MEGA definir, para cada aviso:
+  - atividade próxima do vencimento: quantos dias antes e para quem;
+  - atividade atrasada: para quem e se repete;
+  - implantação com previsão vencida: para quem e se repete;
+  - aguardando recebimento: depois de quantos dias e para quem;
+  - quando parar de avisar, além do fim da condição (conclusão, cancelamento ou nova data).

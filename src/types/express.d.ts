@@ -6,6 +6,8 @@ declare global {
       user?: {
         id: string;
         accessProfileId: string;
+        /** Sessão autenticada (auth_sessions). */
+        sessionId?: string;
       };
     }
   }

@@ -491,16 +491,7 @@ export class ImplementationsRepository {
         },
       },
     });
-    await db.notification.create({
-      data: {
-        userId: input.responsibleUserId,
-        type: "IMPLEMENTATION_ASSIGNED",
-        title: "Implantação atribuída a você",
-        message: `Você foi definido como responsável por “${input.implementationName}”. Confirme o recebimento para iniciar o planejamento.`,
-        entityType: "IMPLEMENTATION",
-        entityId: input.implementationId,
-      },
-    });
+    // Notificações: ImplementationsService (dispatcher, mesma transação).
   }
 
   async confirmReceipt(
@@ -591,15 +582,17 @@ export class ImplementationsRepository {
     });
   }
 
+  /** Atualização parcial: só os campos presentes em `data` são gravados. */
   update(
     id: string,
     data: {
-      name: string;
-      description: string | null;
+      name?: string;
+      description?: string | null;
       commercialNotes?: string | null;
     },
+    db: Db = prisma,
   ) {
-    return prisma.implementation.update({
+    return db.implementation.update({
       where: { id },
       data,
       select: { id: true },
@@ -621,6 +614,64 @@ export class ImplementationsRepository {
     return db.implementation.update({
       where: { id },
       data: { status: "CANCELLED" },
+      select: { id: true },
+    });
+  }
+
+  /** Data de conclusão definida pelo servidor (nunca pelo cliente). */
+  complete(id: string, completedAt: Date, db: Db = prisma) {
+    return db.implementation.update({
+      where: { id },
+      data: { status: "COMPLETED", completedAt },
+      select: { id: true, completedAt: true },
+    });
+  }
+
+  /**
+   * Usuários envolvidos na implantação (Entrega 5): responsável geral atual,
+   * quem atribuiu esse responsável e executores/supervisores das atividades.
+   * Uma consulta só, sem N+1.
+   */
+  async listInvolvedUserIds(implementationId: string, db: Db = prisma) {
+    const [implementation, assignments] = await Promise.all([
+      db.implementation.findUnique({
+        where: { id: implementationId },
+        select: { responsibleUserId: true, responsibleAssignedById: true },
+      }),
+      db.activityAssignment.findMany({
+        where: { activity: { implementationId } },
+        select: { userId: true },
+        distinct: ["userId"],
+      }),
+    ]);
+    return [
+      implementation?.responsibleUserId,
+      implementation?.responsibleAssignedById,
+      ...assignments.map((item) => item.userId),
+    ].filter((id): id is string => Boolean(id));
+  }
+
+  /** Atividades ainda abertas da implantação (diretas e das etapas). */
+  listPendingActivities(implementationId: string, db: Db = prisma) {
+    return db.activity.findMany({
+      where: { implementationId, status: { not: "COMPLETED" } },
+      orderBy: [{ plannedEndAt: { sort: "asc", nulls: "last" } }, { name: "asc" }, { id: "asc" }],
+      select: { id: true, name: true, status: true },
+    });
+  }
+
+  listOpenStages(implementationId: string, db: Db = prisma) {
+    return db.implementationStage.findMany({
+      where: { implementationId, status: { not: "COMPLETED" } },
+      orderBy: { order: "asc" },
+      select: { id: true, name: true, status: true, startedAt: true },
+    });
+  }
+
+  completeStage(stageId: string, completedAt: Date, startedAt: Date, db: Db = prisma) {
+    return db.implementationStage.update({
+      where: { id: stageId },
+      data: { status: "COMPLETED", completedAt, startedAt },
       select: { id: true },
     });
   }

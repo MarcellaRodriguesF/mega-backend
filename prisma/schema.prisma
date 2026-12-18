@@ -32,10 +32,35 @@ model User {
   assignedTickets                 Ticket[]                 @relation("TicketAssignee")
   deletedTickets                  Ticket[]                 @relation("TicketDeleter")
   ticketEvents                    TicketEvent[]
+  authSessions                    AuthSession[]
   accessProfile                   AccessProfile            @relation(fields: [accessProfileId], references: [id])
 
   @@index([accessProfileId])
   @@map("users")
+}
+
+/// Sessão autenticada (Entrega 3). Cada login cria uma sessão; o refresh token
+/// é rotacionado a cada uso e somente o identificador atual (hash) é aceito.
+/// Apresentar um refresh token já substituído revoga a sessão (reutilização).
+model AuthSession {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  currentTokenHash  String    @unique @map("current_token_hash") @db.VarChar(64)
+  previousTokenHash String?   @map("previous_token_hash") @db.VarChar(64)
+  rotatedAt         DateTime? @map("rotated_at")
+  expiresAt         DateTime  @map("expires_at")
+  revokedAt         DateTime? @map("revoked_at")
+  revokedReason     String?   @map("revoked_reason") @db.VarChar(40)
+  userAgent         String?   @map("user_agent") @db.VarChar(255)
+  ipAddress         String?   @map("ip_address") @db.VarChar(64)
+  createdAt         DateTime  @default(now()) @map("created_at")
+  lastUsedAt        DateTime  @default(now()) @map("last_used_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("auth_sessions")
 }
 
 model AccessProfile {

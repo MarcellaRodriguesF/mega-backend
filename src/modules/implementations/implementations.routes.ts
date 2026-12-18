@@ -75,6 +75,12 @@ implementationsRoutes.post(
   (req, res, next) => controller.cancel(req, res).catch(next),
 );
 
+implementationsRoutes.post(
+  "/:id/complete",
+  authorizePermission(PERMISSIONS.IMPLEMENTATIONS_COMPLETE),
+  (req, res, next) => controller.complete(req, res).catch(next),
+);
+
 implementationsRoutes.patch(
   "/:id/forecast",
   authorizePermission(PERMISSIONS.IMPLEMENTATIONS_UPDATE),

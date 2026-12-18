@@ -19,6 +19,7 @@ export const PERMISSION_CATALOG: readonly PermissionDefinition[] = [
   { code: "IMPLEMENTATIONS_CREATE", name: "Criar implantações", description: "Permite criar implantações", module: "IMPLEMENTATIONS" },
   { code: "IMPLEMENTATIONS_UPDATE", name: "Editar implantações", description: "Permite editar implantações", module: "IMPLEMENTATIONS" },
   { code: "IMPLEMENTATIONS_CANCEL", name: "Cancelar implantações", description: "Permite cancelar implantações", module: "IMPLEMENTATIONS" },
+  { code: "IMPLEMENTATIONS_COMPLETE", name: "Concluir implantações", description: "Permite concluir implantações em andamento sem atividades pendentes", module: "IMPLEMENTATIONS" },
   { code: "IMPLEMENTATIONS_MANAGE_STAGES", name: "Gerenciar etapas", description: "Permite criar, editar, reordenar e remover etapas da implantação", module: "IMPLEMENTATIONS" },
   { code: "IMPLEMENTATIONS_MANAGE_DOCUMENTS", name: "Gerenciar documentos da implantação", description: "Permite anexar e remover documentos de implantações", module: "IMPLEMENTATIONS" },
   { code: "IMPLEMENTATIONS_ASSIGN_RESPONSIBLE", name: "Atribuir responsável de implantação", description: "Permite atribuir e reatribuir o responsável geral", module: "IMPLEMENTATIONS" },

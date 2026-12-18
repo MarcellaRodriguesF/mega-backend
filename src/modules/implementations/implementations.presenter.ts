@@ -1,4 +1,5 @@
 import type { ImplementationDeadlineStatus } from "./implementation-deadline.js";
+import { implementationOperationBlock, isTerminalStatus, type ImplementationOperation } from "./implementation-lifecycle.js";
 
 export interface AddressView {
   zipCode: string | null;
@@ -444,9 +445,55 @@ export function toImplementationDetail(
       completedAt: stage.completedAt,
       plannedStartAt: stage.plannedStartAt,
       plannedEndAt: stage.plannedEndAt,
+      // Progresso derivado (não grava status): conclusão automática da etapa não foi definida.
+      activityProgress: {
+        total: stage.activities.length,
+        completed: stage.activities.filter((activity) => activity.status === "COMPLETED").length,
+      },
       activities: stage.activities.map(mapActivity),
     })),
     connectivityEditable: false as const,
+    lifecycle: lifecycleOf(implementation),
+  };
+}
+
+/**
+ * O que o estado atual permite (Entrega 4). O frontend usa para não exibir
+ * como disponível o que o backend recusaria; o backend valida de novo.
+ * Permissão do usuário é verificada à parte (rotas + frontend).
+ */
+const LIFECYCLE_OPERATIONS = [
+  "EDIT_DATA",
+  "ASSIGN_RESPONSIBLE",
+  "REVISE_FORECAST",
+  "PLANNING",
+  "DOCUMENT_UPLOAD",
+  "DOCUMENT_DELETE",
+  "CANCEL",
+  "COMPLETE",
+] as const satisfies readonly ImplementationOperation[];
+
+function lifecycleOf(implementation: StoredImplementation) {
+  const activities = [...implementation.activities, ...implementation.stages.flatMap((stage) => stage.activities)];
+  const pendingActivities = activities.filter((activity) => activity.status !== "COMPLETED").length;
+  const operations = Object.fromEntries(
+    LIFECYCLE_OPERATIONS.map((operation) => {
+      let block = implementationOperationBlock(implementation.status, operation);
+      if (!block && operation === "COMPLETE" && pendingActivities > 0) {
+        block = {
+          code: "IMPLEMENTATION_HAS_PENDING_ACTIVITIES",
+          message: `Há ${pendingActivities} ${pendingActivities === 1 ? "atividade pendente" : "atividades pendentes"}. Conclua-as antes de concluir a implantação.`,
+          httpStatus: 409,
+        };
+      }
+      return [operation, { allowed: block === null, reason: block?.message ?? null, reasonCode: block?.code ?? null }];
+    }),
+  ) as Record<(typeof LIFECYCLE_OPERATIONS)[number], { allowed: boolean; reason: string | null; reasonCode: string | null }>;
+  return {
+    terminal: isTerminalStatus(implementation.status),
+    totalActivities: activities.length,
+    pendingActivities,
+    operations,
   };
 }
 

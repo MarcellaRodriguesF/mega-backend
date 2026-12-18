@@ -1,22 +1,27 @@
 import { z } from "zod";
 
-export const createUserSchema = z.object({
-  name: z.string().trim().min(1).max(150).optional(),
+// .strict(): campos administrativos ou desconhecidos no payload (ex.: passwordHash,
+// lastLoginAt, id) são recusados com 422 em vez de silenciosamente ignorados.
 
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .email("Informe um e-mail válido.")
-    .max(255),
+export const createUserSchema = z
+  .object({
+    name: z.string().trim().min(1).max(150).optional(),
 
-  password: z
-    .string()
-    .min(8, "A senha deve ter pelo menos 8 caracteres.")
-    .max(100),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .email("Informe um e-mail válido.")
+      .max(255),
 
-  accessProfileId: z.uuid("Perfil de acesso inválido."),
-});
+    password: z
+      .string()
+      .min(8, "A senha deve ter pelo menos 8 caracteres.")
+      .max(100),
+
+    accessProfileId: z.uuid("Perfil de acesso inválido."),
+  })
+  .strict();
 
 export const updateUserSchema = z
   .object({
@@ -40,6 +45,7 @@ export const updateUserSchema = z
 
     status: z.enum(["ACTIVE", "INACTIVE"]).optional(),
   })
+  .strict()
   .refine((data) => Object.keys(data).length > 0, {
     message: "Informe pelo menos um campo para atualização.",
   });

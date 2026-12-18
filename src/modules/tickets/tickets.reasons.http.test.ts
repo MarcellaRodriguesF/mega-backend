@@ -57,12 +57,17 @@ before(async () => {
   const { TicketsService } = await import("./tickets.service.js");
 
   // Keep the middleware and controller real, but isolate their database-backed dependencies.
-  mock.method(AuthRepository.prototype, "findById", (async (id: string) => ({
-    id,
-    status: "ACTIVE",
-    accessProfileId: id,
-    accessProfile: { status: "ACTIVE" },
-  })) as unknown as typeof AuthRepository.prototype.findById);
+  // Sessão ativa simulada: o id da sessão é "session-<usuário>" (Entrega 3).
+  mock.method(AuthRepository.prototype, "findSessionForAuth", (async (sessionId: string) => {
+    const id = sessionId.replace(/^session-/, "");
+    return {
+      id: sessionId,
+      userId: id,
+      expiresAt: new Date(Date.now() + 60_000),
+      revokedAt: null,
+      user: { id, status: "ACTIVE", accessProfileId: id, accessProfile: { status: "ACTIVE" } },
+    };
+  }) as unknown as typeof AuthRepository.prototype.findSessionForAuth);
 
   mock.method(
     AuthorizationRepository.prototype,
@@ -172,9 +177,11 @@ describe("HTTP authorization for ticket reasons", () => {
         permissionChecks.length = 0;
         reasonCalls.length = 0;
         // The middleware must use the active user's profile, not the JWT's profile claim.
-        const token = jwt.sign({ accessProfileId: "both" }, secret, {
-          subject: profile,
-        });
+        const token = jwt.sign(
+          { accessProfileId: "both", sid: `session-${profile}`, typ: "access" },
+          secret,
+          { subject: profile },
+        );
         const result = await request(endpoint, token);
         const hasOccurrences =
           profile === "occurrencesOnly" || profile === "both";

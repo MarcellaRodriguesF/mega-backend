@@ -4,6 +4,12 @@ import { prisma } from "../../database/prisma.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import { assertSameIdSet } from "../templates/templates.rules.js";
 import { operationalToday, resolveDeadline } from "./implementation-deadline.js";
+import { dispatchNotifications, type NotificationDraft } from "../notifications/notification-dispatcher.js";
+import { implementationNotifications } from "../notifications/notification-messages.js";
+import {
+  assertImplementationOperationLocked,
+  lockImplementationStatus,
+} from "./implementation-lifecycle.js";
 import {
   captureFromUnit,
   ImplementationsRepository,
@@ -17,6 +23,7 @@ import {
 } from "./implementations.rules.js";
 import type {
   CatalogUnitsQuery,
+  CancelImplementationInput,
   CreateImplementationInput,
   ImplementationDashboardQuery,
   ListImplementationsQuery,
@@ -34,6 +41,12 @@ import {
   toImplementationSummary,
   toUnitContext,
 } from "./implementations.presenter.js";
+
+const FIELD_LABELS = {
+  name: "nome",
+  description: "descrição",
+  commercialNotes: "observações comerciais",
+} as const;
 
 function notFound(message: string, code: string): never {
   throw new ApiError(message, 404, code);
@@ -133,7 +146,13 @@ export class ImplementationsService {
     };
   }
 
-  async dashboard(filters: ImplementationDashboardQuery) {
+  /**
+   * Painel de implantações (dados para o futuro Dashboard gerencial).
+   * Critérios documentados em TECHNICAL.md ("Indicadores"). Os indicadores de
+   * atividades são agregados no banco (count), restritos às implantações
+   * selecionadas pelos filtros e só voltam para quem tem ACTIVITIES_ACCESS.
+   */
+  async dashboard(filters: ImplementationDashboardQuery, options: { includeActivities?: boolean } = {}) {
     const rows = await this.repository.findDashboardRows();
     const today = operationalToday();
     const deadlineOf = (row: typeof rows[number]) => resolveDeadline(row, today).status;
@@ -171,11 +190,16 @@ export class ImplementationsService {
         active: selectedRows.filter((row) => isActive(row.status)).length,
         overdue: overdue.length,
         onTime: selectedRows.filter((row) => deadlineOf(row) === "ON_TIME").length,
+        total: selectedRows.length,
         awaitingAssignment: selectedRows.filter((row) => row.status === "WAITING_ASSIGNMENT").length,
         awaitingReceipt: selectedRows.filter((row) => row.status === "WAITING_RECEIPT").length,
         completed: selectedRows.filter((row) => row.status === "COMPLETED").length,
+        cancelled: selectedRows.filter((row) => row.status === "CANCELLED").length,
       },
       attention,
+      activities: options.includeActivities
+        ? await this.activityIndicators(selectedRows.map((row) => row.id), today)
+        : null,
       riskCriteria: null as null,
       filterOptions: {
         responsibles: Array.from(new Map(rows.filter((row) => row.responsibleUser).map((row) => [row.responsibleUser!.id, { id: row.responsibleUser!.id, name: row.responsibleUser!.name?.trim() || row.responsibleUser!.email }])).values()),
@@ -205,6 +229,7 @@ export class ImplementationsService {
 
   async assignResponsible(implementationId: string, responsibleUserId: string, actorUserId: string) {
     await prisma.$transaction(async (tx) => {
+      await assertImplementationOperationLocked(tx, implementationId, "ASSIGN_RESPONSIBLE");
       const current = await this.repository.findById(implementationId, tx);
       if (!current) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
       assertResponsibleCanBeAssigned(current.status);
@@ -233,12 +258,23 @@ export class ImplementationsService {
         previousResponsibleName: (previous?.name?.trim() || previous?.email || "").slice(0, 150) || null,
         assignedAt: new Date(),
       });
+      const ref = { id: implementationId, name: current.name };
+      const responsibleName = (responsible.name?.trim() || responsible.email).slice(0, 150);
+      await dispatchNotifications(
+        tx,
+        [
+          implementationNotifications.assigned(responsible.id, ref),
+          implementationNotifications.unassigned(current.responsibleUserId, ref, responsibleName),
+        ],
+        actor.id,
+      );
     });
     return this.findById(implementationId);
   }
 
   async confirmReceipt(implementationId: string, actorUserId: string, hasOverridePermission: boolean, reason?: string) {
     await prisma.$transaction(async (tx) => {
+      await lockImplementationStatus(tx, implementationId);
       const implementation = await this.repository.findById(implementationId, tx);
       if (!implementation) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
       const isOverride = resolveReceiptOverride({
@@ -257,18 +293,56 @@ export class ImplementationsService {
         receivedAt: new Date(),
         overrideReason: isOverride ? reason?.trim() : undefined,
       });
+      // Quem atribuiu o responsável fica sabendo que a operação assumiu.
+      await dispatchNotifications(
+        tx,
+        [
+          implementationNotifications.received(
+            implementation.responsibleAssignedById,
+            { id: implementationId, name: implementation.name },
+            (actor.name?.trim() || actor.email).slice(0, 150),
+            isOverride,
+          ),
+        ],
+        actorUserId,
+      );
     });
     return this.findById(implementationId);
   }
 
-  async update(id: string, input: UpdateImplementationInput) {
-    await this.findById(id);
-    await this.repository.update(id, input);
+  /**
+   * Edição parcial dos dados (nome, descrição, observações comerciais).
+   * Só grava o que mudou e registra valores anteriores/novos no histórico,
+   * na mesma transação. Bloqueada em estados terminais.
+   */
+  async update(id: string, input: Partial<UpdateImplementationInput>, actorUserId: string) {
+    await prisma.$transaction(async (tx) => {
+      await assertImplementationOperationLocked(tx, id, "EDIT_DATA");
+      const current = await this.repository.findById(id, tx);
+      if (!current) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
+      const fields = ["name", "description", "commercialNotes"] as const;
+      const changed = fields.filter((field) => input[field] !== undefined && input[field] !== current[field]);
+      if (!changed.length) return;
+      const data = Object.fromEntries(changed.map((field) => [field, input[field]]));
+      await this.repository.update(id, data, tx);
+      await this.logEvent(
+        tx,
+        id,
+        actorUserId,
+        "IMPLEMENTATION_UPDATED",
+        `Dados da implantação atualizados: ${changed.map((field) => FIELD_LABELS[field]).join(", ")}.`,
+        "IMPLEMENTATION",
+        id,
+        Object.fromEntries(changed.map((field) => [field, current[field]])),
+        data,
+      );
+    });
     return this.findById(id);
   }
 
   async updateCurrentForecast(id: string, actorUserId: string, currentExpectedCompletionAt: string | null, reason: string) {
     await prisma.$transaction(async (tx) => {
+      await assertImplementationOperationLocked(tx, id, "REVISE_FORECAST");
       const current = await this.repository.findById(id, tx);
       if (!current) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
       const actor = await this.repository.findActiveUser(actorUserId, tx);
@@ -291,21 +365,136 @@ export class ImplementationsService {
         newValues: { currentExpectedCompletionAt: next?.toISOString().slice(0, 10) ?? null },
         reason,
       } });
+      // Responsável geral e quem o atribuiu (comercial): a previsão prometida mudou.
+      const ref = { id, name: current.name };
+      await dispatchNotifications(
+        tx,
+        [
+          implementationNotifications.forecastUpdated(current.responsibleUserId, ref, previous, next, reason),
+          implementationNotifications.forecastUpdated(current.responsibleAssignedById, ref, previous, next, reason),
+        ],
+        actorUserId,
+      );
     });
     return this.findById(id);
   }
 
-  async cancel(id: string, actorUserId: string) {
+  /**
+   * Cancela a implantação (estado terminal, sem reabertura). Permitido a
+   * partir de qualquer estado não terminal; uma implantação concluída não
+   * pode ser cancelada. Motivo opcional, registrado no histórico.
+   */
+  async cancel(id: string, actorUserId: string, input: Partial<CancelImplementationInput> = {}) {
     await prisma.$transaction(async (tx) => {
-      const current = await this.repository.findById(id, tx);
-      if (!current) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
-      if (current.status === "CANCELLED") {
-        throw new ApiError("A implantação já está cancelada.", 409, "IMPLEMENTATION_ALREADY_CANCELLED");
-      }
+      const status = await assertImplementationOperationLocked(tx, id, "CANCEL");
       await this.repository.cancel(id, tx);
-      await this.logEvent(tx, id, actorUserId, "IMPLEMENTATION_CANCELLED", "Implantação cancelada.", "IMPLEMENTATION", id, { status: current.status }, { status: "CANCELLED" });
+      await this.logEvent(
+        tx,
+        id,
+        actorUserId,
+        "IMPLEMENTATION_CANCELLED",
+        "Implantação cancelada.",
+        "IMPLEMENTATION",
+        id,
+        { status },
+        { status: "CANCELLED" },
+        input.reason ?? null,
+      );
+      await this.notifyInvolved(tx, id, actorUserId, (to, ref) =>
+        implementationNotifications.cancelled(to, ref, input.reason ?? null),
+      );
     });
     return this.findById(id);
+  }
+
+  /**
+   * Conclui a implantação. Exige implantação em andamento (recebida) e — como
+   * proteção provisória enquanto a regra de conclusão (Q5) não é decidida —
+   * nenhuma atividade pendente: concluir com atividades abertas deixaria
+   * trabalho congelado numa implantação encerrada. A data é a do servidor.
+   * As etapas ainda abertas são encerradas junto, com evento próprio.
+   * Tudo numa transação, com a linha da implantação travada.
+   */
+  async complete(id: string, actorUserId: string) {
+    await prisma.$transaction(async (tx) => {
+      const status = await assertImplementationOperationLocked(tx, id, "COMPLETE");
+      const pending = await this.repository.listPendingActivities(id, tx);
+      if (pending.length) {
+        throw new ApiError(
+          `A implantação tem ${pending.length} ${pending.length === 1 ? "atividade pendente" : "atividades pendentes"}. Conclua-as antes de concluir a implantação.`,
+          409,
+          "IMPLEMENTATION_HAS_PENDING_ACTIVITIES",
+          pending.slice(0, 20).map((activity) => ({ field: activity.id, message: activity.name })),
+        );
+      }
+      const completedAt = new Date();
+      for (const stage of await this.repository.listOpenStages(id, tx)) {
+        await this.repository.completeStage(stage.id, completedAt, stage.startedAt ?? completedAt, tx);
+        await this.logEvent(
+          tx,
+          id,
+          actorUserId,
+          "STAGE_COMPLETED",
+          `Etapa “${stage.name}” encerrada com a conclusão da implantação.`,
+          "IMPLEMENTATION_STAGE",
+          stage.id,
+          { status: stage.status },
+          { status: "COMPLETED", completedAt: completedAt.toISOString() },
+        );
+      }
+      await this.repository.complete(id, completedAt, tx);
+      await this.logEvent(
+        tx,
+        id,
+        actorUserId,
+        "IMPLEMENTATION_COMPLETED",
+        "Implantação concluída.",
+        "IMPLEMENTATION",
+        id,
+        { status },
+        { status: "COMPLETED", completedAt: completedAt.toISOString() },
+      );
+      await this.notifyInvolved(tx, id, actorUserId, (to, ref) => implementationNotifications.completed(to, ref));
+    });
+    return this.findById(id);
+  }
+
+  /**
+   * Atividades das implantações selecionadas. "Operacional" = implantação em
+   * andamento: atrasadas, bloqueadas e sem executor só contam ali (canceladas,
+   * concluídas e aguardando passagem não são pendência operacional).
+   */
+  private async activityIndicators(implementationIds: string[], today: Date) {
+    const scope: Prisma.ActivityWhereInput = { implementationId: { in: implementationIds } };
+    const operational: Prisma.ActivityWhereInput = {
+      ...scope,
+      status: { not: "COMPLETED" },
+      implementation: { status: "IN_PROGRESS" },
+    };
+    const count = (where: Prisma.ActivityWhereInput) => prisma.activity.count({ where });
+    const [total, notStarted, inProgress, completed, overdue, blocked, withoutExecutor] = await Promise.all([
+      count(scope),
+      count({ ...scope, status: "NOT_STARTED" }),
+      count({ ...scope, status: "IN_PROGRESS" }),
+      count({ ...scope, status: "COMPLETED" }),
+      count({ ...operational, plannedEndAt: { lt: today } }),
+      count({ ...operational, predecessors: { some: { predecessor: { status: { not: "COMPLETED" } } } } }),
+      count({ ...operational, assignments: { none: { role: "EXECUTOR" } } }),
+    ]);
+    return { total, notStarted, inProgress, completed, overdue, blocked, withoutExecutor };
+  }
+
+  /** Notifica todos os envolvidos (responsável, quem atribuiu, executores e supervisores). */
+  private async notifyInvolved(
+    tx: Prisma.TransactionClient,
+    implementationId: string,
+    actorUserId: string,
+    build: (to: string, ref: { id: string; name: string }) => NotificationDraft,
+  ) {
+    const implementation = await tx.implementation.findUnique({ where: { id: implementationId }, select: { id: true, name: true } });
+    if (!implementation) return;
+    const userIds = await this.repository.listInvolvedUserIds(implementationId, tx);
+    await dispatchNotifications(tx, userIds.map((userId) => build(userId, implementation)), actorUserId);
   }
 
   async listPublishedTemplates() {
@@ -352,9 +541,7 @@ export class ImplementationsService {
 
   async createStage(implementationId: string, input: StageInput, actorUserId: string) {
     return prisma.$transaction(async (tx) => {
-      const implementation = await this.repository.findById(implementationId, tx);
-      if (!implementation) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
-      this.assertOperationalPlanningAllowed(implementation.status);
+      await assertImplementationOperationLocked(tx, implementationId, "PLANNING");
       const last = await this.repository.nextStageOrder(implementationId, tx);
       const stage = await this.repository.createStage(tx, {
         implementationId,
@@ -371,8 +558,8 @@ export class ImplementationsService {
 
   async updateStage(implementationId: string, stageId: string, input: StageInput, actorUserId: string) {
     return prisma.$transaction(async (tx) => {
+      await assertImplementationOperationLocked(tx, implementationId, "PLANNING");
       const stage = await this.requireStage(implementationId, stageId, tx);
-      await this.assertImplementationOperational(stage.implementationId, tx);
       const updated = await this.repository.updateStage(tx, stage.id, {
         name: input.name,
         description: input.description,
@@ -386,8 +573,8 @@ export class ImplementationsService {
 
   async deleteStage(implementationId: string, stageId: string, actorUserId: string) {
     await prisma.$transaction(async (tx) => {
+      await assertImplementationOperationLocked(tx, implementationId, "PLANNING");
       const stage = await this.requireStage(implementationId, stageId, tx);
-      await this.assertImplementationOperational(implementationId, tx);
       await this.repository.deleteStage(tx, stageId, implementationId);
       await this.logEvent(tx, implementationId, actorUserId, "STAGE_DELETED", `Etapa “${stage.name}” removida; atividades relacionadas foram preservadas como atividades diretas.`, "IMPLEMENTATION_STAGE", stageId, { name: stage.name, description: stage.description, order: stage.order });
     });
@@ -395,9 +582,7 @@ export class ImplementationsService {
 
   async reorderStages(implementationId: string, input: ReorderStagesInput, actorUserId: string) {
     await prisma.$transaction(async (tx) => {
-      const implementation = await this.repository.findById(implementationId, tx);
-      if (!implementation) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
-      this.assertOperationalPlanningAllowed(implementation.status);
+      await assertImplementationOperationLocked(tx, implementationId, "PLANNING");
       const stages = await this.repository.listStageIds(implementationId, tx);
       assertSameIdSet(stages.map((stage) => stage.id), input.ids);
       for (const [order, id] of input.ids.entries()) {
@@ -410,7 +595,7 @@ export class ImplementationsService {
     });
   }
 
-  private async logEvent(tx: Prisma.TransactionClient, implementationId: string, actorUserId: string, eventType: string, description: string, entityType: string, entityId: string, previousValues?: Prisma.InputJsonValue | null, newValues?: Prisma.InputJsonValue | null) {
+  private async logEvent(tx: Prisma.TransactionClient, implementationId: string, actorUserId: string, eventType: string, description: string, entityType: string, entityId: string, previousValues?: Prisma.InputJsonValue | null, newValues?: Prisma.InputJsonValue | null, reason?: string | null) {
     const actor = await tx.user.findUnique({ where: { id: actorUserId }, select: { id: true, name: true, email: true } });
     if (!actor) throw new ApiError("Usuário não encontrado.", 404, "USER_NOT_FOUND");
     await tx.implementationEvent.create({ data: {
@@ -423,6 +608,7 @@ export class ImplementationsService {
       entityId,
       previousValues: previousValues ?? Prisma.DbNull,
       newValues: newValues ?? Prisma.DbNull,
+      reason: reason ?? null,
     } });
   }
 
@@ -438,15 +624,4 @@ export class ImplementationsService {
     return stage;
   }
 
-  private async assertImplementationOperational(implementationId: string, db?: Parameters<ImplementationsRepository["findById"]>[1]) {
-    const implementation = await this.repository.findById(implementationId, db);
-    if (!implementation) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
-    this.assertOperationalPlanningAllowed(implementation.status);
-  }
-
-  private assertOperationalPlanningAllowed(status: string) {
-    if (status === "WAITING_ASSIGNMENT" || status === "WAITING_RECEIPT") {
-      throw new ApiError("O planejamento operacional só pode ser alterado após a confirmação de recebimento.", 409, "IMPLEMENTATION_RECEIPT_REQUIRED");
-    }
-  }
 }

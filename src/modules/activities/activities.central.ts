@@ -1,4 +1,9 @@
 import type { Prisma } from "../../generated/prisma/client.js";
+import {
+  isAwaitingHandoffStatus,
+  isTerminalStatus,
+  implementationOperationBlock,
+} from "../implementations/implementation-lifecycle.js";
 
 /**
  * Regras da Central de Atividades (Entrega 2).
@@ -45,13 +50,8 @@ export interface ExecutionBlock {
 
 const DAY_MS = 86_400_000;
 
-export function isAwaitingHandoff(implementationStatus: string | undefined) {
-  return implementationStatus === "WAITING_ASSIGNMENT" || implementationStatus === "WAITING_RECEIPT";
-}
-
-export function isImplementationClosed(implementationStatus: string | undefined) {
-  return implementationStatus === "CANCELLED" || implementationStatus === "COMPLETED";
-}
+export const isAwaitingHandoff = (implementationStatus: string | undefined) => isAwaitingHandoffStatus(implementationStatus);
+export const isImplementationClosed = (implementationStatus: string | undefined) => isTerminalStatus(implementationStatus);
 
 /** Situação do prazo da atividade, pela data planejada de conclusão. */
 export function resolveActivityDeadline(
@@ -76,24 +76,11 @@ export function resolveActivityDeadline(
  * regras: estado da implantação antes das dependências.
  */
 export function resolveExecutionBlock(activity: ExecutionContext): ExecutionBlock | null {
-  const implementationStatus = activity.implementation?.status;
-  if (isAwaitingHandoff(implementationStatus)) {
-    return {
-      code: "IMPLEMENTATION_RECEIPT_REQUIRED",
-      message: "A implantação precisa ser recebida antes da execução operacional.",
-      httpStatus: 409,
-    };
-  }
-  if (isImplementationClosed(implementationStatus)) {
-    return {
-      code: "IMPLEMENTATION_CLOSED",
-      message:
-        implementationStatus === "CANCELLED"
-          ? "A implantação foi cancelada; suas atividades não podem ser iniciadas nem concluídas."
-          : "A implantação está encerrada; suas atividades não podem ser iniciadas nem concluídas.",
-      httpStatus: 409,
-    };
-  }
+  // Estado da implantação: regra central do ciclo de vida (Entrega 4).
+  const implementationBlock = activity.implementation
+    ? implementationOperationBlock(activity.implementation.status, "EXECUTION")
+    : null;
+  if (implementationBlock) return implementationBlock;
   if (activity.pendingPredecessors.length) {
     return {
       code: "ACTIVITY_DEPENDENCIES_BLOCKED",

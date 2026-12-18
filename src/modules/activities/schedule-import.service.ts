@@ -3,6 +3,9 @@ import { prisma } from "../../database/prisma.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import { wouldCreateActivityDependencyCycle } from "../implementations/implementations.rules.js";
 import type { ScheduleImportInput } from "./activities.schemas.js";
+import { assertImplementationOperation, lockImplementationStatus } from "../implementations/implementation-lifecycle.js";
+import { dispatchNotifications, type NotificationDraft } from "../notifications/notification-dispatcher.js";
+import { activityNotifications } from "../notifications/notification-messages.js";
 
 type Db = Prisma.TransactionClient | typeof prisma;
 type Issue = { row: number; field: string; message: string };
@@ -18,6 +21,7 @@ export class ScheduleImportService {
 
   async import(actorUserId: string, implementationId: string, input: ScheduleImportInput) {
     return prisma.$transaction(async (tx) => {
+      await lockImplementationStatus(tx, implementationId);
       const validation = await this.validate(implementationId, input, tx);
       if (validation.issues.length) {
         throw new ApiError("Corrija os problemas indicados antes de importar o cronograma.", 422, "SCHEDULE_IMPORT_INVALID");
@@ -50,6 +54,7 @@ export class ScheduleImportService {
       const activityOrders = new Map<string, number>();
       for (const activity of existingActivities) activityOrders.set(activity.stageId ?? "direct", Math.max(activityOrders.get(activity.stageId ?? "direct") ?? -1, activity.order));
       const createdByKey = new Map<string, string>();
+      const notificationDrafts: NotificationDraft[] = [];
       const emails = [...new Set(input.rows.flatMap((row) => [...row.executorEmails, ...(row.supervisorEmail ? [row.supervisorEmail] : [])]).map((email) => email.toLocaleLowerCase()))];
       const users = emails.length ? await tx.user.findMany({ where: { status: "ACTIVE", email: { in: emails, mode: "insensitive" } }, select: { id: true, name: true, email: true } }) : [];
       const userByEmail = new Map(users.map((user) => [user.email.toLocaleLowerCase(), user]));
@@ -81,11 +86,10 @@ export class ScheduleImportService {
         for (const assignment of assignments) {
           const user = userByEmail.get(assignment.email.toLocaleLowerCase())!;
           await tx.activityAssignment.create({ data: { activityId: activity.id, userId: user.id, userName: user.name?.trim() || user.email, role: assignment.role } });
-          await tx.notification.create({ data: {
-            userId: user.id, type: "ACTIVITY_ASSIGNED", title: "Atividade importada e atribuída",
-            message: `${row.name} foi atribuída a você na implantação ${implementation.name}.`,
-            entityType: "IMPLEMENTATION", entityId: implementationId,
-          } });
+          // Mesmo tipo e entidade da atribuição manual: navega para a atividade.
+          notificationDrafts.push(
+            activityNotifications.assigned(user.id, { id: activity.id, name: row.name }, assignment.role, implementation.name),
+          );
         }
       }
 
@@ -103,6 +107,7 @@ export class ScheduleImportService {
         entityType: "IMPLEMENTATION", entityId: implementationId,
         newValues: { activityCount: input.rows.length, stageCount: importedStageIds.size },
       } });
+      await dispatchNotifications(tx, notificationDrafts, actorUserId);
       return { activitiesCreated: input.rows.length, stagesCreated: [...importedStageIds.keys()].filter((key) => !stageByName.has(key)).length };
     }, { maxWait: 10_000, timeout: 120_000 });
   }
@@ -111,12 +116,8 @@ export class ScheduleImportService {
     const issues: Issue[] = [];
     const implementation = await db.implementation.findUnique({ where: { id: implementationId }, select: { id: true, status: true } });
     if (!implementation) throw new ApiError("Implantação não encontrada.", 404, "IMPLEMENTATION_NOT_FOUND");
-    if (["WAITING_ASSIGNMENT", "WAITING_RECEIPT"].includes(implementation.status)) {
-      throw new ApiError("A implantação precisa ser recebida antes da importação.", 409, "IMPLEMENTATION_RECEIPT_REQUIRED");
-    }
-    if (["COMPLETED", "CANCELLED"].includes(implementation.status)) {
-      throw new ApiError("Não é possível importar cronograma em implantação encerrada.", 409, "IMPLEMENTATION_CLOSED");
-    }
+    // Regra central do ciclo de vida (recebida e não encerrada).
+    assertImplementationOperation(implementation.status, "PLANNING");
     const keyIndex = new Map<string, number>();
     const stageDates = new Map<string, { start: string | null; end: string | null; row: number }>();
     const edges: { predecessorActivityId: string; successorActivityId: string }[] = [];

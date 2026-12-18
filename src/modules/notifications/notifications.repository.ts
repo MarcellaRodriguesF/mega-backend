@@ -1,12 +1,30 @@
+import type { Prisma } from "../../generated/prisma/client.js";
+
 import { prisma } from "../../database/prisma.js";
 
+export type NotificationReadFilter = "all" | "unread" | "read";
+
+function whereFor(userId: string, filter: NotificationReadFilter): Prisma.NotificationWhereInput {
+  if (filter === "unread") return { userId, readAt: null };
+  if (filter === "read") return { userId, readAt: { not: null } };
+  return { userId };
+}
+
 export class NotificationsRepository {
-  findAllForUser(userId: string) {
-    return prisma.notification.findMany({
-      where: { userId },
-      orderBy: { createdAt: "desc" },
-      take: 100,
-    });
+  /** Página de notificações do usuário (ordem estável: mais recente primeiro, id como desempate). */
+  async findPage(userId: string, filter: NotificationReadFilter, page: number, pageSize: number) {
+    const where = whereFor(userId, filter);
+    const [total, unread, items] = await prisma.$transaction([
+      prisma.notification.count({ where }),
+      prisma.notification.count({ where: { userId, readAt: null } }),
+      prisma.notification.findMany({
+        where,
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+    ]);
+    return { total, unread, items };
   }
 
   countUnread(userId: string) {

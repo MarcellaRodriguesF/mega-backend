@@ -3,6 +3,7 @@ import { prisma } from "../../database/prisma.js";
 import { buildContentDisposition } from "../../shared/storage/content-disposition.js";
 import { allowsInlinePreview } from "../../shared/storage/file-signature.js";
 import { fileStorage } from "../../shared/storage/file-storage.service.js";
+import { removeStoredFileIfUnreferenced } from "../../shared/storage/file-references.js";
 import type { IncomingStoredFile } from "../../shared/storage/storage.types.js";
 import { ProvidersRepository } from "../providers/providers.repository.js";
 import { ProviderDocumentsRepository } from "./provider-documents.repository.js";
@@ -96,13 +97,7 @@ export class ProviderDocumentsService {
         sizeBytes: stored.sizeBytes,
       });
     } catch (error) {
-      await fileStorage
-        .remove(DOCUMENT_CONTEXT, stored.storageKey)
-        .catch(() => {
-          console.error(
-            "Falha ao remover arquivo órfão após erro ao salvar metadados.",
-          );
-        });
+      await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, stored.storageKey);
 
       throw error;
     }
@@ -132,13 +127,7 @@ export class ProviderDocumentsService {
         sizeBytes: stored.sizeBytes,
       });
     } catch (error) {
-      await fileStorage
-        .remove(DOCUMENT_CONTEXT, stored.storageKey)
-        .catch(() => {
-          console.error(
-            "Falha ao remover arquivo órfão após erro ao salvar metadados.",
-          );
-        });
+      await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, stored.storageKey);
 
       throw error;
     }
@@ -171,23 +160,13 @@ export class ProviderDocumentsService {
       });
 
       if (stored && stored.storageKey !== current.storageKey) {
-        await fileStorage
-          .remove(DOCUMENT_CONTEXT, current.storageKey)
-          .catch(() => {
-            console.error("Falha ao remover o arquivo substituído.");
-          });
+        await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, current.storageKey);
       }
 
       return updated;
     } catch (error) {
       if (stored) {
-        await fileStorage
-          .remove(DOCUMENT_CONTEXT, stored.storageKey)
-          .catch(() => {
-            console.error(
-              "Falha ao remover arquivo órfão após erro ao atualizar metadados.",
-            );
-          });
+        await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, stored.storageKey);
       }
 
       throw error;
@@ -227,21 +206,11 @@ export class ProviderDocumentsService {
       });
 
       if (stored && stored.storageKey !== current.storageKey) {
-        await fileStorage
-          .remove(DOCUMENT_CONTEXT, current.storageKey)
-          .catch(() => {
-            console.error("Falha ao remover o arquivo substituído.");
-          });
+        await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, current.storageKey);
       }
     } catch (error) {
       if (stored) {
-        await fileStorage
-          .remove(DOCUMENT_CONTEXT, stored.storageKey)
-          .catch(() => {
-            console.error(
-              "Falha ao remover arquivo órfão após erro ao atualizar metadados.",
-            );
-          });
+        await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, stored.storageKey);
       }
 
       throw error;
@@ -257,26 +226,14 @@ export class ProviderDocumentsService {
 
     await this.providerDocumentsRepository.delete(id);
 
-    await fileStorage
-      .remove(DOCUMENT_CONTEXT, document.storageKey)
-      .catch(() => {
-        console.error(
-          "Metadados excluídos, mas o arquivo armazenado não foi removido.",
-        );
-      });
+    await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, document.storageKey);
   }
 
   async deleteForCompany(id: string, companyId: string) {
     const document = await this.findByCompany(id, companyId);
 
     await this.providerDocumentsRepository.delete(id);
-    await fileStorage
-      .remove(DOCUMENT_CONTEXT, document.storageKey)
-      .catch(() => {
-        console.error(
-          "Metadados excluídos, mas o arquivo armazenado não foi removido.",
-        );
-      });
+    await removeStoredFileIfUnreferenced(DOCUMENT_CONTEXT, document.storageKey);
   }
 
   async openFile(

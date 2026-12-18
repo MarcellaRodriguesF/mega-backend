@@ -123,9 +123,17 @@ export class ActivitiesRepository {
     });
   }
 
+  /** Novas atribuições: somente usuário ativo com perfil ativo. */
+  findAssignableUser(id: string, db: Db = prisma) {
+    return db.user.findFirst({
+      where: { id, status: "ACTIVE", accessProfile: { is: { status: "ACTIVE" } } },
+      select: { id: true, name: true, email: true },
+    });
+  }
+
   listAssignableUsers() {
     return prisma.user.findMany({
-      where: { status: "ACTIVE" },
+      where: { status: "ACTIVE", accessProfile: { is: { status: "ACTIVE" } } },
       orderBy: [{ name: "asc" }, { email: "asc" }],
       select: { id: true, name: true, email: true },
     });
@@ -358,6 +366,15 @@ export class ActivitiesRepository {
     reason?: string | null;
   }) {
     return db.implementationEvent.create({ data });
+  }
+
+  /** Marca a etapa como iniciada só se ainda não começou. Retorna se mudou. */
+  async startStageIfNotStarted(stageId: string, startedAt: Date, db: Db = prisma) {
+    const result = await db.implementationStage.updateMany({
+      where: { id: stageId, status: "NOT_STARTED" },
+      data: { status: "IN_PROGRESS", startedAt },
+    });
+    return result.count > 0;
   }
 
   /**

@@ -6,13 +6,18 @@ import { createUserSchema, updateUserSchema } from "./users.schemas.js";
 import { successResponse } from "../../shared/http/api-response.js";
 import { ApiError } from "../../shared/http/api-error.js";
 
+function actor(req: Request) {
+  if (!req.user) throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
+  return req.user;
+}
+
 export class UsersController {
   private readonly usersService = new UsersService();
 
   create = async (req: Request, res: Response) => {
     const data = createUserSchema.parse(req.body);
 
-    const user = await this.usersService.create(data);
+    const user = await this.usersService.create(data, actor(req));
 
     return successResponse(res, user, "Usuário cadastrado com sucesso.", 201);
   };
@@ -44,7 +49,7 @@ export class UsersController {
 
     const data = updateUserSchema.parse(req.body);
 
-    const user = await this.usersService.update(id, data);
+    const user = await this.usersService.update(id, data, actor(req));
 
     return successResponse(res, user, "Usuário atualizado com sucesso.");
   };

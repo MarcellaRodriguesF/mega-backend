@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/AuthSession.js'
 export type * from './models/AccessProfile.js'
 export type * from './models/Permission.js'
 export type * from './models/ProfilePermission.js'

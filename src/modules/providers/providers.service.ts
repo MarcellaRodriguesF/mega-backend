@@ -1,5 +1,6 @@
 import { ApiError } from "../../shared/http/api-error.js";
 import { fileStorage } from "../../shared/storage/file-storage.service.js";
+import { removeStoredFileIfUnreferenced } from "../../shared/storage/file-references.js";
 import { ProvidersRepository } from "./providers.repository.js";
 import type {
   CreateProviderInput,
@@ -58,11 +59,7 @@ export class ProvidersService {
 
     await Promise.all(
       storageKeys.map((storageKey) =>
-        fileStorage.remove("documents", storageKey).catch(() => {
-          console.error(
-            "Provedor excluído, mas um arquivo de documento não foi removido.",
-          );
-        }),
+        removeStoredFileIfUnreferenced("documents", storageKey),
       ),
     );
   }

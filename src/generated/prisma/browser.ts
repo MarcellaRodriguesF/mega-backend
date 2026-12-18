@@ -23,6 +23,13 @@ export * from './enums.js';
  */
 export type User = Prisma.UserModel
 /**
+ * Model AuthSession
+ * Sessão autenticada (Entrega 3). Cada login cria uma sessão; o refresh token
+ * é rotacionado a cada uso e somente o identificador atual (hash) é aceito.
+ * Apresentar um refresh token já substituído revoga a sessão (reutilização).
+ */
+export type AuthSession = Prisma.AuthSessionModel
+/**
  * Model AccessProfile
  * 
  */

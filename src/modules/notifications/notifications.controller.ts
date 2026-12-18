@@ -1,4 +1,6 @@
 import type { Request, Response } from "express";
+import { z } from "zod";
+
 import { ApiError } from "../../shared/http/api-error.js";
 import { successResponse } from "../../shared/http/api-response.js";
 import { NotificationsService } from "./notifications.service.js";
@@ -8,12 +10,24 @@ function userId(req: Request) {
   return req.user.id;
 }
 
+export const listNotificationsQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  status: z.enum(["all", "unread", "read"]).default("all"),
+});
+
 export class NotificationsController {
   private readonly service = new NotificationsService();
 
-  list = async (req: Request, res: Response) => successResponse(res, await this.service.list(userId(req)), "Notificações listadas com sucesso.");
+  list = async (req: Request, res: Response) =>
+    successResponse(
+      res,
+      await this.service.list(userId(req), listNotificationsQuerySchema.parse(req.query)),
+      "Notificações listadas com sucesso.",
+    );
 
-  unreadCount = async (req: Request, res: Response) => successResponse(res, { count: await this.service.unreadCount(userId(req)) }, "Unread count loaded.");
+  unreadCount = async (req: Request, res: Response) =>
+    successResponse(res, { count: await this.service.unreadCount(userId(req)) }, "Contagem de não lidas consultada com sucesso.");
 
   markRead = async (req: Request, res: Response) => {
     const id = req.params.id;

@@ -1,4 +1,8 @@
+import type { Prisma } from "../../generated/prisma/client.js";
+
 import { prisma } from "../../database/prisma.js";
+
+type Db = Prisma.TransactionClient | typeof prisma;
 
 const accessProfileInclude = {
   profilePermissions: {
@@ -23,22 +27,22 @@ export class AccessProfilesRepository {
     });
   }
 
-  async findById(id: string) {
-    return prisma.accessProfile.findUnique({
+  async findById(id: string, db: Db = prisma) {
+    return db.accessProfile.findUnique({
       where: { id },
       include: accessProfileInclude,
     });
   }
 
-  async findByName(name: string) {
-    return prisma.accessProfile.findUnique({
+  async findByName(name: string, db: Db = prisma) {
+    return db.accessProfile.findUnique({
       where: { name },
       select: { id: true },
     });
   }
 
-  async findByNameExcludingId(name: string, id: string) {
-    return prisma.accessProfile.findFirst({
+  async findByNameExcludingId(name: string, id: string, db: Db = prisma) {
+    return db.accessProfile.findFirst({
       where: {
         name,
         NOT: { id },
@@ -53,8 +57,8 @@ export class AccessProfilesRepository {
     });
   }
 
-  async findPermissionsByCodes(codes: string[]) {
-    return prisma.permission.findMany({
+  async findPermissionsByCodes(codes: string[], db: Db = prisma) {
+    return db.permission.findMany({
       where: {
         code: { in: codes },
       },
@@ -62,38 +66,39 @@ export class AccessProfilesRepository {
     });
   }
 
-  async findUsersCountByProfileId(accessProfileId: string) {
-    return prisma.user.count({
+  async findUsersCountByProfileId(accessProfileId: string, db: Db = prisma) {
+    return db.user.count({
       where: { accessProfileId },
     });
   }
 
-  async create(data: {
-    name: string;
-    description?: string | null;
-    permissionIds: string[];
-  }) {
-    return prisma.$transaction(async (transaction) => {
-      const profile = await transaction.accessProfile.create({
-        data: {
-          name: data.name,
-          description: data.description,
-        },
-      });
+  async create(
+    data: {
+      name: string;
+      description?: string | null;
+      permissionIds: string[];
+    },
+    transaction: Prisma.TransactionClient,
+  ) {
+    const profile = await transaction.accessProfile.create({
+      data: {
+        name: data.name,
+        description: data.description,
+      },
+    });
 
-      if (data.permissionIds.length > 0) {
-        await transaction.profilePermission.createMany({
-          data: data.permissionIds.map((permissionId) => ({
-            accessProfileId: profile.id,
-            permissionId,
-          })),
-        });
-      }
-
-      return transaction.accessProfile.findUniqueOrThrow({
-        where: { id: profile.id },
-        include: accessProfileInclude,
+    if (data.permissionIds.length > 0) {
+      await transaction.profilePermission.createMany({
+        data: data.permissionIds.map((permissionId) => ({
+          accessProfileId: profile.id,
+          permissionId,
+        })),
       });
+    }
+
+    return transaction.accessProfile.findUniqueOrThrow({
+      where: { id: profile.id },
+      include: accessProfileInclude,
     });
   }
 
@@ -105,36 +110,38 @@ export class AccessProfilesRepository {
       status?: string;
       permissionIds?: string[];
     },
+    transaction: Prisma.TransactionClient,
   ) {
-    return prisma.$transaction(async (transaction) => {
-      const { permissionIds, ...profileData } = data;
+    const { permissionIds, ...rawProfileData } = data;
+    const profileData = Object.fromEntries(
+      Object.entries(rawProfileData).filter(([, value]) => value !== undefined),
+    );
 
-      if (Object.keys(profileData).length > 0) {
-        await transaction.accessProfile.update({
-          where: { id },
-          data: profileData,
-        });
-      }
-
-      if (permissionIds !== undefined) {
-        await transaction.profilePermission.deleteMany({
-          where: { accessProfileId: id },
-        });
-
-        if (permissionIds.length > 0) {
-          await transaction.profilePermission.createMany({
-            data: permissionIds.map((permissionId) => ({
-              accessProfileId: id,
-              permissionId,
-            })),
-          });
-        }
-      }
-
-      return transaction.accessProfile.findUniqueOrThrow({
+    if (Object.keys(profileData).length > 0) {
+      await transaction.accessProfile.update({
         where: { id },
-        include: accessProfileInclude,
+        data: profileData,
       });
+    }
+
+    if (permissionIds !== undefined) {
+      await transaction.profilePermission.deleteMany({
+        where: { accessProfileId: id },
+      });
+
+      if (permissionIds.length > 0) {
+        await transaction.profilePermission.createMany({
+          data: permissionIds.map((permissionId) => ({
+            accessProfileId: id,
+            permissionId,
+          })),
+        });
+      }
+    }
+
+    return transaction.accessProfile.findUniqueOrThrow({
+      where: { id },
+      include: accessProfileInclude,
     });
   }
 }

@@ -3,6 +3,8 @@ import * as XLSX from "@e965/xlsx";
 import { parse as parseCsv } from "csv-parse/sync";
 import { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../database/prisma.js";
+import { dispatchNotifications } from "../notifications/notification-dispatcher.js";
+import { ticketNotifications } from "../notifications/notification-messages.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import {
   assertTicketTransition,
@@ -285,6 +287,16 @@ function statusValue(value: unknown): ImportValue["status"] | null {
   return null;
 }
 
+/** CSV precisa ser texto UTF-8: binários renomeados para .csv são recusados. */
+function isUtf8Text(buffer: Buffer) {
+  try {
+    new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function csvSafe(value: unknown) {
   const text = String(value ?? "");
   return /^[\s]*[=+@\-\t\r]/.test(text) ? `'${text}` : text;
@@ -457,6 +469,7 @@ export class TicketsService {
         description: `Chamado “${ticket.name}” criado.`,
         newValues: this.auditValues(ticket),
       });
+      await dispatchNotifications(tx, [ticketNotifications.assigned(ticket.assignedToId, ticket)], actorId);
       return withDuration(ticket);
     });
   }
@@ -597,6 +610,8 @@ export class TicketsService {
         reasonId: next.reasonId,
         assignedToId: next.assignedToId,
         allowInactiveReasonId: current.reasonId,
+        // Responsável antigo hoje inativo pode permanecer; só não recebe atribuição nova.
+        allowInactiveAssigneeId: current.assignedToId ?? undefined,
       });
 
       const openedAt = input.openedAt
@@ -657,6 +672,16 @@ export class TicketsService {
           ...(closedAtChanged ? { closedAt: dateIso(updated.closedAt) } : {}),
         },
       });
+      if (current.assignedToId !== updated.assignedToId) {
+        await dispatchNotifications(
+          tx,
+          [
+            ticketNotifications.assigned(updated.assignedToId, updated),
+            ticketNotifications.unassigned(current.assignedToId, updated),
+          ],
+          actorId,
+        );
+      }
       return withDuration(updated);
     });
   }
@@ -732,6 +757,15 @@ export class TicketsService {
         },
         reason: input.reason ?? null,
       });
+      // Responsável e quem abriu o chamado (exceto quem mudou o status).
+      await dispatchNotifications(
+        tx,
+        [
+          ticketNotifications.statusChanged(updated.assignedToId, updated, current.status, updated.status),
+          ticketNotifications.statusChanged(updated.createdById, updated, current.status, updated.status),
+        ],
+        actorId,
+      );
       return withDuration(updated);
     });
   }
@@ -1047,7 +1081,7 @@ export class TicketsService {
         415,
         "TICKET_IMPORT_FORMAT_UNSUPPORTED",
       );
-    if (extension === "csv" && buffer.includes(0))
+    if (extension === "csv" && (buffer.includes(0) || !isUtf8Text(buffer)))
       throw new ApiError(
         "O conteúdo não corresponde a um arquivo CSV válido.",
         415,
@@ -1487,6 +1521,7 @@ export class TicketsService {
       reasonId: string;
       assignedToId?: string | null;
       allowInactiveReasonId?: string;
+      allowInactiveAssigneeId?: string;
     },
   ) {
     const [company, provider, reason, unit, assignee] = await Promise.all([
@@ -1511,7 +1546,7 @@ export class TicketsService {
       input.assignedToId
         ? db.user.findUnique({
             where: { id: input.assignedToId },
-            select: { id: true, status: true },
+            select: { id: true, status: true, accessProfile: { select: { status: true } } },
           })
         : Promise.resolve(null),
     ]);
@@ -1532,7 +1567,11 @@ export class TicketsService {
         422,
         "TICKET_UNIT_COMPANY_MISMATCH",
       );
-    if (input.assignedToId && (!assignee || assignee.status !== "ACTIVE"))
+    if (
+      input.assignedToId &&
+      input.assignedToId !== input.allowInactiveAssigneeId &&
+      (!assignee || assignee.status !== "ACTIVE" || assignee.accessProfile.status !== "ACTIVE")
+    )
       notFound(
         "Responsável ativo não encontrado.",
         "TICKET_ASSIGNEE_NOT_FOUND",
