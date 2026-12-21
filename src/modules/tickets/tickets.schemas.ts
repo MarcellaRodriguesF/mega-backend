@@ -19,7 +19,9 @@ export const createTicketSchema = z
     description: optionalText(10000),
     companyId: uuid("Selecione um cliente válido."),
     unitId: uuid("Selecione uma unidade válida.").nullable().optional(),
-    providerId: uuid("Selecione um provedor válido."),
+    // Opcional quando há unidade: o provedor vem da conectividade ativa da
+    // unidade (resolvido e validado no service). Sem unidade, é obrigatório.
+    providerId: uuid("Selecione um provedor válido.").optional(),
     reasonId: uuid("Selecione um motivo válido."),
     assignedToId: uuid("Selecione um responsável válido.")
       .nullable()
@@ -29,6 +31,13 @@ export const createTicketSchema = z
     closedAt: isoDateTime.nullable().optional(),
   })
   .superRefine((value, context) => {
+    if (!value.unitId && !value.providerId) {
+      context.addIssue({
+        code: "custom",
+        path: ["providerId"],
+        message: "Selecione o provedor ou uma unidade com provedor vinculado.",
+      });
+    }
     if (value.status !== "CLOSED" && value.closedAt) {
       context.addIssue({
         code: "custom",

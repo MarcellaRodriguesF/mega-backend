@@ -25,6 +25,9 @@ export const createImplementationSchema = z.object({
   unitId: optionalUuid("Unidade inválida."),
   originalExpectedCompletionAt: z.iso.date().nullish().transform((value) => value ?? null),
   commercialNotes: descriptionSchema,
+  // Atribuição inicial opcional: aplicada na mesma transação da criação, com as
+  // mesmas regras de PUT /:id/responsible (exige IMPLEMENTATIONS_ASSIGN_RESPONSIBLE).
+  responsibleUserId: optionalUuid("Responsável inválido."),
 });
 
 /**
@@ -115,8 +118,8 @@ export const reorderStagesSchema = z.object({
 });
 
 type ParsedCreateImplementation = z.infer<typeof createImplementationSchema>;
-export type CreateImplementationInput = Omit<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes"> &
-  Partial<Pick<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes">>;
+export type CreateImplementationInput = Omit<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes" | "responsibleUserId"> &
+  Partial<Pick<ParsedCreateImplementation, "originalExpectedCompletionAt" | "commercialNotes" | "responsibleUserId">>;
 export type UpdateImplementationInput = z.infer<typeof updateImplementationSchema>;
 export type CancelImplementationInput = z.infer<typeof cancelImplementationSchema>;
 export type ListImplementationsQuery = z.infer<typeof listImplementationsQuerySchema>;

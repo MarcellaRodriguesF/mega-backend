@@ -360,11 +360,25 @@ export class TicketsService {
     });
     if (!company)
       notFound("Cliente não encontrado.", "TICKET_COMPANY_NOT_FOUND");
-    return prisma.unit.findMany({
+    const units = await prisma.unit.findMany({
       where: { companyId, status: "ACTIVE" },
       orderBy: { name: "asc" },
-      select: { id: true, name: true, companyId: true },
+      select: {
+        id: true,
+        name: true,
+        companyId: true,
+        // Provedor da conectividade ativa (o mesmo que o service aplica na criação).
+        connectivities: {
+          where: { status: "ACTIVE", providerId: { not: null } },
+          take: 1,
+          select: { provider: { select: { id: true, name: true } } },
+        },
+      },
     });
+    return units.map(({ connectivities, ...unit }) => ({
+      ...unit,
+      provider: connectivities[0]?.provider ?? null,
+    }));
   }
 
   async listReasons(includeInactive = false) {
@@ -420,7 +434,8 @@ export class TicketsService {
         actorId,
         "Usuário autenticado não encontrado.",
       );
-      await this.validateRelations(tx, input);
+      const providerId = await this.resolveTicketProvider(tx, input.unitId, input.providerId);
+      await this.validateRelations(tx, { ...input, providerId });
       const status = input.status ?? "OPEN";
       const openedAt = input.openedAt ? new Date(input.openedAt) : new Date();
       const closedAt =
@@ -443,7 +458,7 @@ export class TicketsService {
           description: input.description ?? null,
           companyId: input.companyId,
           unitId: input.unitId ?? null,
-          providerId: input.providerId,
+          providerId,
           reasonId: input.reasonId,
           assignedToId: input.assignedToId ?? null,
           createdById: actor.id,
@@ -603,6 +618,18 @@ export class TicketsService {
         "Usuário autenticado não encontrado.",
       );
       const next = { ...current, ...input };
+      // Trocar unidade ou provedor passa pela mesma regra da criação. Edições
+      // que não mexem nesses campos preservam o provedor histórico do chamado.
+      const unitChanged = input.unitId !== undefined && (input.unitId ?? null) !== current.unitId;
+      const providerChanged = input.providerId !== undefined && input.providerId !== current.providerId;
+      if (unitChanged || providerChanged) {
+        next.providerId = await this.resolveTicketProvider(
+          tx,
+          next.unitId,
+          input.providerId !== undefined && (providerChanged || !unitChanged) ? input.providerId : undefined,
+        );
+        input = { ...input, providerId: next.providerId };
+      }
       await this.validateRelations(tx, {
         companyId: next.companyId,
         unitId: next.unitId,
@@ -1510,6 +1537,41 @@ export class TicketsService {
         );
     }
     return mapping;
+  }
+
+  /**
+   * Provedor do chamado a partir da unidade: o da conectividade ATIVA da
+   * unidade (no máximo uma por unidade). Não confia no valor enviado:
+   * - unidade com provedor: usa esse; um providerId diferente é recusado;
+   * - unidade sem provedor, ou sem unidade: exige o provedor informado.
+   */
+  private async resolveTicketProvider(db: Db, unitId: string | null | undefined, providerId: string | undefined) {
+    if (unitId) {
+      const connectivity = await db.unitConnectivity.findFirst({
+        where: { unitId, status: "ACTIVE", providerId: { not: null } },
+        select: { providerId: true },
+      });
+      if (connectivity?.providerId) {
+        if (providerId && providerId !== connectivity.providerId) {
+          throw new ApiError(
+            "O provedor informado não é o provedor vinculado à unidade selecionada.",
+            422,
+            "TICKET_PROVIDER_UNIT_MISMATCH",
+          );
+        }
+        return connectivity.providerId;
+      }
+    }
+    if (!providerId) {
+      throw new ApiError(
+        unitId
+          ? "A unidade selecionada não tem provedor vinculado. Selecione o provedor do chamado."
+          : "Selecione o provedor do chamado.",
+        422,
+        "TICKET_PROVIDER_REQUIRED",
+      );
+    }
+    return providerId;
   }
 
   private async validateRelations(

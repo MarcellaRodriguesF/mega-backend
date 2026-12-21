@@ -48,3 +48,21 @@ Testes unitários cobrem ciclo de status e duração; testes de integração cob
 Aprovados pelo solicitante: status acima; cadastro de motivos configurável sem taxonomia inicial; duração corrida 24/7; uso do controle global de permissões atual. O histórico não sofre atualização direta.
 
 Pendente: confirmar quais perfis reais podem criar/editar/importar/exportar; isolamento por cliente/tenant caso passe a ser exigido; tamanho de exportação além do limite atual; integração de chamado com atividades; eventual SLA e calendários úteis; formatos/cabeçalhos adicionais de importação após uso real.
+
+## Provedor pela unidade e ações de status (dezembro/2026)
+
+- **Provedor**: com unidade, o provedor do chamado é o da conectividade
+  `ACTIVE` da unidade (no máximo uma por unidade). O service resolve e valida
+  na criação e nas edições que trocam unidade ou provedor:
+  `providerId` diferente do da unidade → 422 `TICKET_PROVIDER_UNIT_MISMATCH`;
+  unidade sem provedor (ou sem unidade) e sem `providerId` → 422
+  `TICKET_PROVIDER_REQUIRED`. Edições que não mexem nesses campos preservam o
+  provedor já registrado. `providerId` passou a ser opcional na criação
+  quando há unidade. A importação CSV/XLSX não foi alterada.
+- `GET /tickets/catalog/companies/:id/units` devolve também `provider`
+  (`{ id, name } | null`) de cada unidade.
+- **Iniciar atendimento / Concluir chamado**: botões no cabeçalho do detalhe
+  (menu ⋯ só para Reabrir/Excluir). Usam as rotas existentes
+  (`/start`, `/close`); o histórico já registrava `TICKET_STATUS_CHANGED` e
+  `TICKET_CLOSED` com autor, data/hora e justificativa — nenhum evento novo foi
+  criado. A timeline exibe "Atendimento iniciado" para Aberto → Em andamento.

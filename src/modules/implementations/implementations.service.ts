@@ -55,7 +55,10 @@ function notFound(message: string, code: string): never {
 export class ImplementationsService {
   private readonly repository = new ImplementationsRepository();
 
-  async create(input: CreateImplementationInput) {
+  async create(input: CreateImplementationInput, actorUserId?: string) {
+    if (input.responsibleUserId && !actorUserId) {
+      throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
+    }
     try {
       const id = await prisma.$transaction(async (tx) => {
         const unit = input.unitId
@@ -106,6 +109,9 @@ export class ImplementationsService {
           captured,
           snapshot,
         });
+        if (input.responsibleUserId) {
+          await this.assignResponsibleInTransaction(tx, created.id, input.responsibleUserId, actorUserId!);
+        }
         return created.id;
       });
 
@@ -228,48 +234,61 @@ export class ImplementationsService {
   }
 
   async assignResponsible(implementationId: string, responsibleUserId: string, actorUserId: string) {
-    await prisma.$transaction(async (tx) => {
-      await assertImplementationOperationLocked(tx, implementationId, "ASSIGN_RESPONSIBLE");
-      const current = await this.repository.findById(implementationId, tx);
-      if (!current) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
-      assertResponsibleCanBeAssigned(current.status);
-      if (current.responsibleUserId === responsibleUserId) {
-        throw new ApiError("Este usuário já é o responsável atual.", 409, "IMPLEMENTATION_RESPONSIBLE_UNCHANGED");
-      }
-      const responsible = await this.repository.findActiveUser(responsibleUserId, tx);
-      if (!responsible) notFound("Responsável ativo não encontrado.", "IMPLEMENTATION_RESPONSIBLE_NOT_FOUND");
-      const responsiblePermissions = responsible.accessProfile.profilePermissions.map((item) => item.permission.code);
-      if (!responsiblePermissions.includes("IMPLEMENTATIONS_ACCESS") || !responsiblePermissions.includes("IMPLEMENTATIONS_RECEIVE")) {
-        throw new ApiError("O usuário selecionado precisa ter acesso às implantações e permissão para confirmar recebimento.", 422, "IMPLEMENTATION_RESPONSIBLE_NOT_ELIGIBLE");
-      }
-      const actor = await this.repository.findActiveUser(actorUserId, tx);
-      if (!actor) notFound("Usuário autenticado não encontrado.", "USER_NOT_FOUND");
-      const previous = current.responsibleUserId
-        ? await this.repository.findActiveUser(current.responsibleUserId, tx)
-        : null;
-      await this.repository.assignResponsible(tx, {
-        implementationId,
-        responsibleUserId: responsible.id,
-        actorUserId: actor.id,
-        actorName: (actor.name?.trim() || actor.email).slice(0, 150),
-        responsibleName: (responsible.name?.trim() || responsible.email).slice(0, 150),
-        implementationName: current.name,
-        previousResponsibleUserId: current.responsibleUserId,
-        previousResponsibleName: (previous?.name?.trim() || previous?.email || "").slice(0, 150) || null,
-        assignedAt: new Date(),
-      });
-      const ref = { id: implementationId, name: current.name };
-      const responsibleName = (responsible.name?.trim() || responsible.email).slice(0, 150);
-      await dispatchNotifications(
-        tx,
-        [
-          implementationNotifications.assigned(responsible.id, ref),
-          implementationNotifications.unassigned(current.responsibleUserId, ref, responsibleName),
-        ],
-        actor.id,
-      );
-    });
+    await prisma.$transaction((tx) => this.assignResponsibleInTransaction(tx, implementationId, responsibleUserId, actorUserId));
     return this.findById(implementationId);
+  }
+
+  /**
+   * Atribuição do responsável dentro de uma transação existente: mesma regra
+   * de estado, elegibilidade, histórico e notificações. Usada pela atribuição
+   * avulsa e pela criação com responsável (que falha por inteiro se a
+   * atribuição falhar, sem deixar implantação criada pela metade).
+   */
+  private async assignResponsibleInTransaction(
+    tx: Prisma.TransactionClient,
+    implementationId: string,
+    responsibleUserId: string,
+    actorUserId: string,
+  ) {
+    await assertImplementationOperationLocked(tx, implementationId, "ASSIGN_RESPONSIBLE");
+    const current = await this.repository.findById(implementationId, tx);
+    if (!current) notFound("Implantação não encontrada.", "IMPLEMENTATION_NOT_FOUND");
+    assertResponsibleCanBeAssigned(current.status);
+    if (current.responsibleUserId === responsibleUserId) {
+      throw new ApiError("Este usuário já é o responsável atual.", 409, "IMPLEMENTATION_RESPONSIBLE_UNCHANGED");
+    }
+    const responsible = await this.repository.findActiveUser(responsibleUserId, tx);
+    if (!responsible) notFound("Responsável ativo não encontrado.", "IMPLEMENTATION_RESPONSIBLE_NOT_FOUND");
+    const responsiblePermissions = responsible.accessProfile.profilePermissions.map((item) => item.permission.code);
+    if (!responsiblePermissions.includes("IMPLEMENTATIONS_ACCESS") || !responsiblePermissions.includes("IMPLEMENTATIONS_RECEIVE")) {
+      throw new ApiError("O usuário selecionado precisa ter acesso às implantações e permissão para confirmar recebimento.", 422, "IMPLEMENTATION_RESPONSIBLE_NOT_ELIGIBLE");
+    }
+    const actor = await this.repository.findActiveUser(actorUserId, tx);
+    if (!actor) notFound("Usuário autenticado não encontrado.", "USER_NOT_FOUND");
+    const previous = current.responsibleUserId
+      ? await this.repository.findActiveUser(current.responsibleUserId, tx)
+      : null;
+    await this.repository.assignResponsible(tx, {
+      implementationId,
+      responsibleUserId: responsible.id,
+      actorUserId: actor.id,
+      actorName: (actor.name?.trim() || actor.email).slice(0, 150),
+      responsibleName: (responsible.name?.trim() || responsible.email).slice(0, 150),
+      implementationName: current.name,
+      previousResponsibleUserId: current.responsibleUserId,
+      previousResponsibleName: (previous?.name?.trim() || previous?.email || "").slice(0, 150) || null,
+      assignedAt: new Date(),
+    });
+    const ref = { id: implementationId, name: current.name };
+    const responsibleName = (responsible.name?.trim() || responsible.email).slice(0, 150);
+    await dispatchNotifications(
+      tx,
+      [
+        implementationNotifications.assigned(responsible.id, ref),
+        implementationNotifications.unassigned(current.responsibleUserId, ref, responsibleName),
+      ],
+      actor.id,
+    );
   }
 
   async confirmReceipt(implementationId: string, actorUserId: string, hasOverridePermission: boolean, reason?: string) {

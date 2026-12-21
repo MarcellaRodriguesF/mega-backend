@@ -38,8 +38,29 @@ export class ImplementationsController {
 
   create = async (req: Request, res: Response) => {
     const data = createImplementationSchema.parse(req.body);
-    const implementation = await this.service.create(data);
-    return successResponse(res, implementation, "Implantação criada com sucesso.", 201);
+    const actorUserId = req.user?.id;
+    if (!actorUserId) throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
+    // Atribuir na criação não concede nada novo: exige a mesma permissão da
+    // atribuição avulsa (PUT /:id/responsible).
+    if (
+      data.responsibleUserId &&
+      !(await this.authorizationRepository.hasPermission(req.user!.accessProfileId, PERMISSIONS.IMPLEMENTATIONS_ASSIGN_RESPONSIBLE))
+    ) {
+      throw new ApiError(
+        "Você não tem permissão para atribuir o responsável da implantação.",
+        403,
+        "IMPLEMENTATION_ASSIGN_FORBIDDEN",
+      );
+    }
+    const implementation = await this.service.create(data, actorUserId);
+    return successResponse(
+      res,
+      implementation,
+      data.responsibleUserId
+        ? "Implantação criada e responsável atribuído. Aguardando confirmação de recebimento."
+        : "Implantação criada com sucesso.",
+      201,
+    );
   };
 
   findAll = async (req: Request, res: Response) => {

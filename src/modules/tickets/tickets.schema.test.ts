@@ -64,3 +64,13 @@ it("rejects inconsistent create dates and status edits through the generic updat
     false,
   );
 });
+
+it("exige provedor só quando não há unidade (o service resolve pela unidade)", () => {
+  const base = {
+    companyId: "00000000-0000-4000-8000-000000000001",
+    reasonId: "00000000-0000-4000-8000-000000000002",
+  };
+  assert.equal(createTicketSchema.safeParse(base).success, false);
+  assert.equal(createTicketSchema.safeParse({ ...base, unitId: "00000000-0000-4000-8000-000000000003" }).success, true);
+  assert.equal(createTicketSchema.safeParse({ ...base, providerId: "00000000-0000-4000-8000-000000000004" }).success, true);
+});

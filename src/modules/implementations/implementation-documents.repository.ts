@@ -16,7 +16,9 @@ export class ImplementationDocumentsRepository {
     const where = { implementationId };
     const [items, total] = await prisma.$transaction([
       prisma.implementationEvent.findMany({
-        where, orderBy: { createdAt: "desc" }, skip: (page - 1) * pageSize, take: pageSize,
+        // `id` desempata eventos gravados no mesmo instante (ex.: importação de
+        // cronograma): sem ele, a paginação por offset pode repetir ou pular eventos.
+        where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], skip: (page - 1) * pageSize, take: pageSize,
         select: { id: true, actorName: true, eventType: true, description: true, entityType: true, entityId: true, previousValues: true, newValues: true, reason: true, createdAt: true },
       }),
       prisma.implementationEvent.count({ where }),

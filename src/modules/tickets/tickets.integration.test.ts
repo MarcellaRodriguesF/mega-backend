@@ -17,6 +17,9 @@ const ids = {
   profile: "",
   user: "",
   tickets: [] as string[],
+  unitWithProvider: "",
+  unitProvider: "",
+  connectivity: "",
 };
 const companyName = `Ticket Cliente ${suffix}`;
 const providerName = `Ticket Provedor ${suffix}`;
@@ -66,6 +69,9 @@ after(async () => {
     await prisma.accessProfile.delete({ where: { id: ids.profile } });
   if (ids.reason)
     await prisma.ticketReason.delete({ where: { id: ids.reason } });
+  if (ids.connectivity) await prisma.unitConnectivity.delete({ where: { id: ids.connectivity } });
+  if (ids.unitWithProvider) await prisma.unit.delete({ where: { id: ids.unitWithProvider } });
+  if (ids.unitProvider) await prisma.provider.delete({ where: { id: ids.unitProvider } });
   if (ids.unit) await prisma.unit.delete({ where: { id: ids.unit } });
   if (ids.company) await prisma.company.delete({ where: { id: ids.company } });
   if (ids.otherCompany)
@@ -298,5 +304,85 @@ describe("chamados", () => {
       select: { id: true },
     });
     ids.tickets.push(...created.map((item) => item.id));
+  });
+});
+
+describe("provedor resolvido pela unidade", () => {
+  const base = () => ({
+    companyId: ids.company,
+    reasonId: ids.reason,
+    status: "OPEN" as const,
+  });
+
+  before(async () => {
+    const provider = await prisma.provider.create({ data: { name: `Provedor da unidade ${suffix}` } });
+    ids.unitProvider = provider.id;
+    const unit = await prisma.unit.create({
+      data: { companyId: ids.company, name: `Unidade com provedor ${suffix}`, type: "USINA" },
+    });
+    ids.unitWithProvider = unit.id;
+    const connectivity = await prisma.unitConnectivity.create({
+      data: { unitId: unit.id, providerId: provider.id, technology: "FIBRA", status: "ACTIVE" },
+    });
+    ids.connectivity = connectivity.id;
+  });
+
+  it("lista as unidades do cliente com o provedor da conectividade ativa", async () => {
+    const units = await service.unitsForCompany(ids.company);
+    assert.deepEqual(units.find((unit) => unit.id === ids.unitWithProvider)?.provider, { id: ids.unitProvider, name: `Provedor da unidade ${suffix}` });
+    assert.equal(units.find((unit) => unit.id === ids.unit)?.provider, null);
+  });
+
+  it("cria com o provedor da unidade sem receber providerId", async () => {
+    const ticket = await service.create({ ...base(), unitId: ids.unitWithProvider }, ids.user);
+    ids.tickets.push(ticket.id);
+    assert.equal(ticket.providerId, ids.unitProvider);
+  });
+
+  it("recusa provedor diferente do vinculado à unidade", async () => {
+    await assert.rejects(
+      service.create({ ...base(), unitId: ids.unitWithProvider, providerId: ids.provider }, ids.user),
+      (error: unknown) => error instanceof Error && "code" in error && error.code === "TICKET_PROVIDER_UNIT_MISMATCH",
+    );
+  });
+
+  it("unidade sem provedor exige o provedor informado", async () => {
+    await assert.rejects(
+      service.create({ ...base(), unitId: ids.unit }, ids.user),
+      (error: unknown) => error instanceof Error && "code" in error && error.code === "TICKET_PROVIDER_REQUIRED",
+    );
+    const manual = await service.create({ ...base(), unitId: ids.unit, providerId: ids.provider }, ids.user);
+    ids.tickets.push(manual.id);
+    assert.equal(manual.providerId, ids.provider);
+  });
+
+  it("na edição, trocar a unidade atualiza o provedor e não mantém o antigo", async () => {
+    const ticket = await service.create({ ...base(), unitId: ids.unit, providerId: ids.provider }, ids.user);
+    ids.tickets.push(ticket.id);
+    const moved = await service.update(ticket.id, { unitId: ids.unitWithProvider, providerId: ids.provider }, ids.user);
+    assert.equal(moved.providerId, ids.unitProvider, "provedor antigo enviado junto não prevalece sobre o da nova unidade");
+    await assert.rejects(
+      service.update(ticket.id, { unitId: ids.unit, providerId: ids.unitProvider }, ids.user),
+      (error: unknown) => error instanceof Error && "code" in error && error.code === "TICKET_PROVIDER_REQUIRED",
+    );
+    await assert.rejects(
+      service.update(ticket.id, { providerId: ids.provider }, ids.user),
+      (error: unknown) => error instanceof Error && "code" in error && error.code === "TICKET_PROVIDER_UNIT_MISMATCH",
+    );
+  });
+
+  it("edição sem mexer em unidade/provedor preserva o provedor histórico", async () => {
+    const ticket = await service.create({ ...base(), unitId: ids.unitWithProvider }, ids.user);
+    ids.tickets.push(ticket.id);
+    const other = await prisma.provider.create({ data: { name: `Provedor novo ${suffix}` } });
+    await prisma.unitConnectivity.update({ where: { id: ids.connectivity }, data: { providerId: other.id } });
+    try {
+      const renamed = await service.update(ticket.id, { name: `Renomeado ${suffix}`, unitId: ids.unitWithProvider, providerId: ids.unitProvider }, ids.user);
+      assert.equal(renamed.providerId, ids.unitProvider);
+    } finally {
+      await prisma.unitConnectivity.update({ where: { id: ids.connectivity }, data: { providerId: ids.unitProvider } });
+      await prisma.ticket.updateMany({ where: { providerId: other.id }, data: { providerId: ids.unitProvider } });
+      await prisma.provider.delete({ where: { id: other.id } });
+    }
   });
 });

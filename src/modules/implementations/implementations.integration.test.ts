@@ -9,6 +9,7 @@ import { ApiError } from "../../shared/http/api-error.js";
 import { ActivitiesService } from "../activities/activities.service.js";
 import { ScheduleImportService } from "../activities/schedule-import.service.js";
 import { ImplementationsService } from "./implementations.service.js";
+import { ImplementationDocumentsService } from "./implementation-documents.service.js";
 
 const suffix = `${Date.now()}`;
 const implementations = new ImplementationsService();
@@ -988,5 +989,104 @@ describe("listagem gerencial: responsável, previsões e situação do prazo", (
 
     const responsibles = await implementations.listResponsiblesInUse();
     assert.ok(responsibles.some((user) => user.id === actors.operacao!.id));
+  });
+});
+
+describe("criação com responsável inicial", () => {
+  const base = (name: string) => ({
+    name: `${name} ${suffix}`,
+    description: null,
+    templateId: ids.templateId,
+    companyId: ids.companyId,
+    unitId: ids.unitId,
+    originalExpectedCompletionAt: null,
+    commercialNotes: null,
+  });
+
+  it("cria, copia o template e atribui na mesma transação, com histórico e notificação", async () => {
+    const notificationsBefore = await prisma.notification.count({ where: { userId: actors.operacao!.id } });
+    const created = await implementations.create(
+      { ...base("Com responsável"), responsibleUserId: actors.operacao!.id },
+      actors.gestor!.id,
+    );
+    ids.implementationIds.push(created.id);
+
+    assert.equal(created.status, "WAITING_RECEIPT");
+    assert.equal(created.responsible?.id, actors.operacao!.id);
+    assert.ok(created.responsibleAssignedAt);
+    assert.equal(created.receivedAt, null);
+    assert.equal(created.stages.length, 1, "estrutura do template copiada");
+
+    const events = await prisma.implementationEvent.findMany({ where: { implementationId: created.id } });
+    const assigned = events.find((event) => event.eventType === "RESPONSIBLE_ASSIGNED");
+    assert.ok(assigned, "atribuição registrada no histórico");
+    assert.equal(assigned.actorUserId, actors.gestor!.id);
+
+    const notificationsAfter = await prisma.notification.count({ where: { userId: actors.operacao!.id } });
+    assert.equal(notificationsAfter, notificationsBefore + 1, "responsável notificado");
+  });
+
+  it("sem responsável continua criando em Aguardando responsável", async () => {
+    const created = await implementations.create(base("Sem responsável"), actors.gestor!.id);
+    ids.implementationIds.push(created.id);
+    assert.equal(created.status, "WAITING_ASSIGNMENT");
+    assert.equal(created.responsible, null);
+  });
+
+  it("responsável inelegível desfaz a criação inteira (sem implantação pela metade)", async () => {
+    const name = `${base("Inelegível").name}`;
+    await assert.rejects(
+      implementations.create({ ...base("Inelegível"), responsibleUserId: actors.executor!.id }, actors.gestor!.id),
+      (error: unknown) => error instanceof ApiError && error.code === "IMPLEMENTATION_RESPONSIBLE_NOT_ELIGIBLE",
+    );
+    assert.equal(await prisma.implementation.count({ where: { name } }), 0);
+  });
+
+  it("responsável inexistente desfaz a criação inteira", async () => {
+    const name = `${base("Inexistente").name}`;
+    await assert.rejects(
+      implementations.create(
+        { ...base("Inexistente"), responsibleUserId: "00000000-0000-4000-8000-000000000000" },
+        actors.gestor!.id,
+      ),
+      (error: unknown) => error instanceof ApiError && error.code === "IMPLEMENTATION_RESPONSIBLE_NOT_FOUND",
+    );
+    assert.equal(await prisma.implementation.count({ where: { name } }), 0);
+  });
+});
+
+describe("histórico paginado", () => {
+  it("pagina sem repetir nem perder eventos gravados no mesmo instante", async () => {
+    const created = await implementations.create(
+      {
+        name: `Histórico ${suffix}`,
+        description: null,
+        templateId: null,
+        companyId: ids.companyId,
+        unitId: null,
+        originalExpectedCompletionAt: null,
+        commercialNotes: null,
+      },
+      actors.gestor!.id,
+    );
+    ids.implementationIds.push(created.id);
+    const sameInstant = new Date("2026-01-01T12:00:00.000Z");
+    await prisma.implementationEvent.createMany({
+      data: Array.from({ length: 23 }, (_, index) => ({
+        implementationId: created.id,
+        actorName: "Teste",
+        eventType: "STAGE_CREATED",
+        description: `Evento ${index}`,
+        createdAt: sameInstant,
+      })),
+    });
+    const documents = new ImplementationDocumentsService();
+    const seen: string[] = [];
+    for (let page = 1; page <= 3; page++) {
+      const result = await documents.listEvents(created.id, page, 10);
+      seen.push(...result.items.map((item) => item.id));
+    }
+    assert.equal(seen.length, 23);
+    assert.equal(new Set(seen).size, 23, "nenhum evento repetido entre páginas");
   });
 });

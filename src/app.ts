@@ -19,6 +19,7 @@ import { implementationsRoutes } from "./modules/implementations/implementations
 import { activitiesRoutes } from "./modules/activities/activities.routes.js";
 import { notificationsRoutes } from "./modules/notifications/notifications.routes.js";
 import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
+import { operationalMapRoutes } from "./modules/operational-map/operational-map.routes.js";
 import {
   corsOptions,
   originGuard,
@@ -52,6 +53,7 @@ app.use("/api/v1/implementations", implementationsRoutes);
 app.use("/api/v1/activities", activitiesRoutes);
 app.use("/api/v1/notifications", notificationsRoutes);
 app.use("/api/v1/tickets", ticketsRoutes);
+app.use("/api/v1/operational-map", operationalMapRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
