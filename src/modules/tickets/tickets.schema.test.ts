@@ -5,6 +5,7 @@ import {
   listTicketsQuerySchema,
   ticketFiltersSchema,
   updateTicketSchema,
+  ticketUpdateSchema,
 } from "./tickets.schemas.js";
 
 it("validates list and aggregation filters without runtime refinements", () => {
@@ -73,4 +74,12 @@ it("exige provedor só quando não há unidade (o service resolve pela unidade)"
   assert.equal(createTicketSchema.safeParse(base).success, false);
   assert.equal(createTicketSchema.safeParse({ ...base, unitId: "00000000-0000-4000-8000-000000000003" }).success, true);
   assert.equal(createTicketSchema.safeParse({ ...base, providerId: "00000000-0000-4000-8000-000000000004" }).success, true);
+});
+
+it("atualização exige status ou descrição (descrição em branco não conta)", () => {
+  assert.equal(ticketUpdateSchema.safeParse({}).success, false);
+  assert.equal(ticketUpdateSchema.safeParse({ description: "   " }).success, false);
+  assert.equal(ticketUpdateSchema.safeParse({ status: "IN_PROGRESS" }).success, true);
+  assert.equal(ticketUpdateSchema.safeParse({ description: "Equipe retornará amanhã." }).success, true);
+  assert.equal(ticketUpdateSchema.safeParse({ description: "x", closedAt: new Date().toISOString() }).success, false, "data de conclusão só com Concluído");
 });

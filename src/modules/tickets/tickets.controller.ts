@@ -9,10 +9,14 @@ import {
   listTicketsQuerySchema,
   ticketFiltersSchema,
   ticketStatusSchema,
+  ticketUpdateSchema,
   updateTicketReasonSchema,
   updateTicketSchema,
 } from "./tickets.schemas.js";
 import { TicketsService } from "./tickets.service.js";
+import { AuthorizationRepository } from "../authorization/authorization.repository.js";
+
+const authorizationRepository = new AuthorizationRepository();
 
 function actorId(req: Request) {
   if (!req.user)
@@ -155,6 +159,20 @@ export class TicketsController {
       ),
       "Chamado excluído.",
     );
+  registerUpdate = async (req: Request, res: Response) => {
+    const input = ticketUpdateSchema.parse(req.body ?? {});
+    const codes = new Set(
+      await authorizationRepository.findPermissionCodesByProfileId(req.user!.accessProfileId),
+    );
+    const result = await this.service.registerUpdate(param(req.params.id, "Chamado"), input, actorId(req), codes);
+    return successResponse(
+      res,
+      result.ticket,
+      result.replayed ? "Atualização já registrada." : "Atualização registrada.",
+      result.replayed ? 200 : 201,
+    );
+  };
+
   start = async (req: Request, res: Response) =>
     successResponse(
       res,

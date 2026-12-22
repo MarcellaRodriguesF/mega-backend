@@ -7,13 +7,11 @@ import {
 } from "./tickets.rules.js";
 
 describe("ciclo de vida do chamado", () => {
-  it("permite apenas abertura → andamento → conclusão → reabertura", () => {
+  it("permite abertura → andamento → conclusão → reabertura e abertura → conclusão", () => {
     assert.doesNotThrow(() => assertTicketTransition("OPEN", "IN_PROGRESS"));
     assert.doesNotThrow(() => assertTicketTransition("IN_PROGRESS", "CLOSED"));
     assert.doesNotThrow(() => assertTicketTransition("CLOSED", "OPEN"));
-    assert.throws(() => assertTicketTransition("OPEN", "CLOSED"), {
-      code: "TICKET_STATUS_TRANSITION_INVALID",
-    });
+    assert.doesNotThrow(() => assertTicketTransition("OPEN", "CLOSED"));
     assert.throws(() => assertTicketTransition("CLOSED", "IN_PROGRESS"), {
       code: "TICKET_STATUS_TRANSITION_INVALID",
     });

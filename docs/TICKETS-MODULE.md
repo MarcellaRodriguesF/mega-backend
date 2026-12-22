@@ -26,7 +26,7 @@ Prefixo `/api/v1/tickets`, todos autenticados e sob `OCCURRENCES_ACCESS`:
 - `GET /catalog`, `GET /catalog/companies/:companyId/units`
 - `GET/POST /reasons`, `PATCH /reasons/:reasonId`
 - `GET /stats`, `GET /`, `POST /`, `GET /:id`, `PATCH /:id`
-- `POST /:id/start`, `/close`, `/reopen`; `GET /:id/events`
+- `POST /:id/updates` (registro de atualização, ver abaixo); `POST /:id/start`, `/close`, `/reopen` (mantidos, sem uso na interface); `GET /:id/events`
 - `GET /export?format=csv|xlsx`
 - `GET /import-template?format=csv|xlsx`
 - `POST /import/preview`, `POST /import` multipart com `file`, opcional `mapping` JSON; para importação parcial explícita, `importValidRowsOnly=true`.
@@ -61,8 +61,48 @@ Pendente: confirmar quais perfis reais podem criar/editar/importar/exportar; iso
   quando há unidade. A importação CSV/XLSX não foi alterada.
 - `GET /tickets/catalog/companies/:id/units` devolve também `provider`
   (`{ id, name } | null`) de cada unidade.
-- **Iniciar atendimento / Concluir chamado**: botões no cabeçalho do detalhe
+- **(Substituído pelo registro de atualizações, abaixo.)** Iniciar atendimento / Concluir chamado: botões no cabeçalho do detalhe
   (menu ⋯ só para Reabrir/Excluir). Usam as rotas existentes
   (`/start`, `/close`); o histórico já registrava `TICKET_STATUS_CHANGED` e
   `TICKET_CLOSED` com autor, data/hora e justificativa — nenhum evento novo foi
   criado. A timeline exibe "Atendimento iniciado" para Aberto → Em andamento.
+
+## Registro de atualizações operacionais (dezembro/2026)
+
+Substitui os botões Iniciar atendimento / Concluir chamado (e o Reabrir do
+menu ⋯) por uma ação única no detalhe: **Registrar atualização**.
+
+Transições (`tickets.rules.ts`): Aberto → Em andamento ou Concluído;
+Em andamento → Concluído; Concluído → Aberto (reabrir). Aberto → Concluído
+direto foi liberado a pedido do produto em 21/12/2026.
+
+- `POST /tickets/:id/updates` com `{ status?, description?, closedAt?, requestId? }`.
+  Pelo menos status ou descrição (descrição em branco não conta) → senão 422.
+  `closedAt` só com `status: CLOSED`.
+- **Com novo status** (diferente do atual): usa a mesma transição de
+  `changeStatus` (máquina de estados, `closedAt`, trava otimista, eventos
+  `TICKET_STATUS_CHANGED`/`TICKET_CLOSED`/`TICKET_REOPENED` e as notificações
+  existentes ao responsável e ao criador). A descrição fica em `reason` do
+  evento. Permissão por destino: Em andamento `TICKETS_CHANGE_STATUS`,
+  Concluído `TICKETS_CLOSE`, Aberto (reabrir) `TICKETS_REOPEN` → 403
+  `TICKET_STATUS_FORBIDDEN`; transição inválida → 409.
+- **Só descrição** (ou status igual ao atual): evento `TICKET_NOTE_ADDED`
+  ("Atualização operacional registrada."), texto em `reason`, status vigente em
+  `newValues.status` apenas como contexto. Não altera o chamado e **não gera
+  notificação**. Exige `TICKETS_UPDATE` ou `TICKETS_CHANGE_STATUS` (403
+  `TICKET_UPDATE_FORBIDDEN`). Decisão de produto a confirmar: notas são aceitas
+  também em chamados concluídos (nenhuma regra existente impede).
+- **Transação e duplicidade**: tudo numa transação com `SELECT … FOR UPDATE`
+  na linha do chamado. O frontend gera um `requestId` por abertura do
+  formulário; reenvio com o mesmo `requestId` devolve 200 sem novo evento
+  (inclusive em envios concorrentes). Data/hora é a do servidor.
+- Sem migration: `ticket_events` já comporta múltiplos registros
+  independentes. Histórico anterior intocado.
+- **Timeline**: título = status registrado ("Em andamento", "Concluído",
+  "Aberto (reaberto)") ou "Atualização operacional"; o texto do usuário é o
+  corpo do evento; mudança de status aparece como "Status: antes → depois".
+  `requestId` e `label` não são exibidos.
+- Testes: 7 de integração em `tickets.integration.test.ts` (nota, só status
+  com notificação, várias atualizações, vazio, transição/permissão,
+  idempotência concorrente, conclusão com descrição) e schema em
+  `tickets.schema.test.ts`.

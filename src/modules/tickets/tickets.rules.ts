@@ -3,7 +3,8 @@ import { ApiError } from "../../shared/http/api-error.js";
 export type TicketStatus = "OPEN" | "IN_PROGRESS" | "CLOSED";
 
 const transitions: Record<TicketStatus, TicketStatus[]> = {
-  OPEN: ["IN_PROGRESS"],
+  // Aberto pode ser concluído direto (sem passar por Em andamento).
+  OPEN: ["IN_PROGRESS", "CLOSED"],
   IN_PROGRESS: ["CLOSED"],
   CLOSED: ["OPEN"],
 };

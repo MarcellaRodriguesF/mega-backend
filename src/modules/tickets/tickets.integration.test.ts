@@ -20,6 +20,8 @@ const ids = {
   unitWithProvider: "",
   unitProvider: "",
   connectivity: "",
+  assignee: "",
+  assigneeProfile: "",
 };
 const companyName = `Ticket Cliente ${suffix}`;
 const providerName = `Ticket Provedor ${suffix}`;
@@ -64,6 +66,11 @@ before(async () => {
 after(async () => {
   if (ids.tickets.length)
     await prisma.ticket.deleteMany({ where: { id: { in: ids.tickets } } });
+  if (ids.assignee) await prisma.user.delete({ where: { id: ids.assignee } });
+  if (ids.assigneeProfile) {
+    await prisma.profilePermission.deleteMany({ where: { accessProfileId: ids.assigneeProfile } });
+    await prisma.accessProfile.delete({ where: { id: ids.assigneeProfile } });
+  }
   if (ids.user) await prisma.user.delete({ where: { id: ids.user } });
   if (ids.profile)
     await prisma.accessProfile.delete({ where: { id: ids.profile } });
@@ -384,5 +391,123 @@ describe("provedor resolvido pela unidade", () => {
       await prisma.ticket.updateMany({ where: { providerId: other.id }, data: { providerId: ids.unitProvider } });
       await prisma.provider.delete({ where: { id: other.id } });
     }
+  });
+});
+
+describe("registro de atualizações do chamado", () => {
+  const ALL = new Set(["TICKETS_UPDATE", "TICKETS_CHANGE_STATUS", "TICKETS_CLOSE", "TICKETS_REOPEN"]);
+  let ticketId = "";
+  const events = () => prisma.ticketEvent.findMany({ where: { ticketId }, orderBy: [{ createdAt: "asc" }, { id: "asc" }] });
+  const notificationsOfAssignee = () => prisma.notification.count({ where: { userId: ids.assignee, entityId: ticketId } });
+  const code = (expected: string) => (error: unknown) => error instanceof Error && "code" in error && error.code === expected;
+
+  before(async () => {
+    // O dispatcher só notifica quem acessa o módulo de chamados (Entrega 5).
+    const profile = await prisma.accessProfile.create({ data: { name: `Ticket Assignee ${suffix}` } });
+    ids.assigneeProfile = profile.id;
+    const access = await prisma.permission.upsert({
+      where: { code: "OCCURRENCES_ACCESS" },
+      update: {},
+      create: { code: "OCCURRENCES_ACCESS", name: "OCCURRENCES_ACCESS", module: "OCCURRENCES" },
+    });
+    await prisma.profilePermission.create({ data: { accessProfileId: profile.id, permissionId: access.id } });
+    const assignee = await prisma.user.create({
+      data: { email: `ticket-assignee-${suffix}@mega.local`, passwordHash: "test", accessProfileId: profile.id, name: "Responsável" },
+    });
+    ids.assignee = assignee.id;
+    const ticket = await service.create(
+      { companyId: ids.company, providerId: ids.provider, reasonId: ids.reason, assignedToId: assignee.id, status: "OPEN" },
+      ids.user,
+    );
+    ticketId = ticket.id;
+    ids.tickets.push(ticket.id);
+  });
+
+  it("só descrição: registra evento próprio, mantém o status e não notifica", async () => {
+    const before = await notificationsOfAssignee();
+    const result = await service.registerUpdate(ticketId, { description: "Equipe se deslocando." }, ids.user, ALL);
+    assert.equal(result.ticket.status, "OPEN");
+    const last = (await events()).at(-1)!;
+    assert.equal(last.eventType, "TICKET_NOTE_ADDED");
+    assert.equal(last.reason, "Equipe se deslocando.");
+    assert.equal(last.actorUserId, ids.user);
+    assert.ok(last.createdAt instanceof Date);
+    assert.equal(await notificationsOfAssignee(), before, "nota não gera notificação");
+  });
+
+  it("só status: Aberto -> Em andamento pela transição existente, com notificação", async () => {
+    const before = await notificationsOfAssignee();
+    const result = await service.registerUpdate(ticketId, { status: "IN_PROGRESS" }, ids.user, ALL);
+    assert.equal(result.ticket.status, "IN_PROGRESS");
+    const last = (await events()).at(-1)!;
+    assert.equal(last.eventType, "TICKET_STATUS_CHANGED");
+    assert.equal(last.reason, null);
+    assert.equal(await notificationsOfAssignee(), before + 1, "uma notificação de status para o responsável");
+  });
+
+  it("várias atualizações no mesmo status preservam o status e os registros anteriores", async () => {
+    const countBefore = (await events()).length;
+    await service.registerUpdate(ticketId, { description: "Rompimento identificado." }, ids.user, ALL);
+    await service.registerUpdate(ticketId, { status: "IN_PROGRESS", description: "Equipe volta amanhã." }, ids.user, ALL);
+    const all = await events();
+    assert.equal(all.length, countBefore + 2);
+    assert.deepEqual(all.slice(-2).map((event) => event.eventType), ["TICKET_NOTE_ADDED", "TICKET_NOTE_ADDED"], "status igual + descrição é nota, sem transição inventada");
+    assert.equal((await service.findById(ticketId)).status, "IN_PROGRESS");
+    assert.equal(all[0]?.eventType, "TICKET_CREATED", "histórico anterior preservado");
+  });
+
+  it("vazio ou status igual sem descrição é recusado", async () => {
+    await assert.rejects(service.registerUpdate(ticketId, { status: "IN_PROGRESS" }, ids.user, ALL), code("TICKET_UPDATE_EMPTY"));
+  });
+
+  it("transição não permitida e falta de permissão são recusadas sem gravar", async () => {
+    const countBefore = (await events()).length;
+    await assert.rejects(service.registerUpdate(ticketId, { status: "OPEN" }, ids.user, ALL), code("TICKET_STATUS_TRANSITION_INVALID"));
+    await assert.rejects(
+      service.registerUpdate(ticketId, { status: "CLOSED", description: "x" }, ids.user, new Set(["TICKETS_CHANGE_STATUS"])),
+      code("TICKET_STATUS_FORBIDDEN"),
+    );
+    await assert.rejects(service.registerUpdate(ticketId, { description: "x" }, ids.user, new Set(["TICKETS_REOPEN"])), code("TICKET_UPDATE_FORBIDDEN"));
+    assert.equal((await events()).length, countBefore);
+    assert.equal((await service.findById(ticketId)).status, "IN_PROGRESS");
+  });
+
+  it("envio repetido com o mesmo requestId grava uma vez só (inclusive concorrente)", async () => {
+    const countBefore = (await events()).length;
+    const requestId = "11111111-1111-4111-8111-111111111111";
+    const results = await Promise.all([
+      service.registerUpdate(ticketId, { description: "Envio duplicado.", requestId }, ids.user, ALL),
+      service.registerUpdate(ticketId, { description: "Envio duplicado.", requestId }, ids.user, ALL),
+    ]);
+    assert.equal((await events()).length, countBefore + 1);
+    assert.equal(results.filter((result) => result.replayed).length, 1);
+  });
+
+  it("concluir com descrição grava a conclusão e a descrição no mesmo evento", async () => {
+    const result = await service.registerUpdate(ticketId, { status: "CLOSED", description: "Conexão normalizada." }, ids.user, ALL);
+    assert.equal(result.ticket.status, "CLOSED");
+    assert.ok(result.ticket.closedAt);
+    const last = (await events()).at(-1)!;
+    assert.equal(last.eventType, "TICKET_CLOSED");
+    assert.equal(last.reason, "Conexão normalizada.");
+  });
+
+  it("aberto pode ser concluído direto, sem passar por em andamento", async () => {
+    const direct = await service.create(
+      { companyId: ids.company, providerId: ids.provider, reasonId: ids.reason, status: "OPEN" },
+      ids.user,
+    );
+    ids.tickets.push(direct.id);
+    await assert.rejects(
+      service.registerUpdate(direct.id, { status: "CLOSED" }, ids.user, new Set(["TICKETS_CHANGE_STATUS"])),
+      code("TICKET_STATUS_FORBIDDEN"),
+      "concluir continua exigindo TICKETS_CLOSE",
+    );
+    const result = await service.registerUpdate(direct.id, { status: "CLOSED", description: "Resolvido remotamente." }, ids.user, ALL);
+    assert.equal(result.ticket.status, "CLOSED");
+    assert.ok(result.ticket.closedAt);
+    const last = await prisma.ticketEvent.findFirst({ where: { ticketId: direct.id }, orderBy: [{ createdAt: "desc" }, { id: "desc" }] });
+    assert.equal(last?.eventType, "TICKET_CLOSED");
+    assert.deepEqual([(last?.previousValues as { status?: string })?.status, (last?.newValues as { status?: string })?.status], ["OPEN", "CLOSED"]);
   });
 });

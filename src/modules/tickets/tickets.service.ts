@@ -6,6 +6,7 @@ import { prisma } from "../../database/prisma.js";
 import { dispatchNotifications } from "../notifications/notification-dispatcher.js";
 import { ticketNotifications } from "../notifications/notification-messages.js";
 import { ApiError } from "../../shared/http/api-error.js";
+import { PERMISSIONS } from "../authorization/authorization.permissions.js";
 import {
   assertTicketTransition,
   formatTicketDuration,
@@ -13,6 +14,7 @@ import {
   type TicketStatus,
 } from "./tickets.rules.js";
 import type {
+  TicketUpdateInput,
   CreateTicketInput,
   CreateTicketReasonInput,
   ImportMapping,
@@ -725,76 +727,172 @@ export class TicketsService {
         actorId,
         "Usuário autenticado não encontrado.",
       );
-      assertTicketTransition(current.status as TicketStatus, input.status);
-      const closedAt =
-        input.status === "CLOSED"
-          ? input.closedAt
-            ? new Date(input.closedAt)
-            : new Date()
-          : null;
-      if (closedAt && closedAt < current.openedAt) {
-        throw new ApiError(
-          "A conclusão não pode anteceder a abertura.",
-          422,
-          "TICKET_DATES_INVALID",
-        );
-      }
-      const changed = await tx.ticket.updateMany({
-        where: { id, status: current.status, deletedAt: null },
-        data: { status: input.status, closedAt },
-      });
-      if (changed.count !== 1) {
-        throw new ApiError(
-          "O status do chamado foi alterado por outra operação. Atualize os dados e tente novamente.",
-          409,
-          "TICKET_STATUS_CONFLICT",
-        );
-      }
-      const updated = await tx.ticket.findFirst({
+      return withDuration(await this.applyStatusChange(tx, current, actor, input));
+    });
+  }
+
+  /**
+   * Registro de atualização operacional (status e/ou descrição).
+   * - Com novo status: mesma transição de /start, /close e /reopen (regra,
+   *   permissão da transição, evento e notificações de status); a descrição
+   *   fica no próprio evento da transição — um registro por atualização.
+   * - Só descrição (ou status igual ao atual + descrição): evento
+   *   TICKET_NOTE_ADDED, sem alterar status e sem notificações.
+   * Idempotente por `requestId`: com a linha do chamado travada, um envio
+   * repetido devolve o estado atual sem gravar de novo.
+   */
+  async registerUpdate(id: string, input: TicketUpdateInput, actorId: string, permissionCodes: ReadonlySet<string>) {
+    return prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM tickets WHERE id = ${id}::uuid FOR UPDATE`;
+      const current = await tx.ticket.findFirst({
         where: { id, deletedAt: null },
         include: ticketInclude,
       });
-      if (!updated) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
-      const eventType =
-        input.status === "CLOSED"
-          ? "TICKET_CLOSED"
-          : current.status === "CLOSED"
-            ? "TICKET_REOPENED"
-            : "TICKET_STATUS_CHANGED";
-      const label =
-        input.status === "OPEN"
-          ? "Aberto"
-          : input.status === "IN_PROGRESS"
-            ? "Em andamento"
-            : "Concluído";
+      if (!current) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
+      if (input.requestId) {
+        const replay = await tx.ticketEvent.findFirst({
+          where: { ticketId: id, newValues: { path: ["requestId"], equals: input.requestId } },
+          select: { id: true },
+        });
+        if (replay) return { ticket: withDuration(current), replayed: true };
+      }
+      const actor = await this.requireActiveUser(tx, actorId, "Usuário autenticado não encontrado.");
+      const description = input.description ?? null;
+      const statusChange = Boolean(input.status && input.status !== current.status);
+      const tracking: Record<string, string> = input.requestId ? { requestId: input.requestId } : {};
+
+      if (statusChange) {
+        const required =
+          input.status === "IN_PROGRESS"
+            ? PERMISSIONS.TICKETS_CHANGE_STATUS
+            : input.status === "CLOSED"
+              ? PERMISSIONS.TICKETS_CLOSE
+              : PERMISSIONS.TICKETS_REOPEN;
+        if (!permissionCodes.has(required)) {
+          throw new ApiError("Você não tem permissão para esta mudança de status.", 403, "TICKET_STATUS_FORBIDDEN");
+        }
+        const updated = await this.applyStatusChange(
+          tx,
+          current,
+          actor,
+          { status: input.status!, reason: description, closedAt: input.closedAt },
+          tracking,
+        );
+        return { ticket: withDuration(updated), replayed: false };
+      }
+
+      if (!description) {
+        throw new ApiError(
+          "O chamado já está neste status. Informe uma descrição ou outro status.",
+          422,
+          "TICKET_UPDATE_EMPTY",
+        );
+      }
+      if (input.closedAt) {
+        throw new ApiError("A data de conclusão só vale para a conclusão do chamado.", 422, "TICKET_DATES_INVALID");
+      }
+      // Quem trabalha o chamado (edita ou muda status) registra o andamento.
+      if (!permissionCodes.has(PERMISSIONS.TICKETS_UPDATE) && !permissionCodes.has(PERMISSIONS.TICKETS_CHANGE_STATUS)) {
+        throw new ApiError("Você não tem permissão para registrar atualizações neste chamado.", 403, "TICKET_UPDATE_FORBIDDEN");
+      }
       await this.logEvent(tx, {
         ticketId: id,
-        actorId,
+        actorId: actor.id,
         actorName: actorDisplay(actor),
-        eventType,
-        description: `Status alterado de ${current.status} para ${input.status}.`,
-        previousValues: {
-          status: current.status,
-          closedAt: dateIso(current.closedAt),
-        },
-        newValues: {
-          status: updated.status,
-          closedAt: dateIso(updated.closedAt),
-          label,
-        },
-        reason: input.reason ?? null,
+        eventType: "TICKET_NOTE_ADDED",
+        description: "Atualização operacional registrada.",
+        newValues: { status: current.status, ...tracking },
+        reason: description,
       });
-      // Responsável e quem abriu o chamado (exceto quem mudou o status).
-      await dispatchNotifications(
-        tx,
-        [
-          ticketNotifications.statusChanged(updated.assignedToId, updated, current.status, updated.status),
-          ticketNotifications.statusChanged(updated.createdById, updated, current.status, updated.status),
-        ],
-        actorId,
-      );
-      return withDuration(updated);
+      return { ticket: withDuration(current), replayed: false };
     });
+  }
+
+  /**
+   * Transição de status dentro de uma transação: regra de transição, datas,
+   * concorrência (updateMany condicionado ao status lido), evento e
+   * notificações de status. Usada por /start, /close, /reopen e pelo registro
+   * de atualização — um único caminho para a mesma regra.
+   */
+  private async applyStatusChange(
+    tx: Prisma.TransactionClient,
+    current: NonNullable<Awaited<ReturnType<typeof prisma.ticket.findFirst<{ include: typeof ticketInclude }>>>>,
+    actor: { id: string; name: string | null; email: string },
+    input: TicketStatusInput,
+    extraNewValues: Record<string, string> = {},
+  ) {
+    const id = current.id;
+    const actorId = actor.id;
+    assertTicketTransition(current.status as TicketStatus, input.status);
+    const closedAt =
+      input.status === "CLOSED"
+        ? input.closedAt
+          ? new Date(input.closedAt)
+          : new Date()
+        : null;
+    if (closedAt && closedAt < current.openedAt) {
+      throw new ApiError(
+        "A conclusão não pode anteceder a abertura.",
+        422,
+        "TICKET_DATES_INVALID",
+      );
+    }
+    const changed = await tx.ticket.updateMany({
+      where: { id, status: current.status, deletedAt: null },
+      data: { status: input.status, closedAt },
+    });
+    if (changed.count !== 1) {
+      throw new ApiError(
+        "O status do chamado foi alterado por outra operação. Atualize os dados e tente novamente.",
+        409,
+        "TICKET_STATUS_CONFLICT",
+      );
+    }
+    const updated = await tx.ticket.findFirst({
+      where: { id, deletedAt: null },
+      include: ticketInclude,
+    });
+    if (!updated) notFound("Chamado não encontrado.", "TICKET_NOT_FOUND");
+    const eventType =
+      input.status === "CLOSED"
+        ? "TICKET_CLOSED"
+        : current.status === "CLOSED"
+          ? "TICKET_REOPENED"
+          : "TICKET_STATUS_CHANGED";
+    const label =
+      input.status === "OPEN"
+        ? "Aberto"
+        : input.status === "IN_PROGRESS"
+          ? "Em andamento"
+          : "Concluído";
+    await this.logEvent(tx, {
+      ticketId: id,
+      actorId,
+      actorName: actorDisplay(actor),
+      eventType,
+      description: `Status alterado de ${current.status} para ${input.status}.`,
+      previousValues: {
+        status: current.status,
+        closedAt: dateIso(current.closedAt),
+      },
+      newValues: {
+        status: updated.status,
+        closedAt: dateIso(updated.closedAt),
+        label,
+        ...extraNewValues,
+      },
+      reason: input.reason ?? null,
+    });
+    // Responsável e quem abriu o chamado (exceto quem mudou o status).
+    await dispatchNotifications(
+      tx,
+      [
+        ticketNotifications.statusChanged(updated.assignedToId, updated, current.status, updated.status),
+        ticketNotifications.statusChanged(updated.createdById, updated, current.status, updated.status),
+      ],
+      actorId,
+    );
+    return updated;
   }
 
   async softDelete(id: string, actorId: string) {

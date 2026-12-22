@@ -265,7 +265,50 @@ export const importOptionsSchema = z.object({
 
 export type CreateTicketInput = z.input<typeof createTicketSchema>;
 export type UpdateTicketInput = z.infer<typeof updateTicketSchema>;
+/**
+ * Registro de atualização do chamado: status e/ou descrição (ao menos um).
+ * `requestId` (gerado pelo cliente) torna o envio idempotente: repetir o
+ * mesmo envio não cria um segundo registro.
+ */
+export const ticketUpdateSchema = z
+  .object({
+    status: z.enum(ticketStatuses).optional(),
+    description: z
+      .string()
+      .trim()
+      .max(5000, "A descrição aceita até 5000 caracteres.")
+      .optional()
+      .transform((value) => value || undefined),
+    closedAt: isoDateTime.optional(),
+    requestId: z.string().uuid("Identificador de envio inválido.").optional(),
+  })
+  .superRefine((value, context) => {
+    if (!value.status && !value.description) {
+      context.addIssue({
+        code: "custom",
+        path: ["description"],
+        message: "Informe um novo status ou uma descrição da atualização.",
+      });
+    }
+    if (value.closedAt && value.status !== "CLOSED") {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A data de conclusão só vale para a conclusão do chamado.",
+      });
+    }
+    if (value.closedAt && new Date(value.closedAt) > new Date()) {
+      context.addIssue({
+        code: "custom",
+        path: ["closedAt"],
+        message: "A conclusão não pode estar no futuro.",
+      });
+    }
+  });
+
 export type TicketStatusInput = z.infer<typeof ticketStatusSchema>;
+/** Saída validada; `description` vazia já chega como ausente. */
+export type TicketUpdateInput = Partial<z.infer<typeof ticketUpdateSchema>>;
 export type CreateTicketReasonInput = z.infer<typeof createTicketReasonSchema>;
 export type UpdateTicketReasonInput = z.infer<typeof updateTicketReasonSchema>;
 export type ListTicketsQuery = z.infer<typeof listTicketsQuerySchema>;

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { authMiddleware } from "../../middlewares/auth.middleware.js";
 import {
+  authorizeAnyPermission,
   authorizeTicketCloseDate,
   authorizePermission,
   authorizeTicketCreateStatus,
@@ -74,6 +75,18 @@ routes.get(
   "/:id/events",
   authorizePermission(PERMISSIONS.TICKETS_HISTORY),
   (req, res, next) => controller.events(req, res).catch(next),
+);
+// Registro de atualização (status e/ou descrição). A rota exige ao menos uma
+// permissão operacional do chamado; o service confere a da transição pedida.
+routes.post(
+  "/:id/updates",
+  authorizeAnyPermission([
+    PERMISSIONS.TICKETS_UPDATE,
+    PERMISSIONS.TICKETS_CHANGE_STATUS,
+    PERMISSIONS.TICKETS_CLOSE,
+    PERMISSIONS.TICKETS_REOPEN,
+  ]),
+  (req, res, next) => controller.registerUpdate(req, res).catch(next),
 );
 routes.post(
   "/:id/start",
