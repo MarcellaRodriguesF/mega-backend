@@ -115,3 +115,26 @@ export const ConnectivityFieldTarget = {
 } as const
 
 export type ConnectivityFieldTarget = (typeof ConnectivityFieldTarget)[keyof typeof ConnectivityFieldTarget]
+
+
+export const DailyReportStatus = {
+  DRAFT: 'DRAFT',
+  IN_PROGRESS: 'IN_PROGRESS',
+  IN_REVIEW: 'IN_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  RECTIFIED: 'RECTIFIED'
+} as const
+
+export type DailyReportStatus = (typeof DailyReportStatus)[keyof typeof DailyReportStatus]
+
+
+export const DailyReportActivityStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  SUSPENDED: 'SUSPENDED',
+  NOT_EXECUTED: 'NOT_EXECUTED'
+} as const
+
+export type DailyReportActivityStatus = (typeof DailyReportActivityStatus)[keyof typeof DailyReportActivityStatus]

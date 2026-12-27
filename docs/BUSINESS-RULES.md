@@ -239,3 +239,23 @@ Classificação usada nesta entrega:
   - implantação com previsão vencida: para quem e se repete;
   - aguardando recebimento: depois de quantos dias e para quem;
   - quando parar de avisar, além do fim da condição (conclusão, cancelamento ou nova data).
+
+### Diário de Obra (26/12/2026)
+
+Regras completas e status em `docs/DAILY-REPORTS-MODULE.md`.
+
+**Definidas pela solicitação do módulo**
+- Diário vinculado a uma obra (implantação), com número sequencial por obra, sem duplicidade.
+- Fluxo: rascunho → em preenchimento → em análise → aprovado ou reprovado; aprovado só muda por retificação, com justificativa e histórico. Reprovação exige justificativa.
+- O diário não altera o planejamento nem o status das atividades planejadas.
+- Evolução calculada pelas quantidades quando houver base; ajuste manual só com permissão específica.
+- Abertura e preenchimento só com a obra recebida e não encerrada (mesma regra da execução).
+
+**🟡 EM VALIDAÇÃO**
+- Um diário por obra por dia; bloqueio de data futura.
+- Requisitos para envio (clima manhã/tarde e ao menos uma atividade).
+- Evolução por lançamento ou acumulada entre dias.
+- Segregação entre autor e aprovador.
+- Distribuição das permissões do módulo entre os perfis.
+- Assinatura digital (hoje: campos para assinatura física no PDF).
+- Isolamento por empresa (hoje: por obra).

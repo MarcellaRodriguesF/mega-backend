@@ -204,6 +204,7 @@ export type ProviderWhereInput = {
   initialImplementations?: Prisma.ImplementationListRelationFilter
   initialActivities?: Prisma.ActivityListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
+  dailyReportLabor?: Prisma.DailyReportLaborListRelationFilter
 }
 
 export type ProviderOrderByWithRelationInput = {
@@ -220,6 +221,7 @@ export type ProviderOrderByWithRelationInput = {
   initialImplementations?: Prisma.ImplementationOrderByRelationAggregateInput
   initialActivities?: Prisma.ActivityOrderByRelationAggregateInput
   tickets?: Prisma.TicketOrderByRelationAggregateInput
+  dailyReportLabor?: Prisma.DailyReportLaborOrderByRelationAggregateInput
 }
 
 export type ProviderWhereUniqueInput = Prisma.AtLeast<{
@@ -239,6 +241,7 @@ export type ProviderWhereUniqueInput = Prisma.AtLeast<{
   initialImplementations?: Prisma.ImplementationListRelationFilter
   initialActivities?: Prisma.ActivityListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
+  dailyReportLabor?: Prisma.DailyReportLaborListRelationFilter
 }, "id">
 
 export type ProviderOrderByWithAggregationInput = {
@@ -281,6 +284,7 @@ export type ProviderCreateInput = {
   initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateInput = {
@@ -297,6 +301,7 @@ export type ProviderUncheckedCreateInput = {
   initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUpdateInput = {
@@ -313,6 +318,7 @@ export type ProviderUpdateInput = {
   initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateInput = {
@@ -329,6 +335,7 @@ export type ProviderUncheckedUpdateInput = {
   initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderCreateManyInput = {
@@ -493,6 +500,22 @@ export type ProviderUpdateOneWithoutInitialActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProviderUpdateToOneWithWhereWithoutInitialActivitiesInput, Prisma.ProviderUpdateWithoutInitialActivitiesInput>, Prisma.ProviderUncheckedUpdateWithoutInitialActivitiesInput>
 }
 
+export type ProviderCreateNestedOneWithoutDailyReportLaborInput = {
+  create?: Prisma.XOR<Prisma.ProviderCreateWithoutDailyReportLaborInput, Prisma.ProviderUncheckedCreateWithoutDailyReportLaborInput>
+  connectOrCreate?: Prisma.ProviderCreateOrConnectWithoutDailyReportLaborInput
+  connect?: Prisma.ProviderWhereUniqueInput
+}
+
+export type ProviderUpdateOneWithoutDailyReportLaborNestedInput = {
+  create?: Prisma.XOR<Prisma.ProviderCreateWithoutDailyReportLaborInput, Prisma.ProviderUncheckedCreateWithoutDailyReportLaborInput>
+  connectOrCreate?: Prisma.ProviderCreateOrConnectWithoutDailyReportLaborInput
+  upsert?: Prisma.ProviderUpsertWithoutDailyReportLaborInput
+  disconnect?: Prisma.ProviderWhereInput | boolean
+  delete?: Prisma.ProviderWhereInput | boolean
+  connect?: Prisma.ProviderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProviderUpdateToOneWithWhereWithoutDailyReportLaborInput, Prisma.ProviderUpdateWithoutDailyReportLaborInput>, Prisma.ProviderUncheckedUpdateWithoutDailyReportLaborInput>
+}
+
 export type ProviderCreateWithoutContactsInput = {
   id?: string
   name: string
@@ -506,6 +529,7 @@ export type ProviderCreateWithoutContactsInput = {
   initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateWithoutContactsInput = {
@@ -521,6 +545,7 @@ export type ProviderUncheckedCreateWithoutContactsInput = {
   initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderCreateOrConnectWithoutContactsInput = {
@@ -552,6 +577,7 @@ export type ProviderUpdateWithoutContactsInput = {
   initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutContactsInput = {
@@ -567,6 +593,7 @@ export type ProviderUncheckedUpdateWithoutContactsInput = {
   initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderCreateWithoutDocumentsInput = {
@@ -582,6 +609,7 @@ export type ProviderCreateWithoutDocumentsInput = {
   initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateWithoutDocumentsInput = {
@@ -597,6 +625,7 @@ export type ProviderUncheckedCreateWithoutDocumentsInput = {
   initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderCreateOrConnectWithoutDocumentsInput = {
@@ -628,6 +657,7 @@ export type ProviderUpdateWithoutDocumentsInput = {
   initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutDocumentsInput = {
@@ -643,6 +673,7 @@ export type ProviderUncheckedUpdateWithoutDocumentsInput = {
   initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderCreateWithoutConnectivitiesInput = {
@@ -658,6 +689,7 @@ export type ProviderCreateWithoutConnectivitiesInput = {
   initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateWithoutConnectivitiesInput = {
@@ -673,6 +705,7 @@ export type ProviderUncheckedCreateWithoutConnectivitiesInput = {
   initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderCreateOrConnectWithoutConnectivitiesInput = {
@@ -704,6 +737,7 @@ export type ProviderUpdateWithoutConnectivitiesInput = {
   initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutConnectivitiesInput = {
@@ -719,6 +753,7 @@ export type ProviderUncheckedUpdateWithoutConnectivitiesInput = {
   initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderCreateWithoutInitialImplementationsInput = {
@@ -734,6 +769,7 @@ export type ProviderCreateWithoutInitialImplementationsInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutProviderInput
   initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateWithoutInitialImplementationsInput = {
@@ -749,6 +785,7 @@ export type ProviderUncheckedCreateWithoutInitialImplementationsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutProviderInput
   initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderCreateOrConnectWithoutInitialImplementationsInput = {
@@ -780,6 +817,7 @@ export type ProviderUpdateWithoutInitialImplementationsInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutProviderNestedInput
   initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutInitialImplementationsInput = {
@@ -795,6 +833,7 @@ export type ProviderUncheckedUpdateWithoutInitialImplementationsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutProviderNestedInput
   initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderCreateWithoutTicketsInput = {
@@ -810,6 +849,7 @@ export type ProviderCreateWithoutTicketsInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutProviderInput
   initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateWithoutTicketsInput = {
@@ -825,6 +865,7 @@ export type ProviderUncheckedCreateWithoutTicketsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutProviderInput
   initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
   initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderCreateOrConnectWithoutTicketsInput = {
@@ -856,6 +897,7 @@ export type ProviderUpdateWithoutTicketsInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutProviderNestedInput
   initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutTicketsInput = {
@@ -871,6 +913,7 @@ export type ProviderUncheckedUpdateWithoutTicketsInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutProviderNestedInput
   initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
   initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderCreateWithoutInitialActivitiesInput = {
@@ -886,6 +929,7 @@ export type ProviderCreateWithoutInitialActivitiesInput = {
   connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutProviderInput
   initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderUncheckedCreateWithoutInitialActivitiesInput = {
@@ -901,6 +945,7 @@ export type ProviderUncheckedCreateWithoutInitialActivitiesInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutProviderInput
   initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutProviderInput
 }
 
 export type ProviderCreateOrConnectWithoutInitialActivitiesInput = {
@@ -932,6 +977,7 @@ export type ProviderUpdateWithoutInitialActivitiesInput = {
   connectivities?: Prisma.UnitConnectivityUpdateManyWithoutProviderNestedInput
   initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutProviderNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutInitialActivitiesInput = {
@@ -947,6 +993,87 @@ export type ProviderUncheckedUpdateWithoutInitialActivitiesInput = {
   connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutProviderNestedInput
   initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutProviderNestedInput
+}
+
+export type ProviderCreateWithoutDailyReportLaborInput = {
+  id?: string
+  name: string
+  phone?: string | null
+  status?: string
+  observations?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contacts?: Prisma.ProviderContactCreateNestedManyWithoutProviderInput
+  documents?: Prisma.ProviderDocumentCreateNestedManyWithoutProviderInput
+  connectivities?: Prisma.UnitConnectivityCreateNestedManyWithoutProviderInput
+  initialImplementations?: Prisma.ImplementationCreateNestedManyWithoutInitialProviderInput
+  initialActivities?: Prisma.ActivityCreateNestedManyWithoutInitialProviderInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutProviderInput
+}
+
+export type ProviderUncheckedCreateWithoutDailyReportLaborInput = {
+  id?: string
+  name: string
+  phone?: string | null
+  status?: string
+  observations?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contacts?: Prisma.ProviderContactUncheckedCreateNestedManyWithoutProviderInput
+  documents?: Prisma.ProviderDocumentUncheckedCreateNestedManyWithoutProviderInput
+  connectivities?: Prisma.UnitConnectivityUncheckedCreateNestedManyWithoutProviderInput
+  initialImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutInitialProviderInput
+  initialActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutInitialProviderInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutProviderInput
+}
+
+export type ProviderCreateOrConnectWithoutDailyReportLaborInput = {
+  where: Prisma.ProviderWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProviderCreateWithoutDailyReportLaborInput, Prisma.ProviderUncheckedCreateWithoutDailyReportLaborInput>
+}
+
+export type ProviderUpsertWithoutDailyReportLaborInput = {
+  update: Prisma.XOR<Prisma.ProviderUpdateWithoutDailyReportLaborInput, Prisma.ProviderUncheckedUpdateWithoutDailyReportLaborInput>
+  create: Prisma.XOR<Prisma.ProviderCreateWithoutDailyReportLaborInput, Prisma.ProviderUncheckedCreateWithoutDailyReportLaborInput>
+  where?: Prisma.ProviderWhereInput
+}
+
+export type ProviderUpdateToOneWithWhereWithoutDailyReportLaborInput = {
+  where?: Prisma.ProviderWhereInput
+  data: Prisma.XOR<Prisma.ProviderUpdateWithoutDailyReportLaborInput, Prisma.ProviderUncheckedUpdateWithoutDailyReportLaborInput>
+}
+
+export type ProviderUpdateWithoutDailyReportLaborInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contacts?: Prisma.ProviderContactUpdateManyWithoutProviderNestedInput
+  documents?: Prisma.ProviderDocumentUpdateManyWithoutProviderNestedInput
+  connectivities?: Prisma.UnitConnectivityUpdateManyWithoutProviderNestedInput
+  initialImplementations?: Prisma.ImplementationUpdateManyWithoutInitialProviderNestedInput
+  initialActivities?: Prisma.ActivityUpdateManyWithoutInitialProviderNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutProviderNestedInput
+}
+
+export type ProviderUncheckedUpdateWithoutDailyReportLaborInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contacts?: Prisma.ProviderContactUncheckedUpdateManyWithoutProviderNestedInput
+  documents?: Prisma.ProviderDocumentUncheckedUpdateManyWithoutProviderNestedInput
+  connectivities?: Prisma.UnitConnectivityUncheckedUpdateManyWithoutProviderNestedInput
+  initialImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutInitialProviderNestedInput
+  initialActivities?: Prisma.ActivityUncheckedUpdateManyWithoutInitialProviderNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutProviderNestedInput
 }
 
 
@@ -961,6 +1088,7 @@ export type ProviderCountOutputType = {
   initialImplementations: number
   initialActivities: number
   tickets: number
+  dailyReportLabor: number
 }
 
 export type ProviderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -970,6 +1098,7 @@ export type ProviderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   initialImplementations?: boolean | ProviderCountOutputTypeCountInitialImplementationsArgs
   initialActivities?: boolean | ProviderCountOutputTypeCountInitialActivitiesArgs
   tickets?: boolean | ProviderCountOutputTypeCountTicketsArgs
+  dailyReportLabor?: boolean | ProviderCountOutputTypeCountDailyReportLaborArgs
 }
 
 /**
@@ -1024,6 +1153,13 @@ export type ProviderCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Type
   where?: Prisma.TicketWhereInput
 }
 
+/**
+ * ProviderCountOutputType without action
+ */
+export type ProviderCountOutputTypeCountDailyReportLaborArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportLaborWhereInput
+}
+
 
 export type ProviderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1039,6 +1175,7 @@ export type ProviderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   initialImplementations?: boolean | Prisma.Provider$initialImplementationsArgs<ExtArgs>
   initialActivities?: boolean | Prisma.Provider$initialActivitiesArgs<ExtArgs>
   tickets?: boolean | Prisma.Provider$ticketsArgs<ExtArgs>
+  dailyReportLabor?: boolean | Prisma.Provider$dailyReportLaborArgs<ExtArgs>
   _count?: boolean | Prisma.ProviderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["provider"]>
 
@@ -1080,6 +1217,7 @@ export type ProviderInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   initialImplementations?: boolean | Prisma.Provider$initialImplementationsArgs<ExtArgs>
   initialActivities?: boolean | Prisma.Provider$initialActivitiesArgs<ExtArgs>
   tickets?: boolean | Prisma.Provider$ticketsArgs<ExtArgs>
+  dailyReportLabor?: boolean | Prisma.Provider$dailyReportLaborArgs<ExtArgs>
   _count?: boolean | Prisma.ProviderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProviderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1094,6 +1232,7 @@ export type $ProviderPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     initialImplementations: Prisma.$ImplementationPayload<ExtArgs>[]
     initialActivities: Prisma.$ActivityPayload<ExtArgs>[]
     tickets: Prisma.$TicketPayload<ExtArgs>[]
+    dailyReportLabor: Prisma.$DailyReportLaborPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1503,6 +1642,7 @@ export interface Prisma__ProviderClient<T, Null = never, ExtArgs extends runtime
   initialImplementations<T extends Prisma.Provider$initialImplementationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Provider$initialImplementationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   initialActivities<T extends Prisma.Provider$initialActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Provider$initialActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tickets<T extends Prisma.Provider$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Provider$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailyReportLabor<T extends Prisma.Provider$dailyReportLaborArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Provider$dailyReportLaborArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportLaborPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2073,6 +2213,30 @@ export type Provider$ticketsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
+}
+
+/**
+ * Provider.dailyReportLabor
+ */
+export type Provider$dailyReportLaborArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReportLabor
+   */
+  select?: Prisma.DailyReportLaborSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReportLabor
+   */
+  omit?: Prisma.DailyReportLaborOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportLaborInclude<ExtArgs> | null
+  where?: Prisma.DailyReportLaborWhereInput
+  orderBy?: Prisma.DailyReportLaborOrderByWithRelationInput | Prisma.DailyReportLaborOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportLaborWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportLaborScalarFieldEnum | Prisma.DailyReportLaborScalarFieldEnum[]
 }
 
 /**

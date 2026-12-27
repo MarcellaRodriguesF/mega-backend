@@ -33,6 +33,10 @@ model User {
   deletedTickets                  Ticket[]                 @relation("TicketDeleter")
   ticketEvents                    TicketEvent[]
   authSessions                    AuthSession[]
+  createdDailyReports             DailyReport[]            @relation("DailyReportCreator")
+  approvedDailyReports            DailyReport[]            @relation("DailyReportApprover")
+  dailyReportLabor                DailyReportLabor[]       @relation("DailyReportLaborUser")
+  uploadedDailyReportPhotos       DailyReportPhoto[]       @relation("DailyReportPhotoUploader")
   accessProfile                   AccessProfile            @relation(fields: [accessProfileId], references: [id])
 
   @@index([accessProfileId])
@@ -232,6 +236,7 @@ model Provider {
   initialImplementations Implementation[]   @relation("ImplementationInitialProvider")
   initialActivities      Activity[]         @relation("ActivityInitialProvider")
   tickets                Ticket[]
+  dailyReportLabor       DailyReportLabor[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -702,10 +707,11 @@ model Implementation {
   responsibleAssignedBy User?     @relation("ImplementationAssigner", fields: [responsibleAssignedById], references: [id], onDelete: SetNull)
   receivedBy            User?     @relation("ImplementationReceiver", fields: [receivedById], references: [id], onDelete: SetNull)
 
-  stages     ImplementationStage[]
-  activities Activity[]
-  documents  ImplementationDocument[]
-  events     ImplementationEvent[]
+  stages       ImplementationStage[]
+  activities   Activity[]
+  documents    ImplementationDocument[]
+  events       ImplementationEvent[]
+  dailyReports DailyReport[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -800,33 +806,33 @@ model TicketReason {
 }
 
 model Ticket {
-  id           String       @id @default(uuid()) @db.Uuid
-  number       Int          @unique @default(autoincrement())
-  name         String       @db.VarChar(255)
-  description  String?      @db.Text
-  companyId    String       @map("company_id") @db.Uuid
-  unitId       String?      @map("unit_id") @db.Uuid
-  providerId   String       @map("provider_id") @db.Uuid
-  reasonId     String       @map("reason_id") @db.Uuid
-  assignedToId String?      @map("assigned_to_id") @db.Uuid
-  createdById  String?      @map("created_by_id") @db.Uuid
-  creatorName  String       @map("creator_name") @db.VarChar(150)
-  status       TicketStatus @default(OPEN)
-  openedAt     DateTime     @default(now()) @map("opened_at")
-  closedAt     DateTime?    @map("closed_at")
-  deletedAt    DateTime?    @map("deleted_at")
-  deletedById  String?      @map("deleted_by_id") @db.Uuid
-  deletedByName String?     @map("deleted_by_name") @db.VarChar(150)
-  createdAt    DateTime     @default(now()) @map("created_at")
-  updatedAt    DateTime     @updatedAt @map("updated_at")
+  id            String       @id @default(uuid()) @db.Uuid
+  number        Int          @unique @default(autoincrement())
+  name          String       @db.VarChar(255)
+  description   String?      @db.Text
+  companyId     String       @map("company_id") @db.Uuid
+  unitId        String?      @map("unit_id") @db.Uuid
+  providerId    String       @map("provider_id") @db.Uuid
+  reasonId      String       @map("reason_id") @db.Uuid
+  assignedToId  String?      @map("assigned_to_id") @db.Uuid
+  createdById   String?      @map("created_by_id") @db.Uuid
+  creatorName   String       @map("creator_name") @db.VarChar(150)
+  status        TicketStatus @default(OPEN)
+  openedAt      DateTime     @default(now()) @map("opened_at")
+  closedAt      DateTime?    @map("closed_at")
+  deletedAt     DateTime?    @map("deleted_at")
+  deletedById   String?      @map("deleted_by_id") @db.Uuid
+  deletedByName String?      @map("deleted_by_name") @db.VarChar(150)
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
 
-  company    Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
-  unit       Unit?       @relation(fields: [unitId], references: [id], onDelete: Restrict)
-  provider   Provider    @relation(fields: [providerId], references: [id], onDelete: Restrict)
-  reason     TicketReason @relation(fields: [reasonId], references: [id], onDelete: Restrict)
-  assignedTo User?       @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
-  createdBy  User?       @relation("TicketCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  deletedBy  User?       @relation("TicketDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
+  company    Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  unit       Unit?         @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  provider   Provider      @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  reason     TicketReason  @relation(fields: [reasonId], references: [id], onDelete: Restrict)
+  assignedTo User?         @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy  User?         @relation("TicketCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  deletedBy  User?         @relation("TicketDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   events     TicketEvent[]
 
   @@index([name])
@@ -919,20 +925,21 @@ model Activity {
   initialProviderId   String? @map("initial_provider_id") @db.Uuid
   initialProviderName String? @map("initial_provider_name") @db.VarChar(255)
 
-  implementation  Implementation?              @relation(fields: [implementationId], references: [id], onDelete: SetNull)
-  stage           ImplementationStage?         @relation(fields: [stageId], references: [id], onDelete: SetNull)
-  sourceActivity  TemplateActivity?            @relation(fields: [sourceActivityId], references: [id], onDelete: SetNull)
-  company         Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull)
-  unit            Unit?                        @relation(fields: [unitId], references: [id], onDelete: SetNull)
-  initialProvider Provider?                    @relation("ActivityInitialProvider", fields: [initialProviderId], references: [id], onDelete: SetNull)
-  requirements    ImplementationRequirement[]
-  assignments     ActivityAssignment[]
-  formSnapshots   ImplementationFormSnapshot[]
-  placements      ActivityPlacement[]
-  evidences       ActivityEvidence[]
-  responses       ActivityFieldResponse[]
-  predecessors    ActivityDependency[]         @relation("ActivityDependencySuccessor")
-  successors      ActivityDependency[]         @relation("ActivityDependencyPredecessor")
+  implementation     Implementation?              @relation(fields: [implementationId], references: [id], onDelete: SetNull)
+  stage              ImplementationStage?         @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  sourceActivity     TemplateActivity?            @relation(fields: [sourceActivityId], references: [id], onDelete: SetNull)
+  company            Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  unit               Unit?                        @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  initialProvider    Provider?                    @relation("ActivityInitialProvider", fields: [initialProviderId], references: [id], onDelete: SetNull)
+  requirements       ImplementationRequirement[]
+  assignments        ActivityAssignment[]
+  formSnapshots      ImplementationFormSnapshot[]
+  placements         ActivityPlacement[]
+  evidences          ActivityEvidence[]
+  responses          ActivityFieldResponse[]
+  dailyReportEntries DailyReportActivity[]
+  predecessors       ActivityDependency[]         @relation("ActivityDependencySuccessor")
+  successors         ActivityDependency[]         @relation("ActivityDependencyPredecessor")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -1101,6 +1108,201 @@ model ImplementationFormSnapshot {
   @@index([activityId])
   @@index([sourceFormTemplateId])
   @@map("implementation_form_snapshots")
+}
+
+// ---------------------------------------------------------------------------
+// Diário de Obra (RDO)
+// Registro do que efetivamente aconteceu em um dia de execução de uma obra
+// (implantação). Não altera o planejamento nem o status das atividades.
+// ---------------------------------------------------------------------------
+
+enum DailyReportStatus {
+  DRAFT // aberto, ainda sem conteúdo
+  IN_PROGRESS // em preenchimento
+  IN_REVIEW // enviado para análise
+  APPROVED
+  REJECTED
+  RECTIFIED // aprovado reaberto por retificação, em correção
+
+  @@map("daily_report_status")
+}
+
+enum DailyReportActivityStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  SUSPENDED
+  NOT_EXECUTED
+
+  @@map("daily_report_activity_status")
+}
+
+/// Condições climáticas configuráveis (Claro / Praticável, Chuvoso / Não praticável...).
+model DailyReportWeatherCondition {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique @db.VarChar(80)
+  workable  Boolean  @default(true)
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("daily_report_weather_conditions")
+}
+
+/// Unicidade de (implementation_id, report_date) entre diários não excluídos:
+/// índice parcial daily_reports_one_per_day_idx (migration).
+model DailyReport {
+  id               String            @id @default(uuid()) @db.Uuid
+  implementationId String            @map("implementation_id") @db.Uuid
+  number           Int
+  reportDate       DateTime          @map("report_date") @db.Date
+  status           DailyReportStatus @default(DRAFT)
+  /// Incrementa a cada aprovação após retificação (0 = primeira aprovação).
+  revision         Int               @default(0)
+  /// Controle de concorrência otimista do salvamento progressivo.
+  version          Int               @default(1)
+
+  morningConditionId     String?  @map("morning_condition_id") @db.Uuid
+  morningConditionName   String?  @map("morning_condition_name") @db.VarChar(80)
+  morningWorkable        Boolean? @map("morning_workable")
+  afternoonConditionId   String?  @map("afternoon_condition_id") @db.Uuid
+  afternoonConditionName String?  @map("afternoon_condition_name") @db.VarChar(80)
+  afternoonWorkable      Boolean? @map("afternoon_workable")
+  weatherNotes           String?  @map("weather_notes") @db.Text
+  notes                  String?  @db.Text
+
+  createdById    String?   @map("created_by_id") @db.Uuid
+  createdByName  String    @map("created_by_name") @db.VarChar(150)
+  submittedById  String?   @map("submitted_by_id") @db.Uuid
+  submittedAt    DateTime? @map("submitted_at")
+  approvedById   String?   @map("approved_by_id") @db.Uuid
+  approvedByName String?   @map("approved_by_name") @db.VarChar(150)
+  approvedAt     DateTime? @map("approved_at")
+  rejectedReason String?   @map("rejected_reason") @db.Text
+  deletedAt      DateTime? @map("deleted_at")
+  deletedById    String?   @map("deleted_by_id") @db.Uuid
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  implementation Implementation        @relation(fields: [implementationId], references: [id], onDelete: Restrict)
+  createdBy      User?                 @relation("DailyReportCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  approvedBy     User?                 @relation("DailyReportApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  labor          DailyReportLabor[]
+  activities     DailyReportActivity[]
+  photos         DailyReportPhoto[]
+  revisions      DailyReportRevision[]
+
+  @@unique([implementationId, number])
+  @@index([implementationId, reportDate])
+  @@index([status, reportDate])
+  @@index([createdById])
+  @@map("daily_reports")
+}
+
+model DailyReportLabor {
+  id               String  @id @default(uuid()) @db.Uuid
+  dailyReportId    String  @map("daily_report_id") @db.Uuid
+  role             String  @db.VarChar(120)
+  quantity         Int     @default(1)
+  userId           String? @map("user_id") @db.Uuid
+  providerId       String? @map("provider_id") @db.Uuid
+  professionalName String? @map("professional_name") @db.VarChar(150)
+  companyName      String? @map("company_name") @db.VarChar(150)
+  notes            String? @db.Text
+  sortOrder        Int     @default(0) @map("sort_order")
+
+  dailyReport DailyReport @relation(fields: [dailyReportId], references: [id], onDelete: Cascade)
+  user        User?       @relation("DailyReportLaborUser", fields: [userId], references: [id], onDelete: SetNull)
+  provider    Provider?   @relation(fields: [providerId], references: [id], onDelete: SetNull)
+
+  @@index([dailyReportId])
+  @@index([userId])
+  @@index([providerId])
+  @@map("daily_report_labor")
+}
+
+model DailyReportActivity {
+  id               String                    @id @default(uuid()) @db.Uuid
+  dailyReportId    String                    @map("daily_report_id") @db.Uuid
+  /// Atividade principal (null) ou subatividade (id da principal). Um nível.
+  parentId         String?                   @map("parent_id") @db.Uuid
+  /// Vínculo opcional com a atividade planejada da obra.
+  activityId       String?                   @map("activity_id") @db.Uuid
+  activityName     String?                   @map("activity_name") @db.VarChar(255)
+  name             String                    @db.VarChar(255)
+  description      String?                   @db.Text
+  status           DailyReportActivityStatus @default(IN_PROGRESS)
+  plannedQuantity  Decimal?                  @map("planned_quantity") @db.Decimal(14, 3)
+  executedQuantity Decimal?                  @map("executed_quantity") @db.Decimal(14, 3)
+  unit             String?                   @db.VarChar(20)
+  progressPercent  Decimal                   @default(0) @map("progress_percent") @db.Decimal(5, 2)
+  progressManual   Boolean                   @default(false) @map("progress_manual")
+  notes            String?                   @db.Text
+  sortOrder        Int                       @default(0) @map("sort_order")
+  createdAt        DateTime                  @default(now()) @map("created_at")
+  updatedAt        DateTime                  @updatedAt @map("updated_at")
+
+  dailyReport DailyReport           @relation(fields: [dailyReportId], references: [id], onDelete: Cascade)
+  parent      DailyReportActivity?  @relation("DailyReportActivityTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children    DailyReportActivity[] @relation("DailyReportActivityTree")
+  activity    Activity?             @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  photos      DailyReportPhoto[]
+
+  @@index([dailyReportId, sortOrder])
+  @@index([parentId])
+  @@index([activityId])
+  @@map("daily_report_activities")
+}
+
+model DailyReportPhoto {
+  id                    String    @id @default(uuid()) @db.Uuid
+  dailyReportId         String    @map("daily_report_id") @db.Uuid
+  dailyReportActivityId String?   @map("daily_report_activity_id") @db.Uuid
+  locationLabel         String?   @map("location_label") @db.VarChar(150)
+  caption               String?   @db.VarChar(500)
+  takenAt               DateTime? @map("taken_at")
+  storageKey            String    @map("storage_key") @db.VarChar(500)
+  originalName          String    @map("original_name") @db.VarChar(255)
+  mimeType              String    @map("mime_type") @db.VarChar(100)
+  sizeBytes             Int       @map("size_bytes")
+  width                 Int?
+  height                Int?
+  sortOrder             Int       @default(0) @map("sort_order")
+  /// Idempotência de envios repetidos (fila offline).
+  clientRequestId       String?   @unique @map("client_request_id") @db.Uuid
+  uploadedById          String?   @map("uploaded_by_id") @db.Uuid
+  uploaderName          String    @map("uploader_name") @db.VarChar(150)
+  deletedAt             DateTime? @map("deleted_at")
+  deletedById           String?   @map("deleted_by_id") @db.Uuid
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  dailyReport         DailyReport          @relation(fields: [dailyReportId], references: [id], onDelete: Cascade)
+  dailyReportActivity DailyReportActivity? @relation(fields: [dailyReportActivityId], references: [id], onDelete: SetNull)
+  uploadedBy          User?                @relation("DailyReportPhotoUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([dailyReportId, deletedAt, sortOrder])
+  @@index([dailyReportActivityId])
+  @@map("daily_report_photos")
+}
+
+/// Fotografia imutável do conteúdo de cada aprovação (integridade e retificação).
+model DailyReportRevision {
+  id             String   @id @default(uuid()) @db.Uuid
+  dailyReportId  String   @map("daily_report_id") @db.Uuid
+  revision       Int
+  snapshot       Json
+  approvedById   String?  @map("approved_by_id") @db.Uuid
+  approvedByName String   @map("approved_by_name") @db.VarChar(150)
+  approvedAt     DateTime @map("approved_at")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  dailyReport DailyReport @relation(fields: [dailyReportId], references: [id], onDelete: Cascade)
+
+  @@unique([dailyReportId, revision])
+  @@map("daily_report_revisions")
 }
 
 model ImplementationFormField {

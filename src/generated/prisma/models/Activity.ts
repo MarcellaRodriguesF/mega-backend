@@ -424,6 +424,7 @@ export type ActivityWhereInput = {
   placements?: Prisma.ActivityPlacementListRelationFilter
   evidences?: Prisma.ActivityEvidenceListRelationFilter
   responses?: Prisma.ActivityFieldResponseListRelationFilter
+  dailyReportEntries?: Prisma.DailyReportActivityListRelationFilter
   predecessors?: Prisma.ActivityDependencyListRelationFilter
   successors?: Prisma.ActivityDependencyListRelationFilter
 }
@@ -470,6 +471,7 @@ export type ActivityOrderByWithRelationInput = {
   placements?: Prisma.ActivityPlacementOrderByRelationAggregateInput
   evidences?: Prisma.ActivityEvidenceOrderByRelationAggregateInput
   responses?: Prisma.ActivityFieldResponseOrderByRelationAggregateInput
+  dailyReportEntries?: Prisma.DailyReportActivityOrderByRelationAggregateInput
   predecessors?: Prisma.ActivityDependencyOrderByRelationAggregateInput
   successors?: Prisma.ActivityDependencyOrderByRelationAggregateInput
 }
@@ -519,6 +521,7 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   placements?: Prisma.ActivityPlacementListRelationFilter
   evidences?: Prisma.ActivityEvidenceListRelationFilter
   responses?: Prisma.ActivityFieldResponseListRelationFilter
+  dailyReportEntries?: Prisma.DailyReportActivityListRelationFilter
   predecessors?: Prisma.ActivityDependencyListRelationFilter
   successors?: Prisma.ActivityDependencyListRelationFilter
 }, "id">
@@ -631,6 +634,7 @@ export type ActivityCreateInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -671,6 +675,7 @@ export type ActivityUncheckedCreateInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -711,6 +716,7 @@ export type ActivityUpdateInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -751,6 +757,7 @@ export type ActivityUncheckedUpdateInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -964,6 +971,11 @@ export type ActivitySumOrderByAggregateInput = {
 export type ActivityScalarRelationFilter = {
   is?: Prisma.ActivityWhereInput
   isNot?: Prisma.ActivityWhereInput
+}
+
+export type ActivityNullableScalarRelationFilter = {
+  is?: Prisma.ActivityWhereInput | null
+  isNot?: Prisma.ActivityWhereInput | null
 }
 
 export type ActivityCreateNestedManyWithoutCompanyInput = {
@@ -1330,6 +1342,22 @@ export type ActivityUpdateOneRequiredWithoutFormSnapshotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutFormSnapshotsInput, Prisma.ActivityUpdateWithoutFormSnapshotsInput>, Prisma.ActivityUncheckedUpdateWithoutFormSnapshotsInput>
 }
 
+export type ActivityCreateNestedOneWithoutDailyReportEntriesInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutDailyReportEntriesInput, Prisma.ActivityUncheckedCreateWithoutDailyReportEntriesInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutDailyReportEntriesInput
+  connect?: Prisma.ActivityWhereUniqueInput
+}
+
+export type ActivityUpdateOneWithoutDailyReportEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutDailyReportEntriesInput, Prisma.ActivityUncheckedCreateWithoutDailyReportEntriesInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutDailyReportEntriesInput
+  upsert?: Prisma.ActivityUpsertWithoutDailyReportEntriesInput
+  disconnect?: Prisma.ActivityWhereInput | boolean
+  delete?: Prisma.ActivityWhereInput | boolean
+  connect?: Prisma.ActivityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutDailyReportEntriesInput, Prisma.ActivityUpdateWithoutDailyReportEntriesInput>, Prisma.ActivityUncheckedUpdateWithoutDailyReportEntriesInput>
+}
+
 export type ActivityCreateWithoutCompanyInput = {
   id?: string
   name: string
@@ -1365,6 +1393,7 @@ export type ActivityCreateWithoutCompanyInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -1404,6 +1433,7 @@ export type ActivityUncheckedCreateWithoutCompanyInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -1504,6 +1534,7 @@ export type ActivityCreateWithoutInitialProviderInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -1543,6 +1574,7 @@ export type ActivityUncheckedCreateWithoutInitialProviderInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -1608,6 +1640,7 @@ export type ActivityCreateWithoutUnitInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -1647,6 +1680,7 @@ export type ActivityUncheckedCreateWithoutUnitInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -1712,6 +1746,7 @@ export type ActivityCreateWithoutSourceActivityInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -1751,6 +1786,7 @@ export type ActivityUncheckedCreateWithoutSourceActivityInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -1816,6 +1852,7 @@ export type ActivityCreateWithoutImplementationInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -1855,6 +1892,7 @@ export type ActivityUncheckedCreateWithoutImplementationInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -1920,6 +1958,7 @@ export type ActivityCreateWithoutStageInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -1959,6 +1998,7 @@ export type ActivityUncheckedCreateWithoutStageInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -2025,6 +2065,7 @@ export type ActivityCreateWithoutSuccessorsInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
 }
 
@@ -2064,6 +2105,7 @@ export type ActivityUncheckedCreateWithoutSuccessorsInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
 }
 
@@ -2108,6 +2150,7 @@ export type ActivityCreateWithoutPredecessorsInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
 
@@ -2147,6 +2190,7 @@ export type ActivityUncheckedCreateWithoutPredecessorsInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
 
@@ -2202,6 +2246,7 @@ export type ActivityUpdateWithoutSuccessorsInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
 }
 
@@ -2241,6 +2286,7 @@ export type ActivityUncheckedUpdateWithoutSuccessorsInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
 }
 
@@ -2291,6 +2337,7 @@ export type ActivityUpdateWithoutPredecessorsInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
 
@@ -2330,6 +2377,7 @@ export type ActivityUncheckedUpdateWithoutPredecessorsInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
 
@@ -2368,6 +2416,7 @@ export type ActivityCreateWithoutAssignmentsInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -2407,6 +2456,7 @@ export type ActivityUncheckedCreateWithoutAssignmentsInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -2462,6 +2512,7 @@ export type ActivityUpdateWithoutAssignmentsInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -2501,6 +2552,7 @@ export type ActivityUncheckedUpdateWithoutAssignmentsInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -2540,6 +2592,7 @@ export type ActivityCreateWithoutPlacementsInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -2579,6 +2632,7 @@ export type ActivityUncheckedCreateWithoutPlacementsInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -2634,6 +2688,7 @@ export type ActivityUpdateWithoutPlacementsInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -2673,6 +2728,7 @@ export type ActivityUncheckedUpdateWithoutPlacementsInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -2712,6 +2768,7 @@ export type ActivityCreateWithoutEvidencesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotCreateNestedManyWithoutActivityInput
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -2751,6 +2808,7 @@ export type ActivityUncheckedCreateWithoutEvidencesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedCreateNestedManyWithoutActivityInput
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -2806,6 +2864,7 @@ export type ActivityUpdateWithoutEvidencesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUpdateManyWithoutActivityNestedInput
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -2845,6 +2904,7 @@ export type ActivityUncheckedUpdateWithoutEvidencesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedUpdateManyWithoutActivityNestedInput
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -2884,6 +2944,7 @@ export type ActivityCreateWithoutResponsesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotCreateNestedManyWithoutActivityInput
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -2923,6 +2984,7 @@ export type ActivityUncheckedCreateWithoutResponsesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedCreateNestedManyWithoutActivityInput
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -2978,6 +3040,7 @@ export type ActivityUpdateWithoutResponsesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUpdateManyWithoutActivityNestedInput
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3017,6 +3080,7 @@ export type ActivityUncheckedUpdateWithoutResponsesInput = {
   formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedUpdateManyWithoutActivityNestedInput
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -3056,6 +3120,7 @@ export type ActivityCreateWithoutRequirementsInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -3095,6 +3160,7 @@ export type ActivityUncheckedCreateWithoutRequirementsInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -3150,6 +3216,7 @@ export type ActivityUpdateWithoutRequirementsInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3189,6 +3256,7 @@ export type ActivityUncheckedUpdateWithoutRequirementsInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -3228,6 +3296,7 @@ export type ActivityCreateWithoutFormSnapshotsInput = {
   placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
 }
@@ -3267,6 +3336,7 @@ export type ActivityUncheckedCreateWithoutFormSnapshotsInput = {
   placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
   evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
   responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
 }
@@ -3322,6 +3392,7 @@ export type ActivityUpdateWithoutFormSnapshotsInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3358,6 +3429,183 @@ export type ActivityUncheckedUpdateWithoutFormSnapshotsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requirements?: Prisma.ImplementationRequirementUncheckedUpdateManyWithoutActivityNestedInput
   assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+  placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
+  evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
+  responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
+  predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+  successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+}
+
+export type ActivityCreateWithoutDailyReportEntriesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutActivitiesInput
+  stage?: Prisma.ImplementationStageCreateNestedOneWithoutActivitiesInput
+  sourceActivity?: Prisma.TemplateActivityCreateNestedOneWithoutActivitiesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutActivitiesInput
+  unit?: Prisma.UnitCreateNestedOneWithoutActivitiesInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialActivitiesInput
+  requirements?: Prisma.ImplementationRequirementCreateNestedManyWithoutActivityInput
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotCreateNestedManyWithoutActivityInput
+  placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
+  evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
+  responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
+  successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+}
+
+export type ActivityUncheckedCreateWithoutDailyReportEntriesInput = {
+  id?: string
+  implementationId?: string | null
+  stageId?: string | null
+  sourceActivityId?: string | null
+  companyId?: string | null
+  unitId?: string | null
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requirements?: Prisma.ImplementationRequirementUncheckedCreateNestedManyWithoutActivityInput
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedCreateNestedManyWithoutActivityInput
+  placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
+  evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
+  responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+  successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+}
+
+export type ActivityCreateOrConnectWithoutDailyReportEntriesInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutDailyReportEntriesInput, Prisma.ActivityUncheckedCreateWithoutDailyReportEntriesInput>
+}
+
+export type ActivityUpsertWithoutDailyReportEntriesInput = {
+  update: Prisma.XOR<Prisma.ActivityUpdateWithoutDailyReportEntriesInput, Prisma.ActivityUncheckedUpdateWithoutDailyReportEntriesInput>
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutDailyReportEntriesInput, Prisma.ActivityUncheckedCreateWithoutDailyReportEntriesInput>
+  where?: Prisma.ActivityWhereInput
+}
+
+export type ActivityUpdateToOneWithWhereWithoutDailyReportEntriesInput = {
+  where?: Prisma.ActivityWhereInput
+  data: Prisma.XOR<Prisma.ActivityUpdateWithoutDailyReportEntriesInput, Prisma.ActivityUncheckedUpdateWithoutDailyReportEntriesInput>
+}
+
+export type ActivityUpdateWithoutDailyReportEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  implementation?: Prisma.ImplementationUpdateOneWithoutActivitiesNestedInput
+  stage?: Prisma.ImplementationStageUpdateOneWithoutActivitiesNestedInput
+  sourceActivity?: Prisma.TemplateActivityUpdateOneWithoutActivitiesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutActivitiesNestedInput
+  unit?: Prisma.UnitUpdateOneWithoutActivitiesNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialActivitiesNestedInput
+  requirements?: Prisma.ImplementationRequirementUpdateManyWithoutActivityNestedInput
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUpdateManyWithoutActivityNestedInput
+  placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
+  evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
+  responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
+  successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+}
+
+export type ActivityUncheckedUpdateWithoutDailyReportEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requirements?: Prisma.ImplementationRequirementUncheckedUpdateManyWithoutActivityNestedInput
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedUpdateManyWithoutActivityNestedInput
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
@@ -3431,6 +3679,7 @@ export type ActivityUpdateWithoutCompanyInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3470,6 +3719,7 @@ export type ActivityUncheckedUpdateWithoutCompanyInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -3571,6 +3821,7 @@ export type ActivityUpdateWithoutInitialProviderInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3610,6 +3861,7 @@ export type ActivityUncheckedUpdateWithoutInitialProviderInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -3711,6 +3963,7 @@ export type ActivityUpdateWithoutUnitInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3750,6 +4003,7 @@ export type ActivityUncheckedUpdateWithoutUnitInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -3851,6 +4105,7 @@ export type ActivityUpdateWithoutSourceActivityInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -3890,6 +4145,7 @@ export type ActivityUncheckedUpdateWithoutSourceActivityInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -3991,6 +4247,7 @@ export type ActivityUpdateWithoutImplementationInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -4030,6 +4287,7 @@ export type ActivityUncheckedUpdateWithoutImplementationInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -4131,6 +4389,7 @@ export type ActivityUpdateWithoutStageInput = {
   placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
 }
@@ -4170,6 +4429,7 @@ export type ActivityUncheckedUpdateWithoutStageInput = {
   placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
   evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
   responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
@@ -4217,6 +4477,7 @@ export type ActivityCountOutputType = {
   placements: number
   evidences: number
   responses: number
+  dailyReportEntries: number
   predecessors: number
   successors: number
 }
@@ -4228,6 +4489,7 @@ export type ActivityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   placements?: boolean | ActivityCountOutputTypeCountPlacementsArgs
   evidences?: boolean | ActivityCountOutputTypeCountEvidencesArgs
   responses?: boolean | ActivityCountOutputTypeCountResponsesArgs
+  dailyReportEntries?: boolean | ActivityCountOutputTypeCountDailyReportEntriesArgs
   predecessors?: boolean | ActivityCountOutputTypeCountPredecessorsArgs
   successors?: boolean | ActivityCountOutputTypeCountSuccessorsArgs
 }
@@ -4287,6 +4549,13 @@ export type ActivityCountOutputTypeCountResponsesArgs<ExtArgs extends runtime.Ty
 /**
  * ActivityCountOutputType without action
  */
+export type ActivityCountOutputTypeCountDailyReportEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportActivityWhereInput
+}
+
+/**
+ * ActivityCountOutputType without action
+ */
 export type ActivityCountOutputTypeCountPredecessorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ActivityDependencyWhereInput
 }
@@ -4341,6 +4610,7 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   placements?: boolean | Prisma.Activity$placementsArgs<ExtArgs>
   evidences?: boolean | Prisma.Activity$evidencesArgs<ExtArgs>
   responses?: boolean | Prisma.Activity$responsesArgs<ExtArgs>
+  dailyReportEntries?: boolean | Prisma.Activity$dailyReportEntriesArgs<ExtArgs>
   predecessors?: boolean | Prisma.Activity$predecessorsArgs<ExtArgs>
   successors?: boolean | Prisma.Activity$successorsArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
@@ -4468,6 +4738,7 @@ export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   placements?: boolean | Prisma.Activity$placementsArgs<ExtArgs>
   evidences?: boolean | Prisma.Activity$evidencesArgs<ExtArgs>
   responses?: boolean | Prisma.Activity$responsesArgs<ExtArgs>
+  dailyReportEntries?: boolean | Prisma.Activity$dailyReportEntriesArgs<ExtArgs>
   predecessors?: boolean | Prisma.Activity$predecessorsArgs<ExtArgs>
   successors?: boolean | Prisma.Activity$successorsArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
@@ -4504,6 +4775,7 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     placements: Prisma.$ActivityPlacementPayload<ExtArgs>[]
     evidences: Prisma.$ActivityEvidencePayload<ExtArgs>[]
     responses: Prisma.$ActivityFieldResponsePayload<ExtArgs>[]
+    dailyReportEntries: Prisma.$DailyReportActivityPayload<ExtArgs>[]
     predecessors: Prisma.$ActivityDependencyPayload<ExtArgs>[]
     successors: Prisma.$ActivityDependencyPayload<ExtArgs>[]
   }
@@ -4943,6 +5215,7 @@ export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends runtime
   placements<T extends Prisma.Activity$placementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$placementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPlacementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   evidences<T extends Prisma.Activity$evidencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$evidencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityEvidencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   responses<T extends Prisma.Activity$responsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$responsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityFieldResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailyReportEntries<T extends Prisma.Activity$dailyReportEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$dailyReportEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   predecessors<T extends Prisma.Activity$predecessorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$predecessorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   successors<T extends Prisma.Activity$successorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$successorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -5659,6 +5932,30 @@ export type Activity$responsesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ActivityFieldResponseScalarFieldEnum | Prisma.ActivityFieldResponseScalarFieldEnum[]
+}
+
+/**
+ * Activity.dailyReportEntries
+ */
+export type Activity$dailyReportEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReportActivity
+   */
+  select?: Prisma.DailyReportActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReportActivity
+   */
+  omit?: Prisma.DailyReportActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportActivityInclude<ExtArgs> | null
+  where?: Prisma.DailyReportActivityWhereInput
+  orderBy?: Prisma.DailyReportActivityOrderByWithRelationInput | Prisma.DailyReportActivityOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportActivityScalarFieldEnum | Prisma.DailyReportActivityScalarFieldEnum[]
 }
 
 /**

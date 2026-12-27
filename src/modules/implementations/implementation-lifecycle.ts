@@ -23,6 +23,7 @@ export type ImplementationOperation =
   | "REVISE_FORECAST"
   | "PLANNING"
   | "EXECUTION"
+  | "DAILY_REPORT"
   | "DOCUMENT_UPLOAD"
   | "DOCUMENT_EDIT"
   | "DOCUMENT_DELETE"
@@ -51,6 +52,7 @@ const OPERATION_LABEL: Record<ImplementationOperation, string> = {
   REVISE_FORECAST: "revisar a previsão",
   PLANNING: "alterar o planejamento (etapas, atividades, atribuições e dependências)",
   EXECUTION: "iniciar ou concluir atividades",
+  DAILY_REPORT: "abrir, preencher ou retificar diários de obra",
   DOCUMENT_UPLOAD: "anexar documentos",
   DOCUMENT_EDIT: "alterar documentos",
   DOCUMENT_DELETE: "remover documentos",
@@ -95,7 +97,7 @@ export function implementationOperationBlock(
         httpStatus: 409,
       };
     }
-    if (operation === "EXECUTION") {
+    if (operation === "EXECUTION" || operation === "DAILY_REPORT") {
       return {
         code: "IMPLEMENTATION_RECEIPT_REQUIRED",
         message: "A implantação precisa ser recebida antes da execução operacional.",

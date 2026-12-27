@@ -437,6 +437,12 @@ export const ModelName = {
   ImplementationRequirement: 'ImplementationRequirement',
   ImplementationRequirementEvidenceType: 'ImplementationRequirementEvidenceType',
   ImplementationFormSnapshot: 'ImplementationFormSnapshot',
+  DailyReportWeatherCondition: 'DailyReportWeatherCondition',
+  DailyReport: 'DailyReport',
+  DailyReportLabor: 'DailyReportLabor',
+  DailyReportActivity: 'DailyReportActivity',
+  DailyReportPhoto: 'DailyReportPhoto',
+  DailyReportRevision: 'DailyReportRevision',
   ImplementationFormField: 'ImplementationFormField'
 } as const
 
@@ -453,7 +459,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authSession" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "ticketReason" | "ticket" | "ticketEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "implementationFormField"
+    modelProps: "user" | "authSession" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "ticketReason" | "ticket" | "ticketEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "dailyReportWeatherCondition" | "dailyReport" | "dailyReportLabor" | "dailyReportActivity" | "dailyReportPhoto" | "dailyReportRevision" | "implementationFormField"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3417,6 +3423,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DailyReportWeatherCondition: {
+      payload: Prisma.$DailyReportWeatherConditionPayload<ExtArgs>
+      fields: Prisma.DailyReportWeatherConditionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportWeatherConditionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportWeatherConditionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportWeatherConditionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportWeatherConditionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportWeatherConditionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportWeatherConditionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportWeatherConditionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportWeatherConditionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportWeatherConditionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>
+        }
+        update: {
+          args: Prisma.DailyReportWeatherConditionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportWeatherConditionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportWeatherConditionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportWeatherConditionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportWeatherConditionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportWeatherConditionPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportWeatherConditionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReportWeatherCondition>
+        }
+        groupBy: {
+          args: Prisma.DailyReportWeatherConditionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportWeatherConditionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportWeatherConditionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportWeatherConditionCountAggregateOutputType> | number
+        }
+      }
+    }
+    DailyReport: {
+      payload: Prisma.$DailyReportPayload<ExtArgs>
+      fields: Prisma.DailyReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>
+        }
+        update: {
+          args: Prisma.DailyReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReport>
+        }
+        groupBy: {
+          args: Prisma.DailyReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    DailyReportLabor: {
+      payload: Prisma.$DailyReportLaborPayload<ExtArgs>
+      fields: Prisma.DailyReportLaborFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportLaborFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportLaborFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportLaborFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportLaborFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportLaborFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportLaborCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportLaborCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportLaborCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportLaborDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>
+        }
+        update: {
+          args: Prisma.DailyReportLaborUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportLaborDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportLaborUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportLaborUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportLaborUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportLaborPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportLaborAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReportLabor>
+        }
+        groupBy: {
+          args: Prisma.DailyReportLaborGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportLaborGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportLaborCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportLaborCountAggregateOutputType> | number
+        }
+      }
+    }
+    DailyReportActivity: {
+      payload: Prisma.$DailyReportActivityPayload<ExtArgs>
+      fields: Prisma.DailyReportActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>
+        }
+        update: {
+          args: Prisma.DailyReportActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReportActivity>
+        }
+        groupBy: {
+          args: Prisma.DailyReportActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportActivityCountAggregateOutputType> | number
+        }
+      }
+    }
+    DailyReportPhoto: {
+      payload: Prisma.$DailyReportPhotoPayload<ExtArgs>
+      fields: Prisma.DailyReportPhotoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportPhotoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportPhotoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportPhotoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportPhotoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportPhotoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportPhotoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportPhotoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportPhotoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportPhotoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>
+        }
+        update: {
+          args: Prisma.DailyReportPhotoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportPhotoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportPhotoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportPhotoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportPhotoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportPhotoPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportPhotoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReportPhoto>
+        }
+        groupBy: {
+          args: Prisma.DailyReportPhotoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportPhotoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportPhotoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportPhotoCountAggregateOutputType> | number
+        }
+      }
+    }
+    DailyReportRevision: {
+      payload: Prisma.$DailyReportRevisionPayload<ExtArgs>
+      fields: Prisma.DailyReportRevisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportRevisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportRevisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportRevisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportRevisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportRevisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportRevisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportRevisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportRevisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportRevisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>
+        }
+        update: {
+          args: Prisma.DailyReportRevisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportRevisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportRevisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportRevisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportRevisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportRevisionPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportRevisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReportRevision>
+        }
+        groupBy: {
+          args: Prisma.DailyReportRevisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportRevisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportRevisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportRevisionCountAggregateOutputType> | number
+        }
+      }
+    }
     ImplementationFormField: {
       payload: Prisma.$ImplementationFormFieldPayload<ExtArgs>
       fields: Prisma.ImplementationFormFieldFieldRefs
@@ -4205,6 +4655,131 @@ export const ImplementationFormSnapshotScalarFieldEnum = {
 export type ImplementationFormSnapshotScalarFieldEnum = (typeof ImplementationFormSnapshotScalarFieldEnum)[keyof typeof ImplementationFormSnapshotScalarFieldEnum]
 
 
+export const DailyReportWeatherConditionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  workable: 'workable',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportWeatherConditionScalarFieldEnum = (typeof DailyReportWeatherConditionScalarFieldEnum)[keyof typeof DailyReportWeatherConditionScalarFieldEnum]
+
+
+export const DailyReportScalarFieldEnum = {
+  id: 'id',
+  implementationId: 'implementationId',
+  number: 'number',
+  reportDate: 'reportDate',
+  status: 'status',
+  revision: 'revision',
+  version: 'version',
+  morningConditionId: 'morningConditionId',
+  morningConditionName: 'morningConditionName',
+  morningWorkable: 'morningWorkable',
+  afternoonConditionId: 'afternoonConditionId',
+  afternoonConditionName: 'afternoonConditionName',
+  afternoonWorkable: 'afternoonWorkable',
+  weatherNotes: 'weatherNotes',
+  notes: 'notes',
+  createdById: 'createdById',
+  createdByName: 'createdByName',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  approvedById: 'approvedById',
+  approvedByName: 'approvedByName',
+  approvedAt: 'approvedAt',
+  rejectedReason: 'rejectedReason',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportScalarFieldEnum = (typeof DailyReportScalarFieldEnum)[keyof typeof DailyReportScalarFieldEnum]
+
+
+export const DailyReportLaborScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  role: 'role',
+  quantity: 'quantity',
+  userId: 'userId',
+  providerId: 'providerId',
+  professionalName: 'professionalName',
+  companyName: 'companyName',
+  notes: 'notes',
+  sortOrder: 'sortOrder'
+} as const
+
+export type DailyReportLaborScalarFieldEnum = (typeof DailyReportLaborScalarFieldEnum)[keyof typeof DailyReportLaborScalarFieldEnum]
+
+
+export const DailyReportActivityScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  parentId: 'parentId',
+  activityId: 'activityId',
+  activityName: 'activityName',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  plannedQuantity: 'plannedQuantity',
+  executedQuantity: 'executedQuantity',
+  unit: 'unit',
+  progressPercent: 'progressPercent',
+  progressManual: 'progressManual',
+  notes: 'notes',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportActivityScalarFieldEnum = (typeof DailyReportActivityScalarFieldEnum)[keyof typeof DailyReportActivityScalarFieldEnum]
+
+
+export const DailyReportPhotoScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  dailyReportActivityId: 'dailyReportActivityId',
+  locationLabel: 'locationLabel',
+  caption: 'caption',
+  takenAt: 'takenAt',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  width: 'width',
+  height: 'height',
+  sortOrder: 'sortOrder',
+  clientRequestId: 'clientRequestId',
+  uploadedById: 'uploadedById',
+  uploaderName: 'uploaderName',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportPhotoScalarFieldEnum = (typeof DailyReportPhotoScalarFieldEnum)[keyof typeof DailyReportPhotoScalarFieldEnum]
+
+
+export const DailyReportRevisionScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  revision: 'revision',
+  snapshot: 'snapshot',
+  approvedById: 'approvedById',
+  approvedByName: 'approvedByName',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type DailyReportRevisionScalarFieldEnum = (typeof DailyReportRevisionScalarFieldEnum)[keyof typeof DailyReportRevisionScalarFieldEnum]
+
+
 export const ImplementationFormFieldScalarFieldEnum = {
   id: 'id',
   formSnapshotId: 'formSnapshotId',
@@ -4240,6 +4815,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -4477,6 +5059,34 @@ export type ListEnumActivityAssignmentRoleFieldRefInput<$PrismaModel> = FieldRef
 
 
 /**
+ * Reference to a field of type 'DailyReportStatus'
+ */
+export type EnumDailyReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyReportStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyReportStatus[]'
+ */
+export type ListEnumDailyReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyReportStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyReportActivityStatus'
+ */
+export type EnumDailyReportActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyReportActivityStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyReportActivityStatus[]'
+ */
+export type ListEnumDailyReportActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyReportActivityStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'ConnectivityFieldTarget'
  */
 export type EnumConnectivityFieldTargetFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConnectivityFieldTarget'>
@@ -4680,6 +5290,12 @@ export type GlobalOmitConfig = {
   implementationRequirement?: Prisma.ImplementationRequirementOmit
   implementationRequirementEvidenceType?: Prisma.ImplementationRequirementEvidenceTypeOmit
   implementationFormSnapshot?: Prisma.ImplementationFormSnapshotOmit
+  dailyReportWeatherCondition?: Prisma.DailyReportWeatherConditionOmit
+  dailyReport?: Prisma.DailyReportOmit
+  dailyReportLabor?: Prisma.DailyReportLaborOmit
+  dailyReportActivity?: Prisma.DailyReportActivityOmit
+  dailyReportPhoto?: Prisma.DailyReportPhotoOmit
+  dailyReportRevision?: Prisma.DailyReportRevisionOmit
   implementationFormField?: Prisma.ImplementationFormFieldOmit
 }
 

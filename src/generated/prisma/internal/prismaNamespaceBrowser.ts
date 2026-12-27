@@ -91,6 +91,12 @@ export const ModelName = {
   ImplementationRequirement: 'ImplementationRequirement',
   ImplementationRequirementEvidenceType: 'ImplementationRequirementEvidenceType',
   ImplementationFormSnapshot: 'ImplementationFormSnapshot',
+  DailyReportWeatherCondition: 'DailyReportWeatherCondition',
+  DailyReport: 'DailyReport',
+  DailyReportLabor: 'DailyReportLabor',
+  DailyReportActivity: 'DailyReportActivity',
+  DailyReportPhoto: 'DailyReportPhoto',
+  DailyReportRevision: 'DailyReportRevision',
   ImplementationFormField: 'ImplementationFormField'
 } as const
 
@@ -785,6 +791,131 @@ export const ImplementationFormSnapshotScalarFieldEnum = {
 export type ImplementationFormSnapshotScalarFieldEnum = (typeof ImplementationFormSnapshotScalarFieldEnum)[keyof typeof ImplementationFormSnapshotScalarFieldEnum]
 
 
+export const DailyReportWeatherConditionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  workable: 'workable',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportWeatherConditionScalarFieldEnum = (typeof DailyReportWeatherConditionScalarFieldEnum)[keyof typeof DailyReportWeatherConditionScalarFieldEnum]
+
+
+export const DailyReportScalarFieldEnum = {
+  id: 'id',
+  implementationId: 'implementationId',
+  number: 'number',
+  reportDate: 'reportDate',
+  status: 'status',
+  revision: 'revision',
+  version: 'version',
+  morningConditionId: 'morningConditionId',
+  morningConditionName: 'morningConditionName',
+  morningWorkable: 'morningWorkable',
+  afternoonConditionId: 'afternoonConditionId',
+  afternoonConditionName: 'afternoonConditionName',
+  afternoonWorkable: 'afternoonWorkable',
+  weatherNotes: 'weatherNotes',
+  notes: 'notes',
+  createdById: 'createdById',
+  createdByName: 'createdByName',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  approvedById: 'approvedById',
+  approvedByName: 'approvedByName',
+  approvedAt: 'approvedAt',
+  rejectedReason: 'rejectedReason',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportScalarFieldEnum = (typeof DailyReportScalarFieldEnum)[keyof typeof DailyReportScalarFieldEnum]
+
+
+export const DailyReportLaborScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  role: 'role',
+  quantity: 'quantity',
+  userId: 'userId',
+  providerId: 'providerId',
+  professionalName: 'professionalName',
+  companyName: 'companyName',
+  notes: 'notes',
+  sortOrder: 'sortOrder'
+} as const
+
+export type DailyReportLaborScalarFieldEnum = (typeof DailyReportLaborScalarFieldEnum)[keyof typeof DailyReportLaborScalarFieldEnum]
+
+
+export const DailyReportActivityScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  parentId: 'parentId',
+  activityId: 'activityId',
+  activityName: 'activityName',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  plannedQuantity: 'plannedQuantity',
+  executedQuantity: 'executedQuantity',
+  unit: 'unit',
+  progressPercent: 'progressPercent',
+  progressManual: 'progressManual',
+  notes: 'notes',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportActivityScalarFieldEnum = (typeof DailyReportActivityScalarFieldEnum)[keyof typeof DailyReportActivityScalarFieldEnum]
+
+
+export const DailyReportPhotoScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  dailyReportActivityId: 'dailyReportActivityId',
+  locationLabel: 'locationLabel',
+  caption: 'caption',
+  takenAt: 'takenAt',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  width: 'width',
+  height: 'height',
+  sortOrder: 'sortOrder',
+  clientRequestId: 'clientRequestId',
+  uploadedById: 'uploadedById',
+  uploaderName: 'uploaderName',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyReportPhotoScalarFieldEnum = (typeof DailyReportPhotoScalarFieldEnum)[keyof typeof DailyReportPhotoScalarFieldEnum]
+
+
+export const DailyReportRevisionScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  revision: 'revision',
+  snapshot: 'snapshot',
+  approvedById: 'approvedById',
+  approvedByName: 'approvedByName',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type DailyReportRevisionScalarFieldEnum = (typeof DailyReportRevisionScalarFieldEnum)[keyof typeof DailyReportRevisionScalarFieldEnum]
+
+
 export const ImplementationFormFieldScalarFieldEnum = {
   id: 'id',
   formSnapshotId: 'formSnapshotId',
@@ -820,6 +951,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

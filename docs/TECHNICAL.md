@@ -373,3 +373,16 @@ Polling com TanStack Query, sem WebSocket: uma única consulta compartilhada (`[
 - Não há indicador de risco (critério não definido).
 
 Testes: `notifications.test.ts` (unitário) e `notifications.integration.test.ts` (`TEST_DATABASE_URL`); no frontend, `features/notifications/notification-links.test.ts`.
+
+## Diário de Obra (26/12/2026)
+
+Detalhes em `docs/DAILY-REPORTS-MODULE.md`. Resumo técnico:
+
+- Módulo `src/modules/daily-reports/` (routes → controller → service; regras puras em `daily-reports.rules.ts`; PDF em `daily-reports.pdf.ts`).
+- Migration `20261226100000_daily_reports` (só criação; aplicada em `mega_test`/`mega_demo`, **pendente em `mega`**).
+- Nova dependência: `pdfkit` (geração de PDF no servidor; antes não havia infraestrutura de PDF no projeto).
+- Nova operação `DAILY_REPORT` no ciclo de vida da implantação, exposta em `lifecycle.operations` (aditivo).
+- Novo tipo de entidade de notificação `DAILY_REPORT` (frontend navega para `/daily-reports/:id`).
+- Fotos usam `fileStorage` no contexto `evidences` e entram na contagem de `file-references.ts`.
+- Concorrência: numeração com lock da implantação; salvamento com `version` (409 `DAILY_REPORT_VERSION_CONFLICT`); ordem de locks implantação → diário.
+- Aviso conhecido: `DeprecationWarning` do `pg` ("client.query() when the client is already executing") aparece também nos testes de integração preexistentes (notificações); não é específico do módulo.

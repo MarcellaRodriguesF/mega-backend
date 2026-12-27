@@ -18,13 +18,14 @@ import { PERMISSIONS } from "../authorization/authorization.permissions.js";
  * - o mesmo usuário recebe no máximo uma notificação por tipo/entidade em cada evento.
  */
 
-export const NOTIFICATION_ENTITY_TYPES = ["IMPLEMENTATION", "ACTIVITY", "TICKET"] as const;
+export const NOTIFICATION_ENTITY_TYPES = ["IMPLEMENTATION", "ACTIVITY", "TICKET", "DAILY_REPORT"] as const;
 export type NotificationEntityType = (typeof NOTIFICATION_ENTITY_TYPES)[number];
 
 const ENTITY_PERMISSION: Record<NotificationEntityType, string> = {
   IMPLEMENTATION: PERMISSIONS.IMPLEMENTATIONS,
   ACTIVITY: PERMISSIONS.ACTIVITIES,
   TICKET: PERMISSIONS.OCCURRENCES,
+  DAILY_REPORT: PERMISSIONS.DAILY_REPORTS,
 };
 
 export interface NotificationDraft {

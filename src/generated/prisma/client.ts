@@ -244,6 +244,37 @@ export type ImplementationRequirementEvidenceType = Prisma.ImplementationRequire
  */
 export type ImplementationFormSnapshot = Prisma.ImplementationFormSnapshotModel
 /**
+ * Model DailyReportWeatherCondition
+ * Condições climáticas configuráveis (Claro / Praticável, Chuvoso / Não praticável...).
+ */
+export type DailyReportWeatherCondition = Prisma.DailyReportWeatherConditionModel
+/**
+ * Model DailyReport
+ * Unicidade de (implementation_id, report_date) entre diários não excluídos:
+ * índice parcial daily_reports_one_per_day_idx (migration).
+ */
+export type DailyReport = Prisma.DailyReportModel
+/**
+ * Model DailyReportLabor
+ * 
+ */
+export type DailyReportLabor = Prisma.DailyReportLaborModel
+/**
+ * Model DailyReportActivity
+ * 
+ */
+export type DailyReportActivity = Prisma.DailyReportActivityModel
+/**
+ * Model DailyReportPhoto
+ * 
+ */
+export type DailyReportPhoto = Prisma.DailyReportPhotoModel
+/**
+ * Model DailyReportRevision
+ * Fotografia imutável do conteúdo de cada aprovação (integridade e retificação).
+ */
+export type DailyReportRevision = Prisma.DailyReportRevisionModel
+/**
  * Model ImplementationFormField
  * 
  */

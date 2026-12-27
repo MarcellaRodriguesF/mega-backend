@@ -409,6 +409,7 @@ export type ImplementationWhereInput = {
   activities?: Prisma.ActivityListRelationFilter
   documents?: Prisma.ImplementationDocumentListRelationFilter
   events?: Prisma.ImplementationEventListRelationFilter
+  dailyReports?: Prisma.DailyReportListRelationFilter
 }
 
 export type ImplementationOrderByWithRelationInput = {
@@ -455,6 +456,7 @@ export type ImplementationOrderByWithRelationInput = {
   activities?: Prisma.ActivityOrderByRelationAggregateInput
   documents?: Prisma.ImplementationDocumentOrderByRelationAggregateInput
   events?: Prisma.ImplementationEventOrderByRelationAggregateInput
+  dailyReports?: Prisma.DailyReportOrderByRelationAggregateInput
 }
 
 export type ImplementationWhereUniqueInput = Prisma.AtLeast<{
@@ -504,6 +506,7 @@ export type ImplementationWhereUniqueInput = Prisma.AtLeast<{
   activities?: Prisma.ActivityListRelationFilter
   documents?: Prisma.ImplementationDocumentListRelationFilter
   events?: Prisma.ImplementationEventListRelationFilter
+  dailyReports?: Prisma.DailyReportListRelationFilter
 }, "id">
 
 export type ImplementationOrderByWithAggregationInput = {
@@ -619,6 +622,7 @@ export type ImplementationCreateInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateInput = {
@@ -658,6 +662,7 @@ export type ImplementationUncheckedCreateInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUpdateInput = {
@@ -697,6 +702,7 @@ export type ImplementationUpdateInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateInput = {
@@ -736,6 +742,7 @@ export type ImplementationUncheckedUpdateInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationCreateManyInput = {
@@ -1317,6 +1324,20 @@ export type ImplementationUpdateOneWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImplementationUpdateToOneWithWhereWithoutActivitiesInput, Prisma.ImplementationUpdateWithoutActivitiesInput>, Prisma.ImplementationUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type ImplementationCreateNestedOneWithoutDailyReportsInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutDailyReportsInput, Prisma.ImplementationUncheckedCreateWithoutDailyReportsInput>
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutDailyReportsInput
+  connect?: Prisma.ImplementationWhereUniqueInput
+}
+
+export type ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImplementationCreateWithoutDailyReportsInput, Prisma.ImplementationUncheckedCreateWithoutDailyReportsInput>
+  connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutDailyReportsInput
+  upsert?: Prisma.ImplementationUpsertWithoutDailyReportsInput
+  connect?: Prisma.ImplementationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImplementationUpdateToOneWithWhereWithoutDailyReportsInput, Prisma.ImplementationUpdateWithoutDailyReportsInput>, Prisma.ImplementationUncheckedUpdateWithoutDailyReportsInput>
+}
+
 export type ImplementationCreateWithoutResponsibleUserInput = {
   id?: string
   name: string
@@ -1353,6 +1374,7 @@ export type ImplementationCreateWithoutResponsibleUserInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutResponsibleUserInput = {
@@ -1391,6 +1413,7 @@ export type ImplementationUncheckedCreateWithoutResponsibleUserInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutResponsibleUserInput = {
@@ -1439,6 +1462,7 @@ export type ImplementationCreateWithoutResponsibleAssignedByInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutResponsibleAssignedByInput = {
@@ -1477,6 +1501,7 @@ export type ImplementationUncheckedCreateWithoutResponsibleAssignedByInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutResponsibleAssignedByInput = {
@@ -1525,6 +1550,7 @@ export type ImplementationCreateWithoutReceivedByInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutReceivedByInput = {
@@ -1563,6 +1589,7 @@ export type ImplementationUncheckedCreateWithoutReceivedByInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutReceivedByInput = {
@@ -1697,6 +1724,7 @@ export type ImplementationCreateWithoutCompanyInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutCompanyInput = {
@@ -1735,6 +1763,7 @@ export type ImplementationUncheckedCreateWithoutCompanyInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutCompanyInput = {
@@ -1799,6 +1828,7 @@ export type ImplementationCreateWithoutInitialProviderInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutInitialProviderInput = {
@@ -1837,6 +1867,7 @@ export type ImplementationUncheckedCreateWithoutInitialProviderInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutInitialProviderInput = {
@@ -1901,6 +1932,7 @@ export type ImplementationCreateWithoutUnitInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutUnitInput = {
@@ -1939,6 +1971,7 @@ export type ImplementationUncheckedCreateWithoutUnitInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutUnitInput = {
@@ -2003,6 +2036,7 @@ export type ImplementationCreateWithoutTemplateInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutTemplateInput = {
@@ -2041,6 +2075,7 @@ export type ImplementationUncheckedCreateWithoutTemplateInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutTemplateInput = {
@@ -2105,6 +2140,7 @@ export type ImplementationCreateWithoutDocumentsInput = {
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutDocumentsInput = {
@@ -2143,6 +2179,7 @@ export type ImplementationUncheckedCreateWithoutDocumentsInput = {
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutDocumentsInput = {
@@ -2197,6 +2234,7 @@ export type ImplementationUpdateWithoutDocumentsInput = {
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutDocumentsInput = {
@@ -2235,6 +2273,7 @@ export type ImplementationUncheckedUpdateWithoutDocumentsInput = {
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationCreateWithoutEventsInput = {
@@ -2273,6 +2312,7 @@ export type ImplementationCreateWithoutEventsInput = {
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutEventsInput = {
@@ -2311,6 +2351,7 @@ export type ImplementationUncheckedCreateWithoutEventsInput = {
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutEventsInput = {
@@ -2365,6 +2406,7 @@ export type ImplementationUpdateWithoutEventsInput = {
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutEventsInput = {
@@ -2403,6 +2445,7 @@ export type ImplementationUncheckedUpdateWithoutEventsInput = {
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationCreateWithoutStagesInput = {
@@ -2441,6 +2484,7 @@ export type ImplementationCreateWithoutStagesInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutStagesInput = {
@@ -2479,6 +2523,7 @@ export type ImplementationUncheckedCreateWithoutStagesInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutStagesInput = {
@@ -2533,6 +2578,7 @@ export type ImplementationUpdateWithoutStagesInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutStagesInput = {
@@ -2571,6 +2617,7 @@ export type ImplementationUncheckedUpdateWithoutStagesInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationCreateWithoutActivitiesInput = {
@@ -2609,6 +2656,7 @@ export type ImplementationCreateWithoutActivitiesInput = {
   stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationUncheckedCreateWithoutActivitiesInput = {
@@ -2647,6 +2695,7 @@ export type ImplementationUncheckedCreateWithoutActivitiesInput = {
   stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
   documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
   events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutImplementationInput
 }
 
 export type ImplementationCreateOrConnectWithoutActivitiesInput = {
@@ -2701,6 +2750,7 @@ export type ImplementationUpdateWithoutActivitiesInput = {
   stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutActivitiesInput = {
@@ -2737,6 +2787,179 @@ export type ImplementationUncheckedUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationCreateWithoutDailyReportsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unit?: Prisma.UnitCreateNestedOneWithoutImplementationsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutImplementationsInput
+  template?: Prisma.TemplateCreateNestedOneWithoutImplementationsInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialImplementationsInput
+  responsibleUser?: Prisma.UserCreateNestedOneWithoutOwnedImplementationsInput
+  responsibleAssignedBy?: Prisma.UserCreateNestedOneWithoutAssignedImplementationsInput
+  receivedBy?: Prisma.UserCreateNestedOneWithoutReceivedImplementationsInput
+  stages?: Prisma.ImplementationStageCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationUncheckedCreateWithoutDailyReportsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  unitId?: string | null
+  companyId?: string | null
+  templateId?: string | null
+  status?: $Enums.ImplementationStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  originalExpectedCompletionAt?: Date | string | null
+  currentExpectedCompletionAt?: Date | string | null
+  commercialNotes?: string | null
+  responsibleUserId?: string | null
+  responsibleAssignedById?: string | null
+  responsibleAssignedAt?: Date | string | null
+  receivedAt?: Date | string | null
+  receivedById?: string | null
+  templateName?: string | null
+  templateDescription?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stages?: Prisma.ImplementationStageUncheckedCreateNestedManyWithoutImplementationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutImplementationInput
+  documents?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutImplementationInput
+  events?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutImplementationInput
+}
+
+export type ImplementationCreateOrConnectWithoutDailyReportsInput = {
+  where: Prisma.ImplementationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutDailyReportsInput, Prisma.ImplementationUncheckedCreateWithoutDailyReportsInput>
+}
+
+export type ImplementationUpsertWithoutDailyReportsInput = {
+  update: Prisma.XOR<Prisma.ImplementationUpdateWithoutDailyReportsInput, Prisma.ImplementationUncheckedUpdateWithoutDailyReportsInput>
+  create: Prisma.XOR<Prisma.ImplementationCreateWithoutDailyReportsInput, Prisma.ImplementationUncheckedCreateWithoutDailyReportsInput>
+  where?: Prisma.ImplementationWhereInput
+}
+
+export type ImplementationUpdateToOneWithWhereWithoutDailyReportsInput = {
+  where?: Prisma.ImplementationWhereInput
+  data: Prisma.XOR<Prisma.ImplementationUpdateWithoutDailyReportsInput, Prisma.ImplementationUncheckedUpdateWithoutDailyReportsInput>
+}
+
+export type ImplementationUpdateWithoutDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unit?: Prisma.UnitUpdateOneWithoutImplementationsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutImplementationsNestedInput
+  template?: Prisma.TemplateUpdateOneWithoutImplementationsNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialImplementationsNestedInput
+  responsibleUser?: Prisma.UserUpdateOneWithoutOwnedImplementationsNestedInput
+  responsibleAssignedBy?: Prisma.UserUpdateOneWithoutAssignedImplementationsNestedInput
+  receivedBy?: Prisma.UserUpdateOneWithoutReceivedImplementationsNestedInput
+  stages?: Prisma.ImplementationStageUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
+  documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
+  events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+}
+
+export type ImplementationUncheckedUpdateWithoutDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumImplementationStatusFieldUpdateOperationsInput | $Enums.ImplementationStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentExpectedCompletionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commercialNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleAssignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stages?: Prisma.ImplementationStageUncheckedUpdateManyWithoutImplementationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
 }
@@ -2879,6 +3102,7 @@ export type ImplementationUpdateWithoutResponsibleUserInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutResponsibleUserInput = {
@@ -2917,6 +3141,7 @@ export type ImplementationUncheckedUpdateWithoutResponsibleUserInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutResponsibleUserInput = {
@@ -2989,6 +3214,7 @@ export type ImplementationUpdateWithoutResponsibleAssignedByInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutResponsibleAssignedByInput = {
@@ -3027,6 +3253,7 @@ export type ImplementationUncheckedUpdateWithoutResponsibleAssignedByInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByInput = {
@@ -3099,6 +3326,7 @@ export type ImplementationUpdateWithoutReceivedByInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutReceivedByInput = {
@@ -3137,6 +3365,7 @@ export type ImplementationUncheckedUpdateWithoutReceivedByInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutReceivedByInput = {
@@ -3243,6 +3472,7 @@ export type ImplementationUpdateWithoutCompanyInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutCompanyInput = {
@@ -3281,6 +3511,7 @@ export type ImplementationUncheckedUpdateWithoutCompanyInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutCompanyInput = {
@@ -3387,6 +3618,7 @@ export type ImplementationUpdateWithoutInitialProviderInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutInitialProviderInput = {
@@ -3425,6 +3657,7 @@ export type ImplementationUncheckedUpdateWithoutInitialProviderInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutInitialProviderInput = {
@@ -3531,6 +3764,7 @@ export type ImplementationUpdateWithoutUnitInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutUnitInput = {
@@ -3569,6 +3803,7 @@ export type ImplementationUncheckedUpdateWithoutUnitInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutUnitInput = {
@@ -3675,6 +3910,7 @@ export type ImplementationUpdateWithoutTemplateInput = {
   activities?: Prisma.ActivityUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateWithoutTemplateInput = {
@@ -3713,6 +3949,7 @@ export type ImplementationUncheckedUpdateWithoutTemplateInput = {
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutImplementationNestedInput
   documents?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutImplementationNestedInput
   events?: Prisma.ImplementationEventUncheckedUpdateManyWithoutImplementationNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutImplementationNestedInput
 }
 
 export type ImplementationUncheckedUpdateManyWithoutTemplateInput = {
@@ -3759,6 +3996,7 @@ export type ImplementationCountOutputType = {
   activities: number
   documents: number
   events: number
+  dailyReports: number
 }
 
 export type ImplementationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3766,6 +4004,7 @@ export type ImplementationCountOutputTypeSelect<ExtArgs extends runtime.Types.Ex
   activities?: boolean | ImplementationCountOutputTypeCountActivitiesArgs
   documents?: boolean | ImplementationCountOutputTypeCountDocumentsArgs
   events?: boolean | ImplementationCountOutputTypeCountEventsArgs
+  dailyReports?: boolean | ImplementationCountOutputTypeCountDailyReportsArgs
 }
 
 /**
@@ -3804,6 +4043,13 @@ export type ImplementationCountOutputTypeCountDocumentsArgs<ExtArgs extends runt
  */
 export type ImplementationCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ImplementationEventWhereInput
+}
+
+/**
+ * ImplementationCountOutputType without action
+ */
+export type ImplementationCountOutputTypeCountDailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportWhereInput
 }
 
 
@@ -3851,6 +4097,7 @@ export type ImplementationSelect<ExtArgs extends runtime.Types.Extensions.Intern
   activities?: boolean | Prisma.Implementation$activitiesArgs<ExtArgs>
   documents?: boolean | Prisma.Implementation$documentsArgs<ExtArgs>
   events?: boolean | Prisma.Implementation$eventsArgs<ExtArgs>
+  dailyReports?: boolean | Prisma.Implementation$dailyReportsArgs<ExtArgs>
   _count?: boolean | Prisma.ImplementationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["implementation"]>
 
@@ -3986,6 +4233,7 @@ export type ImplementationInclude<ExtArgs extends runtime.Types.Extensions.Inter
   activities?: boolean | Prisma.Implementation$activitiesArgs<ExtArgs>
   documents?: boolean | Prisma.Implementation$documentsArgs<ExtArgs>
   events?: boolean | Prisma.Implementation$eventsArgs<ExtArgs>
+  dailyReports?: boolean | Prisma.Implementation$dailyReportsArgs<ExtArgs>
   _count?: boolean | Prisma.ImplementationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ImplementationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4021,6 +4269,7 @@ export type $ImplementationPayload<ExtArgs extends runtime.Types.Extensions.Inte
     activities: Prisma.$ActivityPayload<ExtArgs>[]
     documents: Prisma.$ImplementationDocumentPayload<ExtArgs>[]
     events: Prisma.$ImplementationEventPayload<ExtArgs>[]
+    dailyReports: Prisma.$DailyReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4460,6 +4709,7 @@ export interface Prisma__ImplementationClient<T, Null = never, ExtArgs extends r
   activities<T extends Prisma.Implementation$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Implementation$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.Implementation$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailyReports<T extends Prisma.Implementation$dailyReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Implementation$dailyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5148,6 +5398,30 @@ export type Implementation$eventsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ImplementationEventScalarFieldEnum | Prisma.ImplementationEventScalarFieldEnum[]
+}
+
+/**
+ * Implementation.dailyReports
+ */
+export type Implementation$dailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReport
+   */
+  select?: Prisma.DailyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReport
+   */
+  omit?: Prisma.DailyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportInclude<ExtArgs> | null
+  where?: Prisma.DailyReportWhereInput
+  orderBy?: Prisma.DailyReportOrderByWithRelationInput | Prisma.DailyReportOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportScalarFieldEnum | Prisma.DailyReportScalarFieldEnum[]
 }
 
 /**

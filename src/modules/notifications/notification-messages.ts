@@ -22,6 +22,10 @@ export const NOTIFICATION_TYPES = {
   TICKET_ASSIGNED: "TICKET_ASSIGNED",
   TICKET_UNASSIGNED: "TICKET_UNASSIGNED",
   TICKET_STATUS_CHANGED: "TICKET_STATUS_CHANGED",
+  DAILY_REPORT_SUBMITTED: "DAILY_REPORT_SUBMITTED",
+  DAILY_REPORT_APPROVED: "DAILY_REPORT_APPROVED",
+  DAILY_REPORT_REJECTED: "DAILY_REPORT_REJECTED",
+  DAILY_REPORT_RECTIFICATION_OPENED: "DAILY_REPORT_RECTIFICATION_OPENED",
   // Automáticas (worker), desligadas até a definição de negócio.
   ACTIVITY_DUE_SOON: "ACTIVITY_DUE_SOON",
   ACTIVITY_OVERDUE: "ACTIVITY_OVERDUE",
@@ -167,5 +171,43 @@ export const ticketNotifications = {
     message: `Chamado #${ticket.number} “${ticket.name}”: ${TICKET_STATUS_LABEL[from] ?? from} → ${TICKET_STATUS_LABEL[toStatus] ?? toStatus}.`,
     entityType: "TICKET",
     entityId: ticket.id,
+  }),
+};
+
+type DailyReportRef = { id: string; number: number; reportDate: Date; implementationName: string };
+const reportLabel = (report: DailyReportRef) => `Diário nº ${report.number} (${day(report.reportDate)}) de “${report.implementationName}”`;
+
+export const dailyReportNotifications = {
+  submitted: (to: To, report: DailyReportRef, actorName: string): NotificationDraft => ({
+    userId: to,
+    type: NOTIFICATION_TYPES.DAILY_REPORT_SUBMITTED,
+    title: "Diário de obra enviado para análise",
+    message: `${actorName} enviou o ${reportLabel(report)} para análise.`,
+    entityType: "DAILY_REPORT",
+    entityId: report.id,
+  }),
+  approved: (to: To, report: DailyReportRef, actorName: string): NotificationDraft => ({
+    userId: to,
+    type: NOTIFICATION_TYPES.DAILY_REPORT_APPROVED,
+    title: "Diário de obra aprovado",
+    message: `${actorName} aprovou o ${reportLabel(report)}.`,
+    entityType: "DAILY_REPORT",
+    entityId: report.id,
+  }),
+  rejected: (to: To, report: DailyReportRef, actorName: string, reason: string): NotificationDraft => ({
+    userId: to,
+    type: NOTIFICATION_TYPES.DAILY_REPORT_REJECTED,
+    title: "Diário de obra reprovado",
+    message: `${actorName} reprovou o ${reportLabel(report)}. Motivo: ${reason}`,
+    entityType: "DAILY_REPORT",
+    entityId: report.id,
+  }),
+  rectificationOpened: (to: To, report: DailyReportRef, actorName: string, reason: string): NotificationDraft => ({
+    userId: to,
+    type: NOTIFICATION_TYPES.DAILY_REPORT_RECTIFICATION_OPENED,
+    title: "Diário de obra em retificação",
+    message: `${actorName} abriu retificação do ${reportLabel(report)}. Motivo: ${reason}`,
+    entityType: "DAILY_REPORT",
+    entityId: report.id,
   }),
 };

@@ -229,6 +229,10 @@ export type UserWhereInput = {
   deletedTickets?: Prisma.TicketListRelationFilter
   ticketEvents?: Prisma.TicketEventListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  createdDailyReports?: Prisma.DailyReportListRelationFilter
+  approvedDailyReports?: Prisma.DailyReportListRelationFilter
+  dailyReportLabor?: Prisma.DailyReportLaborListRelationFilter
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoListRelationFilter
   accessProfile?: Prisma.XOR<Prisma.AccessProfileScalarRelationFilter, Prisma.AccessProfileWhereInput>
 }
 
@@ -257,6 +261,10 @@ export type UserOrderByWithRelationInput = {
   deletedTickets?: Prisma.TicketOrderByRelationAggregateInput
   ticketEvents?: Prisma.TicketEventOrderByRelationAggregateInput
   authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  createdDailyReports?: Prisma.DailyReportOrderByRelationAggregateInput
+  approvedDailyReports?: Prisma.DailyReportOrderByRelationAggregateInput
+  dailyReportLabor?: Prisma.DailyReportLaborOrderByRelationAggregateInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoOrderByRelationAggregateInput
   accessProfile?: Prisma.AccessProfileOrderByWithRelationInput
 }
 
@@ -288,6 +296,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   deletedTickets?: Prisma.TicketListRelationFilter
   ticketEvents?: Prisma.TicketEventListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  createdDailyReports?: Prisma.DailyReportListRelationFilter
+  approvedDailyReports?: Prisma.DailyReportListRelationFilter
+  dailyReportLabor?: Prisma.DailyReportLaborListRelationFilter
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoListRelationFilter
   accessProfile?: Prisma.XOR<Prisma.AccessProfileScalarRelationFilter, Prisma.AccessProfileWhereInput>
 }, "id" | "email">
 
@@ -345,6 +357,10 @@ export type UserCreateInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -373,6 +389,10 @@ export type UserUncheckedCreateInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUpdateInput = {
@@ -399,6 +419,10 @@ export type UserUpdateInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -427,6 +451,10 @@ export type UserUncheckedUpdateInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -810,6 +838,70 @@ export type UserUpdateOneRequiredWithoutActivityAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivityAssignmentsInput, Prisma.UserUpdateWithoutActivityAssignmentsInput>, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedDailyReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedDailyReportsInput, Prisma.UserUncheckedCreateWithoutCreatedDailyReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedDailyReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedDailyReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyReportsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedDailyReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedDailyReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedDailyReportsInput, Prisma.UserUncheckedCreateWithoutCreatedDailyReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedDailyReportsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedDailyReportsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedDailyReportsInput, Prisma.UserUpdateWithoutCreatedDailyReportsInput>, Prisma.UserUncheckedUpdateWithoutCreatedDailyReportsInput>
+}
+
+export type UserUpdateOneWithoutApprovedDailyReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyReportsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedDailyReportsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedDailyReportsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedDailyReportsInput, Prisma.UserUpdateWithoutApprovedDailyReportsInput>, Prisma.UserUncheckedUpdateWithoutApprovedDailyReportsInput>
+}
+
+export type UserCreateNestedOneWithoutDailyReportLaborInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDailyReportLaborInput, Prisma.UserUncheckedCreateWithoutDailyReportLaborInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDailyReportLaborInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutDailyReportLaborNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDailyReportLaborInput, Prisma.UserUncheckedCreateWithoutDailyReportLaborInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDailyReportLaborInput
+  upsert?: Prisma.UserUpsertWithoutDailyReportLaborInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDailyReportLaborInput, Prisma.UserUpdateWithoutDailyReportLaborInput>, Prisma.UserUncheckedUpdateWithoutDailyReportLaborInput>
+}
+
+export type UserCreateNestedOneWithoutUploadedDailyReportPhotosInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedDailyReportPhotosInput, Prisma.UserUncheckedCreateWithoutUploadedDailyReportPhotosInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedDailyReportPhotosInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutUploadedDailyReportPhotosNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedDailyReportPhotosInput, Prisma.UserUncheckedCreateWithoutUploadedDailyReportPhotosInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedDailyReportPhotosInput
+  upsert?: Prisma.UserUpsertWithoutUploadedDailyReportPhotosInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUploadedDailyReportPhotosInput, Prisma.UserUpdateWithoutUploadedDailyReportPhotosInput>, Prisma.UserUncheckedUpdateWithoutUploadedDailyReportPhotosInput>
+}
+
 export type UserCreateWithoutAuthSessionsInput = {
   id?: string
   name?: string | null
@@ -833,6 +925,10 @@ export type UserCreateWithoutAuthSessionsInput = {
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -860,6 +956,10 @@ export type UserUncheckedCreateWithoutAuthSessionsInput = {
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAuthSessionsInput = {
@@ -901,6 +1001,10 @@ export type UserUpdateWithoutAuthSessionsInput = {
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -928,6 +1032,10 @@ export type UserUncheckedUpdateWithoutAuthSessionsInput = {
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutAccessProfileInput = {
@@ -954,6 +1062,10 @@ export type UserCreateWithoutAccessProfileInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutAccessProfileInput = {
@@ -980,6 +1092,10 @@ export type UserUncheckedCreateWithoutAccessProfileInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAccessProfileInput = {
@@ -1046,6 +1162,10 @@ export type UserCreateWithoutAssignedOpportunitiesInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1073,6 +1193,10 @@ export type UserUncheckedCreateWithoutAssignedOpportunitiesInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedOpportunitiesInput = {
@@ -1114,6 +1238,10 @@ export type UserUpdateWithoutAssignedOpportunitiesInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1141,6 +1269,10 @@ export type UserUncheckedUpdateWithoutAssignedOpportunitiesInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutOwnedImplementationsInput = {
@@ -1166,6 +1298,10 @@ export type UserCreateWithoutOwnedImplementationsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1193,6 +1329,10 @@ export type UserUncheckedCreateWithoutOwnedImplementationsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutOwnedImplementationsInput = {
@@ -1223,6 +1363,10 @@ export type UserCreateWithoutAssignedImplementationsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1250,6 +1394,10 @@ export type UserUncheckedCreateWithoutAssignedImplementationsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedImplementationsInput = {
@@ -1280,6 +1428,10 @@ export type UserCreateWithoutReceivedImplementationsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1307,6 +1459,10 @@ export type UserUncheckedCreateWithoutReceivedImplementationsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutReceivedImplementationsInput = {
@@ -1348,6 +1504,10 @@ export type UserUpdateWithoutOwnedImplementationsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1375,6 +1535,10 @@ export type UserUncheckedUpdateWithoutOwnedImplementationsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUpsertWithoutAssignedImplementationsInput = {
@@ -1411,6 +1575,10 @@ export type UserUpdateWithoutAssignedImplementationsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1438,6 +1606,10 @@ export type UserUncheckedUpdateWithoutAssignedImplementationsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUpsertWithoutReceivedImplementationsInput = {
@@ -1474,6 +1646,10 @@ export type UserUpdateWithoutReceivedImplementationsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1501,6 +1677,10 @@ export type UserUncheckedUpdateWithoutReceivedImplementationsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1526,6 +1706,10 @@ export type UserCreateWithoutNotificationsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1553,6 +1737,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1594,6 +1782,10 @@ export type UserUpdateWithoutNotificationsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1621,6 +1813,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutUploadedImplementationDocumentsInput = {
@@ -1646,6 +1842,10 @@ export type UserCreateWithoutUploadedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1673,6 +1873,10 @@ export type UserUncheckedCreateWithoutUploadedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedImplementationDocumentsInput = {
@@ -1703,6 +1907,10 @@ export type UserCreateWithoutDeletedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1730,6 +1938,10 @@ export type UserUncheckedCreateWithoutDeletedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutDeletedImplementationDocumentsInput = {
@@ -1771,6 +1983,10 @@ export type UserUpdateWithoutUploadedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1798,6 +2014,10 @@ export type UserUncheckedUpdateWithoutUploadedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUpsertWithoutDeletedImplementationDocumentsInput = {
@@ -1834,6 +2054,10 @@ export type UserUpdateWithoutDeletedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1861,6 +2085,10 @@ export type UserUncheckedUpdateWithoutDeletedImplementationDocumentsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutImplementationEventsInput = {
@@ -1886,6 +2114,10 @@ export type UserCreateWithoutImplementationEventsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1913,6 +2145,10 @@ export type UserUncheckedCreateWithoutImplementationEventsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutImplementationEventsInput = {
@@ -1954,6 +2190,10 @@ export type UserUpdateWithoutImplementationEventsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -1981,6 +2221,10 @@ export type UserUncheckedUpdateWithoutImplementationEventsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutAssignedTicketsInput = {
@@ -2006,6 +2250,10 @@ export type UserCreateWithoutAssignedTicketsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2033,6 +2281,10 @@ export type UserUncheckedCreateWithoutAssignedTicketsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTicketsInput = {
@@ -2063,6 +2315,10 @@ export type UserCreateWithoutCreatedTicketsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2090,6 +2346,10 @@ export type UserUncheckedCreateWithoutCreatedTicketsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTicketsInput = {
@@ -2120,6 +2380,10 @@ export type UserCreateWithoutDeletedTicketsInput = {
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2147,6 +2411,10 @@ export type UserUncheckedCreateWithoutDeletedTicketsInput = {
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutDeletedTicketsInput = {
@@ -2188,6 +2456,10 @@ export type UserUpdateWithoutAssignedTicketsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2215,6 +2487,10 @@ export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedTicketsInput = {
@@ -2251,6 +2527,10 @@ export type UserUpdateWithoutCreatedTicketsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2278,6 +2558,10 @@ export type UserUncheckedUpdateWithoutCreatedTicketsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUpsertWithoutDeletedTicketsInput = {
@@ -2314,6 +2598,10 @@ export type UserUpdateWithoutDeletedTicketsInput = {
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2341,6 +2629,10 @@ export type UserUncheckedUpdateWithoutDeletedTicketsInput = {
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutTicketEventsInput = {
@@ -2366,6 +2658,10 @@ export type UserCreateWithoutTicketEventsInput = {
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2393,6 +2689,10 @@ export type UserUncheckedCreateWithoutTicketEventsInput = {
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutTicketEventsInput = {
@@ -2434,6 +2734,10 @@ export type UserUpdateWithoutTicketEventsInput = {
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2461,6 +2765,10 @@ export type UserUncheckedUpdateWithoutTicketEventsInput = {
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutCreatedActivityDependenciesInput = {
@@ -2486,6 +2794,10 @@ export type UserCreateWithoutCreatedActivityDependenciesInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2513,6 +2825,10 @@ export type UserUncheckedCreateWithoutCreatedActivityDependenciesInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedActivityDependenciesInput = {
@@ -2554,6 +2870,10 @@ export type UserUpdateWithoutCreatedActivityDependenciesInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2581,6 +2901,10 @@ export type UserUncheckedUpdateWithoutCreatedActivityDependenciesInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutActivityAssignmentsInput = {
@@ -2606,6 +2930,10 @@ export type UserCreateWithoutActivityAssignmentsInput = {
   deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
   accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2633,6 +2961,10 @@ export type UserUncheckedCreateWithoutActivityAssignmentsInput = {
   deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
   ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutActivityAssignmentsInput = {
@@ -2674,6 +3006,10 @@ export type UserUpdateWithoutActivityAssignmentsInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
   accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -2701,6 +3037,554 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutCreatedDailyReportsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
+  accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutCreatedDailyReportsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  accessProfileId: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedDailyReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedDailyReportsInput, Prisma.UserUncheckedCreateWithoutCreatedDailyReportsInput>
+}
+
+export type UserCreateWithoutApprovedDailyReportsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
+  accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutApprovedDailyReportsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  accessProfileId: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedDailyReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyReportsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyReportsInput>
+}
+
+export type UserUpsertWithoutCreatedDailyReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedDailyReportsInput, Prisma.UserUncheckedUpdateWithoutCreatedDailyReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedDailyReportsInput, Prisma.UserUncheckedCreateWithoutCreatedDailyReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedDailyReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedDailyReportsInput, Prisma.UserUncheckedUpdateWithoutCreatedDailyReportsInput>
+}
+
+export type UserUpdateWithoutCreatedDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
+  accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  accessProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedDailyReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedDailyReportsInput, Prisma.UserUncheckedUpdateWithoutApprovedDailyReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyReportsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedDailyReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedDailyReportsInput, Prisma.UserUncheckedUpdateWithoutApprovedDailyReportsInput>
+}
+
+export type UserUpdateWithoutApprovedDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
+  accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  accessProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutDailyReportLaborInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoCreateNestedManyWithoutUploadedByInput
+  accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutDailyReportLaborInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  accessProfileId: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutDailyReportLaborInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDailyReportLaborInput, Prisma.UserUncheckedCreateWithoutDailyReportLaborInput>
+}
+
+export type UserUpsertWithoutDailyReportLaborInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDailyReportLaborInput, Prisma.UserUncheckedUpdateWithoutDailyReportLaborInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDailyReportLaborInput, Prisma.UserUncheckedCreateWithoutDailyReportLaborInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDailyReportLaborInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDailyReportLaborInput, Prisma.UserUncheckedUpdateWithoutDailyReportLaborInput>
+}
+
+export type UserUpdateWithoutDailyReportLaborInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
+  accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDailyReportLaborInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  accessProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutUploadedDailyReportPhotosInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborCreateNestedManyWithoutUserInput
+  accessProfile: Prisma.AccessProfileCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutUploadedDailyReportPhotosInput = {
+  id?: string
+  name?: string | null
+  email: string
+  passwordHash: string
+  accessProfileId: string
+  status?: string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutOwnerInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedCreateNestedManyWithoutActorInput
+  ownedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleUserInput
+  assignedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutResponsibleAssignedByInput
+  receivedImplementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  deletedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutDeletedByInput
+  ticketEvents?: Prisma.TicketEventUncheckedCreateNestedManyWithoutActorInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutApprovedByInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutUploadedDailyReportPhotosInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedDailyReportPhotosInput, Prisma.UserUncheckedCreateWithoutUploadedDailyReportPhotosInput>
+}
+
+export type UserUpsertWithoutUploadedDailyReportPhotosInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUploadedDailyReportPhotosInput, Prisma.UserUncheckedUpdateWithoutUploadedDailyReportPhotosInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedDailyReportPhotosInput, Prisma.UserUncheckedCreateWithoutUploadedDailyReportPhotosInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUploadedDailyReportPhotosInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUploadedDailyReportPhotosInput, Prisma.UserUncheckedUpdateWithoutUploadedDailyReportPhotosInput>
+}
+
+export type UserUpdateWithoutUploadedDailyReportPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  accessProfile?: Prisma.AccessProfileUpdateOneRequiredWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUploadedDailyReportPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  accessProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutOwnerNestedInput
+  activityAssignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedImplementationDocuments?: Prisma.ImplementationDocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  implementationEvents?: Prisma.ImplementationEventUncheckedUpdateManyWithoutActorNestedInput
+  ownedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  assignedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutResponsibleAssignedByNestedInput
+  receivedImplementations?: Prisma.ImplementationUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdActivityDependencies?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTickets?: Prisma.TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
+  ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyAccessProfileInput = {
@@ -2738,6 +3622,10 @@ export type UserUpdateWithoutAccessProfileInput = {
   deletedTickets?: Prisma.TicketUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccessProfileInput = {
@@ -2764,6 +3652,10 @@ export type UserUncheckedUpdateWithoutAccessProfileInput = {
   deletedTickets?: Prisma.TicketUncheckedUpdateManyWithoutDeletedByNestedInput
   ticketEvents?: Prisma.TicketEventUncheckedUpdateManyWithoutActorNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedDailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput
+  dailyReportLabor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDailyReportPhotos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutAccessProfileInput = {
@@ -2798,6 +3690,10 @@ export type UserCountOutputType = {
   deletedTickets: number
   ticketEvents: number
   authSessions: number
+  createdDailyReports: number
+  approvedDailyReports: number
+  dailyReportLabor: number
+  uploadedDailyReportPhotos: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2816,6 +3712,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   deletedTickets?: boolean | UserCountOutputTypeCountDeletedTicketsArgs
   ticketEvents?: boolean | UserCountOutputTypeCountTicketEventsArgs
   authSessions?: boolean | UserCountOutputTypeCountAuthSessionsArgs
+  createdDailyReports?: boolean | UserCountOutputTypeCountCreatedDailyReportsArgs
+  approvedDailyReports?: boolean | UserCountOutputTypeCountApprovedDailyReportsArgs
+  dailyReportLabor?: boolean | UserCountOutputTypeCountDailyReportLaborArgs
+  uploadedDailyReportPhotos?: boolean | UserCountOutputTypeCountUploadedDailyReportPhotosArgs
 }
 
 /**
@@ -2933,6 +3833,34 @@ export type UserCountOutputTypeCountAuthSessionsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.AuthSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedDailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedDailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDailyReportLaborArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportLaborWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUploadedDailyReportPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportPhotoWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2959,6 +3887,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   deletedTickets?: boolean | Prisma.User$deletedTicketsArgs<ExtArgs>
   ticketEvents?: boolean | Prisma.User$ticketEventsArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
+  createdDailyReports?: boolean | Prisma.User$createdDailyReportsArgs<ExtArgs>
+  approvedDailyReports?: boolean | Prisma.User$approvedDailyReportsArgs<ExtArgs>
+  dailyReportLabor?: boolean | Prisma.User$dailyReportLaborArgs<ExtArgs>
+  uploadedDailyReportPhotos?: boolean | Prisma.User$uploadedDailyReportPhotosArgs<ExtArgs>
   accessProfile?: boolean | Prisma.AccessProfileDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -3018,6 +3950,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   deletedTickets?: boolean | Prisma.User$deletedTicketsArgs<ExtArgs>
   ticketEvents?: boolean | Prisma.User$ticketEventsArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
+  createdDailyReports?: boolean | Prisma.User$createdDailyReportsArgs<ExtArgs>
+  approvedDailyReports?: boolean | Prisma.User$approvedDailyReportsArgs<ExtArgs>
+  dailyReportLabor?: boolean | Prisma.User$dailyReportLaborArgs<ExtArgs>
+  uploadedDailyReportPhotos?: boolean | Prisma.User$uploadedDailyReportPhotosArgs<ExtArgs>
   accessProfile?: boolean | Prisma.AccessProfileDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -3046,6 +3982,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     deletedTickets: Prisma.$TicketPayload<ExtArgs>[]
     ticketEvents: Prisma.$TicketEventPayload<ExtArgs>[]
     authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    createdDailyReports: Prisma.$DailyReportPayload<ExtArgs>[]
+    approvedDailyReports: Prisma.$DailyReportPayload<ExtArgs>[]
+    dailyReportLabor: Prisma.$DailyReportLaborPayload<ExtArgs>[]
+    uploadedDailyReportPhotos: Prisma.$DailyReportPhotoPayload<ExtArgs>[]
     accessProfile: Prisma.$AccessProfilePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -3467,6 +4407,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   deletedTickets<T extends Prisma.User$deletedTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$deletedTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ticketEvents<T extends Prisma.User$ticketEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ticketEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authSessions<T extends Prisma.User$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdDailyReports<T extends Prisma.User$createdDailyReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdDailyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedDailyReports<T extends Prisma.User$approvedDailyReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedDailyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailyReportLabor<T extends Prisma.User$dailyReportLaborArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dailyReportLaborArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportLaborPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  uploadedDailyReportPhotos<T extends Prisma.User$uploadedDailyReportPhotosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedDailyReportPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accessProfile<T extends Prisma.AccessProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccessProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__AccessProfileClient<runtime.Types.Result.GetResult<Prisma.$AccessProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4264,6 +5208,102 @@ export type User$authSessionsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.createdDailyReports
+ */
+export type User$createdDailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReport
+   */
+  select?: Prisma.DailyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReport
+   */
+  omit?: Prisma.DailyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportInclude<ExtArgs> | null
+  where?: Prisma.DailyReportWhereInput
+  orderBy?: Prisma.DailyReportOrderByWithRelationInput | Prisma.DailyReportOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportScalarFieldEnum | Prisma.DailyReportScalarFieldEnum[]
+}
+
+/**
+ * User.approvedDailyReports
+ */
+export type User$approvedDailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReport
+   */
+  select?: Prisma.DailyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReport
+   */
+  omit?: Prisma.DailyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportInclude<ExtArgs> | null
+  where?: Prisma.DailyReportWhereInput
+  orderBy?: Prisma.DailyReportOrderByWithRelationInput | Prisma.DailyReportOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportScalarFieldEnum | Prisma.DailyReportScalarFieldEnum[]
+}
+
+/**
+ * User.dailyReportLabor
+ */
+export type User$dailyReportLaborArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReportLabor
+   */
+  select?: Prisma.DailyReportLaborSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReportLabor
+   */
+  omit?: Prisma.DailyReportLaborOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportLaborInclude<ExtArgs> | null
+  where?: Prisma.DailyReportLaborWhereInput
+  orderBy?: Prisma.DailyReportLaborOrderByWithRelationInput | Prisma.DailyReportLaborOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportLaborWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportLaborScalarFieldEnum | Prisma.DailyReportLaborScalarFieldEnum[]
+}
+
+/**
+ * User.uploadedDailyReportPhotos
+ */
+export type User$uploadedDailyReportPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReportPhoto
+   */
+  select?: Prisma.DailyReportPhotoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReportPhoto
+   */
+  omit?: Prisma.DailyReportPhotoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportPhotoInclude<ExtArgs> | null
+  where?: Prisma.DailyReportPhotoWhereInput
+  orderBy?: Prisma.DailyReportPhotoOrderByWithRelationInput | Prisma.DailyReportPhotoOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportPhotoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportPhotoScalarFieldEnum | Prisma.DailyReportPhotoScalarFieldEnum[]
 }
 
 /**
