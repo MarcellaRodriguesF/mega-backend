@@ -19,6 +19,7 @@ model User {
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
   assignedOpportunities           Opportunity[]            @relation("OpportunityOwner")
+  passwordResetTokens             PasswordResetToken[]
   activityAssignments             ActivityAssignment[]
   uploadedImplementationDocuments ImplementationDocument[] @relation("ImplementationDocumentUploader")
   deletedImplementationDocuments  ImplementationDocument[] @relation("ImplementationDocumentDeleter")
@@ -47,6 +48,25 @@ model User {
 /// Sessão autenticada (Entrega 3). Cada login cria uma sessão; o refresh token
 /// é rotacionado a cada uso e somente o identificador atual (hash) é aceito.
 /// Apresentar um refresh token já substituído revoga a sessão (reutilização).
+/// Recuperação de senha: só o hash (SHA-256) do token é gravado; uso único e com validade.
+model PasswordResetToken {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  tokenHash     String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt     DateTime  @map("expires_at")
+  usedAt        DateTime? @map("used_at")
+  /// Substituído por uma solicitação mais nova (links antigos deixam de valer).
+  invalidatedAt DateTime? @map("invalidated_at")
+  requestedIp   String?   @map("requested_ip") @db.VarChar(64)
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
 model AuthSession {
   id                String    @id @default(uuid()) @db.Uuid
   userId            String    @map("user_id") @db.Uuid

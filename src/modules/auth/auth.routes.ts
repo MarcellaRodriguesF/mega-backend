@@ -18,6 +18,19 @@ authRouter.get("/me", authMiddleware, (req, res, next) => {
   authController.me(req, res).catch(next);
 });
 
+// Recuperação de senha: rotas públicas (sem sessão), com limites no service.
+authRouter.post("/forgot-password", (req, res, next) => {
+  authController.forgotPassword(req, res).catch(next);
+});
+
+authRouter.post("/reset-password/verify", (req, res, next) => {
+  authController.verifyResetToken(req, res).catch(next);
+});
+
+authRouter.post("/reset-password", (req, res, next) => {
+  authController.resetPassword(req, res).catch(next);
+});
+
 authRouter.post("/logout", (req, res, next) => {
   authController.logout(req, res).catch(next);
 });

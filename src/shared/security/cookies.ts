@@ -28,12 +28,17 @@ function base(): CookieOptions {
   return { httpOnly: true, secure: env.cookieSecure, sameSite: "lax" };
 }
 
-export function accessCookieOptions(): CookieOptions {
-  return { ...base(), path: "/", maxAge: env.jwtAccessTtlMs };
+/**
+ * persistent=false ("Manter conectado" desmarcado): cookie da sessão do
+ * navegador, sem maxAge, removido ao fechar o navegador. O prazo no servidor
+ * (tokens e sessão) não muda.
+ */
+export function accessCookieOptions(persistent = true): CookieOptions {
+  return { ...base(), path: "/", ...(persistent ? { maxAge: env.jwtAccessTtlMs } : {}) };
 }
 
-export function refreshCookieOptions(): CookieOptions {
-  return { ...base(), path: REFRESH_COOKIE_PATH, maxAge: env.jwtRefreshTtlMs };
+export function refreshCookieOptions(persistent = true): CookieOptions {
+  return { ...base(), path: REFRESH_COOKIE_PATH, ...(persistent ? { maxAge: env.jwtRefreshTtlMs } : {}) };
 }
 
 export function clearAccessCookieOptions(): CookieOptions {

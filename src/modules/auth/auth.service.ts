@@ -27,6 +27,8 @@ export interface IssuedTokens {
   accessToken: string;
   /** Ausente quando a sessão só emitiu novo access token (requisição simultânea). */
   refreshToken: string | null;
+  /** "Manter conectado": cookies persistentes (true) ou da sessão do navegador (false). */
+  persistent: boolean;
 }
 
 /**
@@ -84,7 +86,7 @@ export class AuthService {
     );
   }
 
-  async login({ email, password }: LoginInput, meta: ClientMeta) {
+  async login({ email, password, remember }: LoginInput, meta: ClientMeta) {
     const accountKey = email.trim().toLowerCase();
     const ipKey = meta.ip ?? "unknown";
     this.assertLoginAllowed(ipKey, accountKey);
@@ -123,7 +125,8 @@ export class AuthService {
 
     return {
       accessToken: signAccessToken({ userId: user.id, sessionId: session.id, accessProfileId: user.accessProfileId }),
-      refreshToken: signRefreshToken({ userId: user.id, sessionId: session.id, tokenId }),
+      refreshToken: signRefreshToken({ userId: user.id, sessionId: session.id, tokenId, persistent: remember }),
+      persistent: remember,
       user: {
         id: user.id,
         name: user.name,
@@ -165,6 +168,7 @@ export class AuthService {
     }
 
     const presentedHash = hashTokenId(claims.jti);
+    const persistent = claims.pst !== false;
     const accessToken = () =>
       signAccessToken({ userId: session.userId, sessionId: session.id, accessProfileId: session.user.accessProfileId });
 
@@ -179,20 +183,22 @@ export class AuthService {
       if (rotated) {
         return {
           accessToken: accessToken(),
-          refreshToken: signRefreshToken({ userId: session.userId, sessionId: session.id, tokenId: nextTokenId }),
+          refreshToken: signRefreshToken({ userId: session.userId, sessionId: session.id, tokenId: nextTokenId, persistent }),
+          persistent,
         };
       }
       // Outra requisição rotacionou entre a leitura e a gravação: reavalia.
-      return this.refreshAfterConcurrentRotation(session.id, presentedHash, accessToken);
+      return this.refreshAfterConcurrentRotation(session.id, presentedHash, accessToken, persistent);
     }
 
-    return this.refreshAfterConcurrentRotation(session.id, presentedHash, accessToken);
+    return this.refreshAfterConcurrentRotation(session.id, presentedHash, accessToken, persistent);
   }
 
   private async refreshAfterConcurrentRotation(
     sessionId: string,
     presentedHash: string,
     accessToken: () => string,
+    persistent: boolean,
   ): Promise<IssuedTokens> {
     const session = await this.authRepository.findSession(sessionId);
     const withinGrace =
@@ -205,7 +211,7 @@ export class AuthService {
       // Aba/requisição simultânea do mesmo navegador: o cookie novo já foi
       // entregue pela outra resposta; aqui só renovamos o access token.
       await this.authRepository.touchSession(sessionId);
-      return { accessToken: accessToken(), refreshToken: null };
+      return { accessToken: accessToken(), refreshToken: null, persistent };
     }
     await this.authRepository.revokeSession(sessionId, "REUSE_DETECTED");
     throw sessionInvalid("REFRESH_TOKEN_REUSED");

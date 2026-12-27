@@ -292,3 +292,13 @@ Detalhes em `docs/DASHBOARD-MAP-REPORTS.md`.
 - Quem recebe `HELP_MANAGE` além do administrador.
 - Gravar no cliente situação cadastral, CNAE, porte, telefone e e-mail (hoje só exibidos).
 - Contratar uma fonte de CNPJ com SLA para produção (as gratuitas não garantem disponibilidade).
+
+### Login e recuperação de senha (28/12/2026)
+
+**Definidas**
+- Recuperação por link enviado ao e-mail cadastrado, válido por 60 minutos e de uso único; a redefinição encerra as sessões abertas.
+- "Manter conectado" marcado por padrão (mantém o comportamento anterior de 7 dias).
+
+**🟡 EM VALIDAÇÃO**
+- Provedor de e-mail e remetente oficiais da MEGA.
+- Política de senha mais forte (hoje 8 a 100 caracteres, igual ao cadastro).

@@ -25,6 +25,8 @@ export interface RefreshClaims {
   sid: string;
   jti: string;
   typ: "refresh";
+  /** "Manter conectado": false = cookies só da sessão do navegador. Ausente (tokens antigos) = true. */
+  pst?: boolean;
 }
 
 // Lidos a cada chamada: os testes HTTP isolados definem o segredo em tempo de execução.
@@ -48,9 +50,9 @@ export function signAccessToken(input: { userId: string; sessionId: string; acce
   );
 }
 
-export function signRefreshToken(input: { userId: string; sessionId: string; tokenId: string }) {
+export function signRefreshToken(input: { userId: string; sessionId: string; tokenId: string; persistent?: boolean }) {
   return jwt.sign(
-    { sid: input.sessionId, typ: "refresh" },
+    { sid: input.sessionId, typ: "refresh", pst: input.persistent ?? true },
     refreshSecret(),
     { subject: input.userId, jwtid: input.tokenId, algorithm: ALGORITHM, expiresIn: Math.floor(env.jwtRefreshTtlMs / 1000) },
   );

@@ -47,10 +47,16 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model AuthSession
+ * Model PasswordResetToken
  * Sessão autenticada (Entrega 3). Cada login cria uma sessão; o refresh token
  * é rotacionado a cada uso e somente o identificador atual (hash) é aceito.
  * Apresentar um refresh token já substituído revoga a sessão (reutilização).
+ * Recuperação de senha: só o hash (SHA-256) do token é gravado; uso único e com validade.
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model AuthSession
+ * 
  */
 export type AuthSession = Prisma.AuthSessionModel
 /**

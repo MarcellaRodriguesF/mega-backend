@@ -107,6 +107,20 @@ function readTrustProxy(): boolean | number | string {
   return raw;
 }
 
+/**
+ * Endereço do frontend usado nos links enviados por e-mail (ex.: redefinição de
+ * senha). Padrão: primeira origem de CORS_ORIGINS. Obrigatório em produção para
+ * o envio de e-mails (validado no serviço de e-mail, sem impedir a API de subir).
+ */
+function readAppUrl(corsOrigins: string[]): string | null {
+  const raw = process.env.APP_URL?.trim();
+  const value = raw || corsOrigins[0] || null;
+  if (!value) return null;
+  const parsed = new URL(value);
+  if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("APP_URL deve usar http ou https.");
+  return parsed.origin;
+}
+
 const jwtAccessExpiresIn = process.env.JWT_ACCESS_EXPIRES_IN?.trim() || "15m";
 const jwtRefreshExpiresIn = process.env.JWT_REFRESH_EXPIRES_IN?.trim() || "7d";
 
@@ -125,6 +139,22 @@ export const env = {
   /** Cookies `Secure`: padrão ligado em produção; COOKIE_SECURE força o valor. */
   cookieSecure: readBoolean("COOKIE_SECURE", isProduction),
   corsOrigins: readCorsOrigins(),
+  appUrl: readAppUrl(readCorsOrigins()),
+  /** SMTP do serviço de e-mail (qualquer provedor). Sem host: caixa local em desenvolvimento. */
+  smtp: {
+    host: process.env.SMTP_HOST?.trim() || null,
+    port: readPositiveInt("SMTP_PORT", 587),
+    secure: readBoolean("SMTP_SECURE", false),
+    user: process.env.SMTP_USER?.trim() || null,
+    password: process.env.SMTP_PASSWORD || null,
+  },
+  mailFrom: process.env.MAIL_FROM?.trim() || null,
+  passwordReset: {
+    ttlMs: readPositiveInt("PASSWORD_RESET_TTL_MINUTES", 60) * 60_000,
+    windowMs: readPositiveInt("PASSWORD_RESET_WINDOW_MINUTES", 15) * 60_000,
+    maxPerIp: readPositiveInt("PASSWORD_RESET_MAX_PER_IP", 10),
+    maxPerAccount: readPositiveInt("PASSWORD_RESET_MAX_PER_ACCOUNT", 3),
+  },
   trustProxy: readTrustProxy(),
   loginRateLimit: {
     windowMs: readPositiveInt("LOGIN_RATE_LIMIT_WINDOW_MINUTES", 15) * 60_000,

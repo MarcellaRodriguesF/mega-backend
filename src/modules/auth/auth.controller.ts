@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 
-import { loginSchema } from "./auth.schemas.js";
+import { forgotPasswordSchema, loginSchema, resetPasswordSchema, verifyResetTokenSchema } from "./auth.schemas.js";
+import { PasswordResetService } from "./password-reset.service.js";
 import { AuthService, type IssuedTokens } from "./auth.service.js";
 import { successResponse } from "../../shared/http/api-response.js";
 import { ApiError } from "../../shared/http/api-error.js";
@@ -19,10 +20,10 @@ function clientMeta(req: Request) {
   return { ip: req.ip ?? null, userAgent: userAgent ?? null };
 }
 
-function setSessionCookies(res: Response, tokens: IssuedTokens) {
-  res.cookie(ACCESS_COOKIE, tokens.accessToken, accessCookieOptions());
+function setSessionCookies(res: Response, tokens: Pick<IssuedTokens, "accessToken" | "refreshToken" | "persistent">) {
+  res.cookie(ACCESS_COOKIE, tokens.accessToken, accessCookieOptions(tokens.persistent));
   if (tokens.refreshToken) {
-    res.cookie(REFRESH_COOKIE, tokens.refreshToken, refreshCookieOptions());
+    res.cookie(REFRESH_COOKIE, tokens.refreshToken, refreshCookieOptions(tokens.persistent));
   }
 }
 
@@ -33,6 +34,36 @@ function clearSessionCookies(res: Response) {
 
 export class AuthController {
   private readonly authService = new AuthService();
+  private readonly passwordReset = new PasswordResetService();
+
+  /** Resposta idêntica para qualquer e-mail (não revela se a conta existe). */
+  async forgotPassword(req: Request, res: Response) {
+    const { email } = forgotPasswordSchema.parse(req.body);
+    await this.passwordReset.request(email, clientMeta(req));
+    res.setHeader("Cache-Control", "no-store");
+    return successResponse(
+      res,
+      null,
+      "Se existir uma conta com este e-mail, enviaremos as instruções para criar uma nova senha.",
+      202,
+    );
+  }
+
+  async verifyResetToken(req: Request, res: Response) {
+    const { token } = verifyResetTokenSchema.parse(req.body);
+    const result = await this.passwordReset.verify(token, clientMeta(req));
+    res.setHeader("Cache-Control", "no-store");
+    return successResponse(res, result, "Link de redefinição válido.");
+  }
+
+  async resetPassword(req: Request, res: Response) {
+    const { token, password } = resetPasswordSchema.parse(req.body);
+    await this.passwordReset.reset(token, password, clientMeta(req));
+    // A redefinição encerra as sessões: limpa também os cookies deste navegador.
+    clearSessionCookies(res);
+    res.setHeader("Cache-Control", "no-store");
+    return successResponse(res, null, "Senha redefinida com sucesso. Entre com a nova senha.");
+  }
 
   async login(req: Request, res: Response) {
     const input = loginSchema.parse(req.body);

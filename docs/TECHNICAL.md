@@ -404,3 +404,12 @@ Detalhes em `docs/HELP-CENTER-AND-CNPJ.md`. Resumo técnico:
 - Conteúdo inicial: `npm run seed:help -- --target demo|default [--refresh-images]` (idempotente).
 - Módulo `src/modules/cnpj-lookup/` (BrasilAPI + reserva CNPJá) e `src/shared/documents/cnpj.ts` (CNPJ numérico e alfanumérico). Rota `GET /api/v1/companies/cnpj-lookup/:cnpj`.
 - Novas variáveis opcionais: `CNPJ_LOOKUP_PROVIDERS`, `CNPJ_LOOKUP_TIMEOUT_MS`, `CNPJ_LOOKUP_CACHE_TTL_MS`, `CNPJ_LOOKUP_PER_USER_LIMIT`, `CNPJ_LOOKUP_USER_AGENT`, `CNPJ_BRASILAPI_URL`, `CNPJ_CNPJA_URL`.
+
+## Login e recuperação de senha (28/12/2026)
+
+Detalhes em `docs/AUTH-LOGIN-AND-PASSWORD-RESET.md`. Resumo: serviço de e-mail
+`src/shared/email` (Nodemailer/SMTP; caixa local `.eml` fora de produção);
+`password-reset.service.ts` no módulo de autenticação; migration
+`20261228120000_password_reset` (pendente em `mega`); "Manter conectado" via
+claim `pst` do refresh token; novas variáveis `SMTP_*`, `MAIL_FROM`, `APP_URL`,
+`PASSWORD_RESET_*`.
