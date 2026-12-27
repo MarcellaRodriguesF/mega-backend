@@ -11,7 +11,9 @@ import {
   catalogImplementationQuerySchema,
   createDailyReportSchema,
   exportPdfQuerySchema,
+  laborSuggestionsQuerySchema,
   listDailyReportsQuerySchema,
+  previousLaborQuerySchema,
   photoFieldsSchema,
   reasonSchema,
   reviewDecisionSchema,
@@ -137,9 +139,18 @@ export class DailyReportsController {
     return successResponse(res, condition, "Condição climática atualizada.");
   };
 
+  catalogCompanies = async (_req: Request, res: Response) => {
+    return successResponse(res, await this.service.catalogCompanies(), "Clientes listados com sucesso.");
+  };
+
+  previousLabor = async (req: Request, res: Response) => {
+    const query = previousLaborQuerySchema.parse(req.query);
+    return successResponse(res, await this.service.previousLabor(query, actor(req)), "Último diário com mão de obra consultado.");
+  };
+
   laborSuggestions = async (req: Request, res: Response) => {
-    const { implementationId } = catalogImplementationQuerySchema.parse(req.query);
-    return successResponse(res, await this.service.laborSuggestions(implementationId), "Sugestões de mão de obra listadas.");
+    const query = laborSuggestionsQuerySchema.parse(req.query);
+    return successResponse(res, await this.service.laborSuggestions(query, actor(req)), "Sugestões de mão de obra listadas.");
   };
 
   plannedActivities = async (req: Request, res: Response) => {
@@ -166,7 +177,6 @@ export class DailyReportsController {
   };
 
   private async sendPdf(res: Response, data: Awaited<ReturnType<DailyReportsService["pdfDataForReport"]>>, title: string | undefined) {
-    const company = data.implementation.company;
     res.status(200);
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", buildContentDisposition("attachment", data.fileName));
@@ -175,8 +185,8 @@ export class DailyReportsController {
     res.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
     await renderDailyReportsPdf(
       {
-        title: title || data.implementation.name,
-        clientName: company ? company.corporateName?.trim() || company.tradeName : data.implementation.companyTradeName,
+        title: title || data.title,
+        clientName: data.clientName,
         period: data.period,
         reports: data.reports,
       },

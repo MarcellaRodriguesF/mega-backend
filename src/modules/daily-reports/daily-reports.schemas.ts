@@ -17,15 +17,31 @@ export const listDailyReportsQuerySchema = z.object({
   to: isoDate.optional(),
   createdBy: z.enum(["ALL", "MINE"]).default("ALL"),
   search: z.string().trim().max(120).optional(),
+  sortBy: z.enum(["number", "reportDate", "status", "createdBy"]).default("reportDate"),
+  sortDirection: z.enum(["asc", "desc"]).default("desc"),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
 }).strict();
 
+const optionalUuid = z.uuid().nullish().or(z.literal("")).transform((value) => value || null);
+
+/** Vínculos do diário: todos opcionais (o registro pode começar sem cliente nem implantação). */
+const linkFields = {
+  companyId: optionalUuid,
+  implementationId: optionalUuid,
+  workName: optionalText(255),
+};
+
 export const createDailyReportSchema = z.object({
-  implementationId: z.uuid(),
   reportDate: isoDate,
-  /** Copia a mão de obra do último diário da obra (atalho de campo). */
+  ...linkFields,
+  /** Copia a mão de obra do último diário da mesma obra (atalho de campo). */
   copyLaborFromPrevious: z.boolean().default(false),
+}).strict();
+
+export const previousLaborQuerySchema = z.object({
+  companyId: optionalUuid.optional(),
+  implementationId: optionalUuid.optional(),
 }).strict();
 
 export const laborItemSchema = z.object({
@@ -57,6 +73,7 @@ export const activityItemSchema = z.object({
 /** Salvamento progressivo: substitui o conteúdo editável inteiro (cabeçalho, mão de obra e atividades). */
 export const saveDailyReportContentSchema = z.object({
   version: z.number().int().min(1),
+  ...linkFields,
   morningConditionId: z.uuid().nullish().transform((value) => value ?? null),
   afternoonConditionId: z.uuid().nullish().transform((value) => value ?? null),
   weatherNotes: optionalText(2000),
@@ -100,15 +117,22 @@ export const weatherConditionSchema = z.object({
 export const updateWeatherConditionSchema = weatherConditionSchema.partial().strict().refine((value) => Object.keys(value).length > 0, "Nada para alterar.");
 
 export const exportPdfQuerySchema = z.object({
-  implementationId: z.uuid(),
+  implementationId: z.uuid().optional(),
+  companyId: z.uuid().optional(),
   from: isoDate.optional(),
   to: isoDate.optional(),
   /** approved = somente aprovados (padrão, envio ao cliente); all = todos os enviados para análise ou aprovados. */
   scope: z.enum(["approved", "all"]).default("approved"),
   title: z.string().trim().max(200).optional(),
-}).strict().refine((value) => !value.from || !value.to || value.from <= value.to, { message: "Período inválido.", path: ["to"] });
+}).strict()
+  .refine((value) => !value.from || !value.to || value.from <= value.to, { message: "Período inválido.", path: ["to"] })
+  .refine((value) => Boolean(value.implementationId || value.companyId || (value.from && value.to)), {
+    message: "Informe a implantação, o cliente ou o período do relatório.",
+    path: ["from"],
+  });
 
 export const catalogImplementationQuerySchema = z.object({ implementationId: z.uuid() }).strict();
+export const laborSuggestionsQuerySchema = previousLaborQuerySchema;
 export const activityExecutionsQuerySchema = z.object({ activityId: z.uuid() }).strict();
 
 export type ListDailyReportsQuery = z.infer<typeof listDailyReportsQuerySchema>;
@@ -117,4 +141,5 @@ export type SaveDailyReportContentInput = z.infer<typeof saveDailyReportContentS
 export type PhotoFieldsInput = z.infer<typeof photoFieldsSchema>;
 export type UpdatePhotoInput = z.infer<typeof updatePhotoSchema>;
 export type WeatherConditionInput = z.infer<typeof weatherConditionSchema>;
+export type PreviousLaborQuery = z.infer<typeof previousLaborQuerySchema>;
 export type ExportPdfQuery = z.infer<typeof exportPdfQuerySchema>;

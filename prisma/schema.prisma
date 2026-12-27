@@ -34,6 +34,7 @@ model User {
   ticketEvents                    TicketEvent[]
   authSessions                    AuthSession[]
   createdDailyReports             DailyReport[]            @relation("DailyReportCreator")
+  dailyReportEvents               DailyReportEvent[]       @relation("DailyReportEventActor")
   approvedDailyReports            DailyReport[]            @relation("DailyReportApprover")
   dailyReportLabor                DailyReportLabor[]       @relation("DailyReportLaborUser")
   uploadedDailyReportPhotos       DailyReportPhoto[]       @relation("DailyReportPhotoUploader")
@@ -128,6 +129,7 @@ model Company {
   implementations Implementation[]
   activities      Activity[]
   tickets         Ticket[]
+  dailyReports    DailyReport[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -1155,8 +1157,13 @@ model DailyReportWeatherCondition {
 /// índice parcial daily_reports_one_per_day_idx (migration).
 model DailyReport {
   id               String            @id @default(uuid()) @db.Uuid
-  implementationId String            @map("implementation_id") @db.Uuid
-  number           Int
+  /// Sequência única geral (não depende de cliente nem de implantação).
+  number           Int               @unique
+  /// Vínculos opcionais: o diário pode ser aberto sem cliente nem implantação.
+  implementationId String?           @map("implementation_id") @db.Uuid
+  companyId        String?           @map("company_id") @db.Uuid
+  /// "Obra / serviço" em texto livre (padrão: nome da implantação vinculada).
+  workName         String?           @map("work_name") @db.VarChar(255)
   reportDate       DateTime          @map("report_date") @db.Date
   status           DailyReportStatus @default(DRAFT)
   /// Incrementa a cada aprovação após retificação (0 = primeira aprovação).
@@ -1186,19 +1193,43 @@ model DailyReport {
   createdAt      DateTime  @default(now()) @map("created_at")
   updatedAt      DateTime  @updatedAt @map("updated_at")
 
-  implementation Implementation        @relation(fields: [implementationId], references: [id], onDelete: Restrict)
+  implementation Implementation?       @relation(fields: [implementationId], references: [id], onDelete: Restrict)
+  company        Company?              @relation(fields: [companyId], references: [id], onDelete: Restrict)
   createdBy      User?                 @relation("DailyReportCreator", fields: [createdById], references: [id], onDelete: SetNull)
   approvedBy     User?                 @relation("DailyReportApprover", fields: [approvedById], references: [id], onDelete: SetNull)
   labor          DailyReportLabor[]
   activities     DailyReportActivity[]
   photos         DailyReportPhoto[]
   revisions      DailyReportRevision[]
+  events         DailyReportEvent[]
 
-  @@unique([implementationId, number])
   @@index([implementationId, reportDate])
+  @@index([companyId, reportDate])
   @@index([status, reportDate])
   @@index([createdById])
   @@map("daily_reports")
+}
+
+/// Histórico próprio do diário (vale também para diários sem implantação).
+/// Quando há implantação vinculada, o evento é espelhado em implementation_events.
+model DailyReportEvent {
+  id             String   @id @default(uuid()) @db.Uuid
+  dailyReportId  String   @map("daily_report_id") @db.Uuid
+  actorUserId    String?  @map("actor_user_id") @db.Uuid
+  actorName      String   @map("actor_name") @db.VarChar(150)
+  eventType      String   @map("event_type") @db.VarChar(80)
+  description    String   @db.VarChar(500)
+  previousValues Json?    @map("previous_values")
+  newValues      Json?    @map("new_values")
+  reason         String?  @db.Text
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  dailyReport DailyReport @relation(fields: [dailyReportId], references: [id], onDelete: Cascade)
+  actor       User?       @relation("DailyReportEventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([dailyReportId, createdAt])
+  @@index([actorUserId])
+  @@map("daily_report_events")
 }
 
 model DailyReportLabor {
@@ -1332,4 +1363,90 @@ model ImplementationFormField {
   @@index([formSnapshotId])
   @@index([sourceFormFieldId])
   @@map("implementation_form_fields")
+}
+
+/// Central de Ajuda: categorias da documentação (ordenáveis; podem exigir a permissão de um módulo).
+model HelpCategory {
+  id                 String   @id @default(uuid()) @db.Uuid
+  slug               String   @unique @db.VarChar(80)
+  title              String   @db.VarChar(120)
+  description        String?  @db.VarChar(300)
+  /// Ícone da interface (chave fixa do frontend).
+  icon               String   @default("book") @db.VarChar(40)
+  sortOrder          Int      @default(0) @map("sort_order")
+  /// Código de permissão exigido para ver a categoria (null = todos os autenticados).
+  requiredPermission String?  @map("required_permission") @db.VarChar(80)
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  articles HelpArticle[]
+
+  @@index([sortOrder])
+  @@map("help_categories")
+}
+
+/// Artigo da Central de Ajuda. O conteúdo é uma lista de blocos estruturados (JSON validado na API).
+model HelpArticle {
+  id                 String    @id @default(uuid()) @db.Uuid
+  categoryId         String    @map("category_id") @db.Uuid
+  slug               String    @unique @db.VarChar(120)
+  title              String    @db.VarChar(200)
+  summary            String    @db.VarChar(400)
+  /// GUIDE, TUTORIAL, FAQ, CONCEPT ou FLOW.
+  kind               String    @default("TUTORIAL") @db.VarChar(20)
+  keywords           String[]  @default([])
+  /// Telas onde o artigo aparece como ajuda contextual (ex.: "implementations").
+  contextKeys        String[]  @default([]) @map("context_keys")
+  content            Json      @default("[]")
+  /// Texto normalizado (sem acentos, minúsculo) para a busca.
+  searchText         String    @default("") @map("search_text") @db.Text
+  /// DRAFT, PUBLISHED ou ARCHIVED.
+  status             String    @default("DRAFT") @db.VarChar(20)
+  requiredPermission String?   @map("required_permission") @db.VarChar(80)
+  sortOrder          Int       @default(0) @map("sort_order")
+  publishedAt        DateTime? @map("published_at")
+  updatedById        String?   @map("updated_by_id") @db.Uuid
+  updatedByName      String?   @map("updated_by_name") @db.VarChar(150)
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  category    HelpCategory          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  relatedTo   HelpArticleRelation[] @relation("HelpRelationFrom")
+  relatedFrom HelpArticleRelation[] @relation("HelpRelationTo")
+
+  @@index([categoryId, status, sortOrder])
+  @@index([status])
+  @@map("help_articles")
+}
+
+/// Artigos relacionados escolhidos manualmente (ordem definida pelo editor).
+model HelpArticleRelation {
+  articleId        String @map("article_id") @db.Uuid
+  relatedArticleId String @map("related_article_id") @db.Uuid
+  sortOrder        Int    @default(0) @map("sort_order")
+
+  article HelpArticle @relation("HelpRelationFrom", fields: [articleId], references: [id], onDelete: Cascade)
+  related HelpArticle @relation("HelpRelationTo", fields: [relatedArticleId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, relatedArticleId])
+  @@index([relatedArticleId])
+  @@map("help_article_relations")
+}
+
+/// Imagens da documentação (capturas de tela), no armazenamento de arquivos (contexto "help").
+model HelpImage {
+  id          String   @id @default(uuid()) @db.Uuid
+  storageKey  String   @map("storage_key") @db.VarChar(255)
+  fileName    String   @map("file_name") @db.VarChar(255)
+  mimeType    String   @map("mime_type") @db.VarChar(100)
+  sizeBytes   Int      @map("size_bytes")
+  alt         String?  @db.VarChar(255)
+  /// Chave estável do conteúdo inicial (carga idempotente); null para envios pela interface.
+  seedKey     String?  @unique @map("seed_key") @db.VarChar(120)
+  createdById String?  @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([storageKey])
+  @@map("help_images")
 }

@@ -8,14 +8,26 @@ import { contactsRoutes } from "../contacts/contacts.routes.js";
 import { companyUnitsRoutes } from "../units/units.routes.js";
 import { companyDocumentsRoutes } from "../provider-documents/company-documents.routes.js";
 import { PERMISSIONS } from "../authorization/authorization.permissions.js";
+import { CnpjLookupController } from "../cnpj-lookup/cnpj-lookup.controller.js";
 
 const companiesRoutes = Router();
 const companiesController = new CompaniesController();
+const cnpjLookupController = new CnpjLookupController();
 
 // Rotas de contatos
 companiesRoutes.use("/:companyId/contacts", contactsRoutes);
 companiesRoutes.use("/:companyId/units", companyUnitsRoutes);
 companiesRoutes.use("/:companyId/documents", companyDocumentsRoutes);
+
+// Consulta de CNPJ em fonte externa para preencher o formulário (não grava nada).
+companiesRoutes.get(
+  "/cnpj-lookup/:cnpj",
+  authMiddleware,
+  authorizePermission(PERMISSIONS.CLIENTS),
+  (req, res, next) => {
+    cnpjLookupController.lookup(req, res).catch(next);
+  },
+);
 
 // Rotas de empresas
 companiesRoutes.post(

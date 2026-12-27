@@ -20,6 +20,9 @@ import { activitiesRoutes } from "./modules/activities/activities.routes.js";
 import { notificationsRoutes } from "./modules/notifications/notifications.routes.js";
 import { ticketsRoutes } from "./modules/tickets/tickets.routes.js";
 import { operationalMapRoutes } from "./modules/operational-map/operational-map.routes.js";
+import { dashboardRoutes } from "./modules/dashboard/dashboard.routes.js";
+import { reportsRoutes } from "./modules/reports/reports.routes.js";
+import { helpRoutes } from "./modules/help/help.routes.js";
 import { dailyReportsRoutes } from "./modules/daily-reports/daily-reports.routes.js";
 import {
   corsOptions,
@@ -55,6 +58,9 @@ app.use("/api/v1/activities", activitiesRoutes);
 app.use("/api/v1/notifications", notificationsRoutes);
 app.use("/api/v1/tickets", ticketsRoutes);
 app.use("/api/v1/operational-map", operationalMapRoutes);
+app.use("/api/v1/dashboard", dashboardRoutes);
+app.use("/api/v1/reports", reportsRoutes);
+app.use("/api/v1/help", helpRoutes);
 app.use("/api/v1/daily-reports", dailyReportsRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

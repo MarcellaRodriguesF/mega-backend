@@ -24,6 +24,8 @@ dailyReportsRoutes.use(authMiddleware);
 
 // Catálogos (cadastros existentes da MEGA).
 dailyReportsRoutes.get("/catalog/implementations", ACCESS, run(controller.catalogImplementations));
+dailyReportsRoutes.get("/catalog/companies", ACCESS, run(controller.catalogCompanies));
+dailyReportsRoutes.get("/catalog/previous-labor", EDIT, run(controller.previousLabor));
 dailyReportsRoutes.get("/catalog/weather-conditions", ACCESS, run(controller.weatherConditions));
 dailyReportsRoutes.post("/catalog/weather-conditions", authorizePermission(PERMISSIONS.DAILY_REPORTS_MANAGE), run(controller.createWeatherCondition));
 dailyReportsRoutes.patch("/catalog/weather-conditions/:id", authorizePermission(PERMISSIONS.DAILY_REPORTS_MANAGE), run(controller.updateWeatherCondition));

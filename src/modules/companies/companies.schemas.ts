@@ -3,6 +3,7 @@ import { z } from "zod";
 import { CompanyRelationshipStage } from "../../shared/enums/company-relationship-stage.enum.js";
 import { CompanyAddressType } from "../../shared/enums/company-address-type.enum.js";
 import { RecordStatus } from "../../shared/enums/record-status.enum.js";
+import { hasCnpjShape, normalizeCnpj } from "../../shared/documents/cnpj.js";
 
 const optionalString = (maxLength: number) =>
   z.string().trim().max(maxLength).nullable().optional();
@@ -74,10 +75,13 @@ export const createCompanySchema = z.object({
     .min(1, "O nome fantasia é obrigatório.")
     .max(255),
 
+  // Aceita CNPJ numérico ou alfanumérico, com ou sem máscara; grava normalizado.
+  // Os dígitos verificadores são conferidos no service (criação e troca de CNPJ).
   cnpj: z
     .string()
-    .trim()
-    .regex(/^\d{14}$/, "O CNPJ deve conter 14 números.")
+    .transform((value) => normalizeCnpj(value))
+    .refine((value) => value === "" || hasCnpjShape(value), "O CNPJ deve ter 14 caracteres (12 letras ou números e 2 dígitos).")
+    .transform((value) => value || null)
     .nullable()
     .optional(),
 

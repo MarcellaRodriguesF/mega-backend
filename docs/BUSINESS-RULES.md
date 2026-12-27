@@ -245,17 +245,50 @@ Classificação usada nesta entrega:
 Regras completas e status em `docs/DAILY-REPORTS-MODULE.md`.
 
 **Definidas pela solicitação do módulo**
-- Diário vinculado a uma obra (implantação), com número sequencial por obra, sem duplicidade.
+- Número único geral, sem duplicidade (decisão de 27/12/2026).
+- Cliente e implantação opcionais; "Obra / serviço" em texto livre opcional (decisão de 27/12/2026).
+- Sem limite de diários por dia (decisão de 27/12/2026).
 - Fluxo: rascunho → em preenchimento → em análise → aprovado ou reprovado; aprovado só muda por retificação, com justificativa e histórico. Reprovação exige justificativa.
 - O diário não altera o planejamento nem o status das atividades planejadas.
 - Evolução calculada pelas quantidades quando houver base; ajuste manual só com permissão específica.
-- Abertura e preenchimento só com a obra recebida e não encerrada (mesma regra da execução).
+- Com implantação vinculada: abertura e preenchimento só com ela recebida e não encerrada (mesma regra da execução).
 
 **🟡 EM VALIDAÇÃO**
-- Um diário por obra por dia; bloqueio de data futura.
+- Bloqueio de data futura.
 - Requisitos para envio (clima manhã/tarde e ao menos uma atividade).
 - Evolução por lançamento ou acumulada entre dias.
 - Segregação entre autor e aprovador.
 - Distribuição das permissões do módulo entre os perfis.
 - Assinatura digital (hoje: campos para assinatura física no PDF).
-- Isolamento por empresa (hoje: por obra).
+- Isolamento por empresa (hoje: filtros por cliente/implantação; não há vínculo usuário–empresa).
+- Notificação de envio de diário sem implantação (hoje: ninguém é notificado).
+
+### Dashboard e Relatórios (27/12/2026)
+
+Detalhes em `docs/DASHBOARD-MAP-REPORTS.md`.
+
+**Definidas (27/12/2026)**
+- Só indicadores com dado real; os sem dado não aparecem.
+- Escopo por permissão de módulo; "Minha visão" é recorte de conveniência.
+- "Cliente" = "Empresa" (mesmo cadastro); "Obra" = implantação.
+
+**🟡 EM VALIDAÇÃO**
+- Prioridade, prazo/SLA e "aguardando retorno" em chamados (não existem no modelo).
+- Registro de "ocorrências" no diário (hoje o sinal é atividade suspensa/não executada).
+- Janela de "vence em breve" (7 dias) e de "obra sem diário recente" (7 dias).
+- Quem é "gestor" para a visão padrão (hoje: `ACTIVITIES_MANAGE`, `IMPLEMENTATIONS_ASSIGN_RESPONSIBLE` ou `DAILY_REPORTS_APPROVE`).
+- Vínculo de chamados com implantação (o filtro de implantação não se aplica a chamados).
+- Tempo de atendimento/resolução em horas corridas (não há calendário de atendimento).
+
+### Central de Ajuda e CNPJ (28/12/2026)
+
+**Definidas**
+- Ajuda visível a todos os autenticados; categoria/artigo podem exigir a permissão de um módulo. Administração com `HELP_MANAGE`.
+- Artigo publicado não é excluído, só arquivado.
+- A consulta de CNPJ nunca grava o cliente; situação diferente de Ativa não bloqueia o cadastro.
+- Só os campos existentes são preenchidos pela consulta (decisão de 27/12/2026).
+
+**🟡 EM VALIDAÇÃO**
+- Quem recebe `HELP_MANAGE` além do administrador.
+- Gravar no cliente situação cadastral, CNAE, porte, telefone e e-mail (hoje só exibidos).
+- Contratar uma fonte de CNPJ com SLA para produção (as gratuitas não garantem disponibilidade).

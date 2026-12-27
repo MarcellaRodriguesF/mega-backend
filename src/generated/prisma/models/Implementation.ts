@@ -1330,10 +1330,12 @@ export type ImplementationCreateNestedOneWithoutDailyReportsInput = {
   connect?: Prisma.ImplementationWhereUniqueInput
 }
 
-export type ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput = {
+export type ImplementationUpdateOneWithoutDailyReportsNestedInput = {
   create?: Prisma.XOR<Prisma.ImplementationCreateWithoutDailyReportsInput, Prisma.ImplementationUncheckedCreateWithoutDailyReportsInput>
   connectOrCreate?: Prisma.ImplementationCreateOrConnectWithoutDailyReportsInput
   upsert?: Prisma.ImplementationUpsertWithoutDailyReportsInput
+  disconnect?: Prisma.ImplementationWhereInput | boolean
+  delete?: Prisma.ImplementationWhereInput | boolean
   connect?: Prisma.ImplementationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImplementationUpdateToOneWithWhereWithoutDailyReportsInput, Prisma.ImplementationUpdateWithoutDailyReportsInput>, Prisma.ImplementationUncheckedUpdateWithoutDailyReportsInput>
 }

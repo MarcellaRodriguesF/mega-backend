@@ -222,6 +222,7 @@ export type CompanyWhereInput = {
   implementations?: Prisma.ImplementationListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
+  dailyReports?: Prisma.DailyReportListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -242,6 +243,7 @@ export type CompanyOrderByWithRelationInput = {
   implementations?: Prisma.ImplementationOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
   tickets?: Prisma.TicketOrderByRelationAggregateInput
+  dailyReports?: Prisma.DailyReportOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -265,6 +267,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   implementations?: Prisma.ImplementationListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
+  dailyReports?: Prisma.DailyReportListRelationFilter
 }, "id" | "cnpj">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -315,6 +318,7 @@ export type CompanyCreateInput = {
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -335,6 +339,7 @@ export type CompanyUncheckedCreateInput = {
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -355,6 +360,7 @@ export type CompanyUpdateInput = {
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -375,6 +381,7 @@ export type CompanyUncheckedUpdateInput = {
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -577,6 +584,22 @@ export type CompanyUpdateOneWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutActivitiesInput, Prisma.CompanyUpdateWithoutActivitiesInput>, Prisma.CompanyUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type CompanyCreateNestedOneWithoutDailyReportsInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutDailyReportsInput, Prisma.CompanyUncheckedCreateWithoutDailyReportsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutDailyReportsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneWithoutDailyReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutDailyReportsInput, Prisma.CompanyUncheckedCreateWithoutDailyReportsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutDailyReportsInput
+  upsert?: Prisma.CompanyUpsertWithoutDailyReportsInput
+  disconnect?: Prisma.CompanyWhereInput | boolean
+  delete?: Prisma.CompanyWhereInput | boolean
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutDailyReportsInput, Prisma.CompanyUpdateWithoutDailyReportsInput>, Prisma.CompanyUncheckedUpdateWithoutDailyReportsInput>
+}
+
 export type CompanyCreateWithoutAddressesInput = {
   id?: string
   corporateName?: string | null
@@ -594,6 +617,7 @@ export type CompanyCreateWithoutAddressesInput = {
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutAddressesInput = {
@@ -613,6 +637,7 @@ export type CompanyUncheckedCreateWithoutAddressesInput = {
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutAddressesInput = {
@@ -648,6 +673,7 @@ export type CompanyUpdateWithoutAddressesInput = {
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutAddressesInput = {
@@ -667,6 +693,7 @@ export type CompanyUncheckedUpdateWithoutAddressesInput = {
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutContactsInput = {
@@ -686,6 +713,7 @@ export type CompanyCreateWithoutContactsInput = {
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutContactsInput = {
@@ -705,6 +733,7 @@ export type CompanyUncheckedCreateWithoutContactsInput = {
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutContactsInput = {
@@ -740,6 +769,7 @@ export type CompanyUpdateWithoutContactsInput = {
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutContactsInput = {
@@ -759,6 +789,7 @@ export type CompanyUncheckedUpdateWithoutContactsInput = {
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutOpportunitiesInput = {
@@ -778,6 +809,7 @@ export type CompanyCreateWithoutOpportunitiesInput = {
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutOpportunitiesInput = {
@@ -797,6 +829,7 @@ export type CompanyUncheckedCreateWithoutOpportunitiesInput = {
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutOpportunitiesInput = {
@@ -832,6 +865,7 @@ export type CompanyUpdateWithoutOpportunitiesInput = {
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutOpportunitiesInput = {
@@ -851,6 +885,7 @@ export type CompanyUncheckedUpdateWithoutOpportunitiesInput = {
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutDocumentsInput = {
@@ -870,6 +905,7 @@ export type CompanyCreateWithoutDocumentsInput = {
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutDocumentsInput = {
@@ -889,6 +925,7 @@ export type CompanyUncheckedCreateWithoutDocumentsInput = {
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutDocumentsInput = {
@@ -924,6 +961,7 @@ export type CompanyUpdateWithoutDocumentsInput = {
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutDocumentsInput = {
@@ -943,6 +981,7 @@ export type CompanyUncheckedUpdateWithoutDocumentsInput = {
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutUnitsInput = {
@@ -962,6 +1001,7 @@ export type CompanyCreateWithoutUnitsInput = {
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutUnitsInput = {
@@ -981,6 +1021,7 @@ export type CompanyUncheckedCreateWithoutUnitsInput = {
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutUnitsInput = {
@@ -1016,6 +1057,7 @@ export type CompanyUpdateWithoutUnitsInput = {
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutUnitsInput = {
@@ -1035,6 +1077,7 @@ export type CompanyUncheckedUpdateWithoutUnitsInput = {
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutImplementationsInput = {
@@ -1054,6 +1097,7 @@ export type CompanyCreateWithoutImplementationsInput = {
   units?: Prisma.UnitCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutImplementationsInput = {
@@ -1073,6 +1117,7 @@ export type CompanyUncheckedCreateWithoutImplementationsInput = {
   units?: Prisma.UnitUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutImplementationsInput = {
@@ -1108,6 +1153,7 @@ export type CompanyUpdateWithoutImplementationsInput = {
   units?: Prisma.UnitUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutImplementationsInput = {
@@ -1127,6 +1173,7 @@ export type CompanyUncheckedUpdateWithoutImplementationsInput = {
   units?: Prisma.UnitUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutTicketsInput = {
@@ -1146,6 +1193,7 @@ export type CompanyCreateWithoutTicketsInput = {
   units?: Prisma.UnitCreateNestedManyWithoutCompanyInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutTicketsInput = {
@@ -1165,6 +1213,7 @@ export type CompanyUncheckedCreateWithoutTicketsInput = {
   units?: Prisma.UnitUncheckedCreateNestedManyWithoutCompanyInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutTicketsInput = {
@@ -1200,6 +1249,7 @@ export type CompanyUpdateWithoutTicketsInput = {
   units?: Prisma.UnitUpdateManyWithoutCompanyNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutTicketsInput = {
@@ -1219,6 +1269,7 @@ export type CompanyUncheckedUpdateWithoutTicketsInput = {
   units?: Prisma.UnitUncheckedUpdateManyWithoutCompanyNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutActivitiesInput = {
@@ -1238,6 +1289,7 @@ export type CompanyCreateWithoutActivitiesInput = {
   units?: Prisma.UnitCreateNestedManyWithoutCompanyInput
   implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutActivitiesInput = {
@@ -1257,6 +1309,7 @@ export type CompanyUncheckedCreateWithoutActivitiesInput = {
   units?: Prisma.UnitUncheckedCreateNestedManyWithoutCompanyInput
   implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+  dailyReports?: Prisma.DailyReportUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutActivitiesInput = {
@@ -1292,6 +1345,7 @@ export type CompanyUpdateWithoutActivitiesInput = {
   units?: Prisma.UnitUpdateManyWithoutCompanyNestedInput
   implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutActivitiesInput = {
@@ -1311,6 +1365,103 @@ export type CompanyUncheckedUpdateWithoutActivitiesInput = {
   units?: Prisma.UnitUncheckedUpdateManyWithoutCompanyNestedInput
   implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
+  dailyReports?: Prisma.DailyReportUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutDailyReportsInput = {
+  id?: string
+  corporateName?: string | null
+  tradeName: string
+  cnpj?: string | null
+  relationshipStage?: string
+  status?: string
+  observations?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.CompanyAddressCreateNestedManyWithoutCompanyInput
+  contacts?: Prisma.CompanyContactCreateNestedManyWithoutCompanyInput
+  documents?: Prisma.ProviderDocumentCreateNestedManyWithoutCompanyInput
+  opportunities?: Prisma.OpportunityCreateNestedManyWithoutCompanyInput
+  units?: Prisma.UnitCreateNestedManyWithoutCompanyInput
+  implementations?: Prisma.ImplementationCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutDailyReportsInput = {
+  id?: string
+  corporateName?: string | null
+  tradeName: string
+  cnpj?: string | null
+  relationshipStage?: string
+  status?: string
+  observations?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.CompanyAddressUncheckedCreateNestedManyWithoutCompanyInput
+  contacts?: Prisma.CompanyContactUncheckedCreateNestedManyWithoutCompanyInput
+  documents?: Prisma.ProviderDocumentUncheckedCreateNestedManyWithoutCompanyInput
+  opportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutCompanyInput
+  units?: Prisma.UnitUncheckedCreateNestedManyWithoutCompanyInput
+  implementations?: Prisma.ImplementationUncheckedCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutDailyReportsInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutDailyReportsInput, Prisma.CompanyUncheckedCreateWithoutDailyReportsInput>
+}
+
+export type CompanyUpsertWithoutDailyReportsInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutDailyReportsInput, Prisma.CompanyUncheckedUpdateWithoutDailyReportsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutDailyReportsInput, Prisma.CompanyUncheckedCreateWithoutDailyReportsInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutDailyReportsInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutDailyReportsInput, Prisma.CompanyUncheckedUpdateWithoutDailyReportsInput>
+}
+
+export type CompanyUpdateWithoutDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  corporateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tradeName?: Prisma.StringFieldUpdateOperationsInput | string
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relationshipStage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.CompanyAddressUpdateManyWithoutCompanyNestedInput
+  contacts?: Prisma.CompanyContactUpdateManyWithoutCompanyNestedInput
+  documents?: Prisma.ProviderDocumentUpdateManyWithoutCompanyNestedInput
+  opportunities?: Prisma.OpportunityUpdateManyWithoutCompanyNestedInput
+  units?: Prisma.UnitUpdateManyWithoutCompanyNestedInput
+  implementations?: Prisma.ImplementationUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutDailyReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  corporateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tradeName?: Prisma.StringFieldUpdateOperationsInput | string
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relationshipStage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.CompanyAddressUncheckedUpdateManyWithoutCompanyNestedInput
+  contacts?: Prisma.CompanyContactUncheckedUpdateManyWithoutCompanyNestedInput
+  documents?: Prisma.ProviderDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+  opportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutCompanyNestedInput
+  units?: Prisma.UnitUncheckedUpdateManyWithoutCompanyNestedInput
+  implementations?: Prisma.ImplementationUncheckedUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 
@@ -1327,6 +1478,7 @@ export type CompanyCountOutputType = {
   implementations: number
   activities: number
   tickets: number
+  dailyReports: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1338,6 +1490,7 @@ export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   implementations?: boolean | CompanyCountOutputTypeCountImplementationsArgs
   activities?: boolean | CompanyCountOutputTypeCountActivitiesArgs
   tickets?: boolean | CompanyCountOutputTypeCountTicketsArgs
+  dailyReports?: boolean | CompanyCountOutputTypeCountDailyReportsArgs
 }
 
 /**
@@ -1406,6 +1559,13 @@ export type CompanyCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Types
   where?: Prisma.TicketWhereInput
 }
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountDailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportWhereInput
+}
+
 
 export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1425,6 +1585,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   implementations?: boolean | Prisma.Company$implementationsArgs<ExtArgs>
   activities?: boolean | Prisma.Company$activitiesArgs<ExtArgs>
   tickets?: boolean | Prisma.Company$ticketsArgs<ExtArgs>
+  dailyReports?: boolean | Prisma.Company$dailyReportsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -1474,6 +1635,7 @@ export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   implementations?: boolean | Prisma.Company$implementationsArgs<ExtArgs>
   activities?: boolean | Prisma.Company$activitiesArgs<ExtArgs>
   tickets?: boolean | Prisma.Company$ticketsArgs<ExtArgs>
+  dailyReports?: boolean | Prisma.Company$dailyReportsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1490,6 +1652,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     implementations: Prisma.$ImplementationPayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
     tickets: Prisma.$TicketPayload<ExtArgs>[]
+    dailyReports: Prisma.$DailyReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1903,6 +2066,7 @@ export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.
   implementations<T extends Prisma.Company$implementationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$implementationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImplementationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Company$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tickets<T extends Prisma.Company$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailyReports<T extends Prisma.Company$dailyReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$dailyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2523,6 +2687,30 @@ export type Company$ticketsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
+}
+
+/**
+ * Company.dailyReports
+ */
+export type Company$dailyReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReport
+   */
+  select?: Prisma.DailyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReport
+   */
+  omit?: Prisma.DailyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportInclude<ExtArgs> | null
+  where?: Prisma.DailyReportWhereInput
+  orderBy?: Prisma.DailyReportOrderByWithRelationInput | Prisma.DailyReportOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportScalarFieldEnum | Prisma.DailyReportScalarFieldEnum[]
 }
 
 /**

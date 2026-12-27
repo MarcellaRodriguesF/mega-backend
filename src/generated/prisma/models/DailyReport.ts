@@ -41,8 +41,10 @@ export type DailyReportSumAggregateOutputType = {
 
 export type DailyReportMinAggregateOutputType = {
   id: string | null
-  implementationId: string | null
   number: number | null
+  implementationId: string | null
+  companyId: string | null
+  workName: string | null
   reportDate: Date | null
   status: $Enums.DailyReportStatus | null
   revision: number | null
@@ -71,8 +73,10 @@ export type DailyReportMinAggregateOutputType = {
 
 export type DailyReportMaxAggregateOutputType = {
   id: string | null
-  implementationId: string | null
   number: number | null
+  implementationId: string | null
+  companyId: string | null
+  workName: string | null
   reportDate: Date | null
   status: $Enums.DailyReportStatus | null
   revision: number | null
@@ -101,8 +105,10 @@ export type DailyReportMaxAggregateOutputType = {
 
 export type DailyReportCountAggregateOutputType = {
   id: number
-  implementationId: number
   number: number
+  implementationId: number
+  companyId: number
+  workName: number
   reportDate: number
   status: number
   revision: number
@@ -145,8 +151,10 @@ export type DailyReportSumAggregateInputType = {
 
 export type DailyReportMinAggregateInputType = {
   id?: true
-  implementationId?: true
   number?: true
+  implementationId?: true
+  companyId?: true
+  workName?: true
   reportDate?: true
   status?: true
   revision?: true
@@ -175,8 +183,10 @@ export type DailyReportMinAggregateInputType = {
 
 export type DailyReportMaxAggregateInputType = {
   id?: true
-  implementationId?: true
   number?: true
+  implementationId?: true
+  companyId?: true
+  workName?: true
   reportDate?: true
   status?: true
   revision?: true
@@ -205,8 +215,10 @@ export type DailyReportMaxAggregateInputType = {
 
 export type DailyReportCountAggregateInputType = {
   id?: true
-  implementationId?: true
   number?: true
+  implementationId?: true
+  companyId?: true
+  workName?: true
   reportDate?: true
   status?: true
   revision?: true
@@ -322,8 +334,10 @@ export type DailyReportGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type DailyReportGroupByOutputType = {
   id: string
-  implementationId: string
   number: number
+  implementationId: string | null
+  companyId: string | null
+  workName: string | null
   reportDate: Date
   status: $Enums.DailyReportStatus
   revision: number
@@ -375,8 +389,10 @@ export type DailyReportWhereInput = {
   OR?: Prisma.DailyReportWhereInput[]
   NOT?: Prisma.DailyReportWhereInput | Prisma.DailyReportWhereInput[]
   id?: Prisma.UuidFilter<"DailyReport"> | string
-  implementationId?: Prisma.UuidFilter<"DailyReport"> | string
   number?: Prisma.IntFilter<"DailyReport"> | number
+  implementationId?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
+  companyId?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
+  workName?: Prisma.StringNullableFilter<"DailyReport"> | string | null
   reportDate?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
   status?: Prisma.EnumDailyReportStatusFilter<"DailyReport"> | $Enums.DailyReportStatus
   revision?: Prisma.IntFilter<"DailyReport"> | number
@@ -401,19 +417,23 @@ export type DailyReportWhereInput = {
   deletedById?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
-  implementation?: Prisma.XOR<Prisma.ImplementationScalarRelationFilter, Prisma.ImplementationWhereInput>
+  implementation?: Prisma.XOR<Prisma.ImplementationNullableScalarRelationFilter, Prisma.ImplementationWhereInput> | null
+  company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   labor?: Prisma.DailyReportLaborListRelationFilter
   activities?: Prisma.DailyReportActivityListRelationFilter
   photos?: Prisma.DailyReportPhotoListRelationFilter
   revisions?: Prisma.DailyReportRevisionListRelationFilter
+  events?: Prisma.DailyReportEventListRelationFilter
 }
 
 export type DailyReportOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  implementationId?: Prisma.SortOrder
   number?: Prisma.SortOrder
+  implementationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  workName?: Prisma.SortOrderInput | Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revision?: Prisma.SortOrder
@@ -439,22 +459,25 @@ export type DailyReportOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   implementation?: Prisma.ImplementationOrderByWithRelationInput
+  company?: Prisma.CompanyOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
   labor?: Prisma.DailyReportLaborOrderByRelationAggregateInput
   activities?: Prisma.DailyReportActivityOrderByRelationAggregateInput
   photos?: Prisma.DailyReportPhotoOrderByRelationAggregateInput
   revisions?: Prisma.DailyReportRevisionOrderByRelationAggregateInput
+  events?: Prisma.DailyReportEventOrderByRelationAggregateInput
 }
 
 export type DailyReportWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  implementationId_number?: Prisma.DailyReportImplementationIdNumberCompoundUniqueInput
+  number?: number
   AND?: Prisma.DailyReportWhereInput | Prisma.DailyReportWhereInput[]
   OR?: Prisma.DailyReportWhereInput[]
   NOT?: Prisma.DailyReportWhereInput | Prisma.DailyReportWhereInput[]
-  implementationId?: Prisma.UuidFilter<"DailyReport"> | string
-  number?: Prisma.IntFilter<"DailyReport"> | number
+  implementationId?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
+  companyId?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
+  workName?: Prisma.StringNullableFilter<"DailyReport"> | string | null
   reportDate?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
   status?: Prisma.EnumDailyReportStatusFilter<"DailyReport"> | $Enums.DailyReportStatus
   revision?: Prisma.IntFilter<"DailyReport"> | number
@@ -479,19 +502,23 @@ export type DailyReportWhereUniqueInput = Prisma.AtLeast<{
   deletedById?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
-  implementation?: Prisma.XOR<Prisma.ImplementationScalarRelationFilter, Prisma.ImplementationWhereInput>
+  implementation?: Prisma.XOR<Prisma.ImplementationNullableScalarRelationFilter, Prisma.ImplementationWhereInput> | null
+  company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   labor?: Prisma.DailyReportLaborListRelationFilter
   activities?: Prisma.DailyReportActivityListRelationFilter
   photos?: Prisma.DailyReportPhotoListRelationFilter
   revisions?: Prisma.DailyReportRevisionListRelationFilter
-}, "id" | "implementationId_number">
+  events?: Prisma.DailyReportEventListRelationFilter
+}, "id" | "number">
 
 export type DailyReportOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  implementationId?: Prisma.SortOrder
   number?: Prisma.SortOrder
+  implementationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  workName?: Prisma.SortOrderInput | Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revision?: Prisma.SortOrder
@@ -528,8 +555,10 @@ export type DailyReportScalarWhereWithAggregatesInput = {
   OR?: Prisma.DailyReportScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DailyReportScalarWhereWithAggregatesInput | Prisma.DailyReportScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"DailyReport"> | string
-  implementationId?: Prisma.UuidWithAggregatesFilter<"DailyReport"> | string
   number?: Prisma.IntWithAggregatesFilter<"DailyReport"> | number
+  implementationId?: Prisma.UuidNullableWithAggregatesFilter<"DailyReport"> | string | null
+  companyId?: Prisma.UuidNullableWithAggregatesFilter<"DailyReport"> | string | null
+  workName?: Prisma.StringNullableWithAggregatesFilter<"DailyReport"> | string | null
   reportDate?: Prisma.DateTimeWithAggregatesFilter<"DailyReport"> | Date | string
   status?: Prisma.EnumDailyReportStatusWithAggregatesFilter<"DailyReport"> | $Enums.DailyReportStatus
   revision?: Prisma.IntWithAggregatesFilter<"DailyReport"> | number
@@ -559,6 +588,7 @@ export type DailyReportScalarWhereWithAggregatesInput = {
 export type DailyReportCreateInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -581,19 +611,23 @@ export type DailyReportCreateInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUncheckedCreateInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -622,11 +656,13 @@ export type DailyReportUncheckedCreateInput = {
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -649,19 +685,23 @@ export type DailyReportUpdateInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -690,12 +730,15 @@ export type DailyReportUncheckedUpdateInput = {
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportCreateManyInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -725,6 +768,7 @@ export type DailyReportCreateManyInput = {
 export type DailyReportUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -751,8 +795,10 @@ export type DailyReportUpdateManyMutationInput = {
 
 export type DailyReportUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -789,15 +835,12 @@ export type DailyReportOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type DailyReportImplementationIdNumberCompoundUniqueInput = {
-  implementationId: string
-  number: number
-}
-
 export type DailyReportCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  implementationId?: Prisma.SortOrder
   number?: Prisma.SortOrder
+  implementationId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  workName?: Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revision?: Prisma.SortOrder
@@ -832,8 +875,10 @@ export type DailyReportAvgOrderByAggregateInput = {
 
 export type DailyReportMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  implementationId?: Prisma.SortOrder
   number?: Prisma.SortOrder
+  implementationId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  workName?: Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revision?: Prisma.SortOrder
@@ -862,8 +907,10 @@ export type DailyReportMaxOrderByAggregateInput = {
 
 export type DailyReportMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  implementationId?: Prisma.SortOrder
   number?: Prisma.SortOrder
+  implementationId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  workName?: Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revision?: Prisma.SortOrder
@@ -985,6 +1032,48 @@ export type DailyReportUncheckedUpdateManyWithoutApprovedByNestedInput = {
   deleteMany?: Prisma.DailyReportScalarWhereInput | Prisma.DailyReportScalarWhereInput[]
 }
 
+export type DailyReportCreateNestedManyWithoutCompanyInput = {
+  create?: Prisma.XOR<Prisma.DailyReportCreateWithoutCompanyInput, Prisma.DailyReportUncheckedCreateWithoutCompanyInput> | Prisma.DailyReportCreateWithoutCompanyInput[] | Prisma.DailyReportUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutCompanyInput | Prisma.DailyReportCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.DailyReportCreateManyCompanyInputEnvelope
+  connect?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+}
+
+export type DailyReportUncheckedCreateNestedManyWithoutCompanyInput = {
+  create?: Prisma.XOR<Prisma.DailyReportCreateWithoutCompanyInput, Prisma.DailyReportUncheckedCreateWithoutCompanyInput> | Prisma.DailyReportCreateWithoutCompanyInput[] | Prisma.DailyReportUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutCompanyInput | Prisma.DailyReportCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.DailyReportCreateManyCompanyInputEnvelope
+  connect?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+}
+
+export type DailyReportUpdateManyWithoutCompanyNestedInput = {
+  create?: Prisma.XOR<Prisma.DailyReportCreateWithoutCompanyInput, Prisma.DailyReportUncheckedCreateWithoutCompanyInput> | Prisma.DailyReportCreateWithoutCompanyInput[] | Prisma.DailyReportUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutCompanyInput | Prisma.DailyReportCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.DailyReportUpsertWithWhereUniqueWithoutCompanyInput | Prisma.DailyReportUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.DailyReportCreateManyCompanyInputEnvelope
+  set?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  disconnect?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  delete?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  connect?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  update?: Prisma.DailyReportUpdateWithWhereUniqueWithoutCompanyInput | Prisma.DailyReportUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.DailyReportUpdateManyWithWhereWithoutCompanyInput | Prisma.DailyReportUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.DailyReportScalarWhereInput | Prisma.DailyReportScalarWhereInput[]
+}
+
+export type DailyReportUncheckedUpdateManyWithoutCompanyNestedInput = {
+  create?: Prisma.XOR<Prisma.DailyReportCreateWithoutCompanyInput, Prisma.DailyReportUncheckedCreateWithoutCompanyInput> | Prisma.DailyReportCreateWithoutCompanyInput[] | Prisma.DailyReportUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutCompanyInput | Prisma.DailyReportCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.DailyReportUpsertWithWhereUniqueWithoutCompanyInput | Prisma.DailyReportUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.DailyReportCreateManyCompanyInputEnvelope
+  set?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  disconnect?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  delete?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  connect?: Prisma.DailyReportWhereUniqueInput | Prisma.DailyReportWhereUniqueInput[]
+  update?: Prisma.DailyReportUpdateWithWhereUniqueWithoutCompanyInput | Prisma.DailyReportUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.DailyReportUpdateManyWithWhereWithoutCompanyInput | Prisma.DailyReportUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.DailyReportScalarWhereInput | Prisma.DailyReportScalarWhereInput[]
+}
+
 export type DailyReportCreateNestedManyWithoutImplementationInput = {
   create?: Prisma.XOR<Prisma.DailyReportCreateWithoutImplementationInput, Prisma.DailyReportUncheckedCreateWithoutImplementationInput> | Prisma.DailyReportCreateWithoutImplementationInput[] | Prisma.DailyReportUncheckedCreateWithoutImplementationInput[]
   connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutImplementationInput | Prisma.DailyReportCreateOrConnectWithoutImplementationInput[]
@@ -1033,6 +1122,20 @@ export type EnumDailyReportStatusFieldUpdateOperationsInput = {
 
 export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
+}
+
+export type DailyReportCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.DailyReportCreateWithoutEventsInput, Prisma.DailyReportUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutEventsInput
+  connect?: Prisma.DailyReportWhereUniqueInput
+}
+
+export type DailyReportUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.DailyReportCreateWithoutEventsInput, Prisma.DailyReportUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.DailyReportCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.DailyReportUpsertWithoutEventsInput
+  connect?: Prisma.DailyReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DailyReportUpdateToOneWithWhereWithoutEventsInput, Prisma.DailyReportUpdateWithoutEventsInput>, Prisma.DailyReportUncheckedUpdateWithoutEventsInput>
 }
 
 export type DailyReportCreateNestedOneWithoutLaborInput = {
@@ -1094,6 +1197,7 @@ export type DailyReportUpdateOneRequiredWithoutRevisionsNestedInput = {
 export type DailyReportCreateWithoutCreatedByInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1116,18 +1220,22 @@ export type DailyReportCreateWithoutCreatedByInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUncheckedCreateWithoutCreatedByInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1155,6 +1263,7 @@ export type DailyReportUncheckedCreateWithoutCreatedByInput = {
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutCreatedByInput = {
@@ -1170,6 +1279,7 @@ export type DailyReportCreateManyCreatedByInputEnvelope = {
 export type DailyReportCreateWithoutApprovedByInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1192,18 +1302,22 @@ export type DailyReportCreateWithoutApprovedByInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUncheckedCreateWithoutApprovedByInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1231,6 +1345,7 @@ export type DailyReportUncheckedCreateWithoutApprovedByInput = {
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutApprovedByInput = {
@@ -1264,8 +1379,10 @@ export type DailyReportScalarWhereInput = {
   OR?: Prisma.DailyReportScalarWhereInput[]
   NOT?: Prisma.DailyReportScalarWhereInput | Prisma.DailyReportScalarWhereInput[]
   id?: Prisma.UuidFilter<"DailyReport"> | string
-  implementationId?: Prisma.UuidFilter<"DailyReport"> | string
   number?: Prisma.IntFilter<"DailyReport"> | number
+  implementationId?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
+  companyId?: Prisma.UuidNullableFilter<"DailyReport"> | string | null
+  workName?: Prisma.StringNullableFilter<"DailyReport"> | string | null
   reportDate?: Prisma.DateTimeFilter<"DailyReport"> | Date | string
   status?: Prisma.EnumDailyReportStatusFilter<"DailyReport"> | $Enums.DailyReportStatus
   revision?: Prisma.IntFilter<"DailyReport"> | number
@@ -1308,9 +1425,10 @@ export type DailyReportUpdateManyWithWhereWithoutApprovedByInput = {
   data: Prisma.XOR<Prisma.DailyReportUpdateManyMutationInput, Prisma.DailyReportUncheckedUpdateManyWithoutApprovedByInput>
 }
 
-export type DailyReportCreateWithoutImplementationInput = {
+export type DailyReportCreateWithoutCompanyInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1333,17 +1451,21 @@ export type DailyReportCreateWithoutImplementationInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
-export type DailyReportUncheckedCreateWithoutImplementationInput = {
+export type DailyReportUncheckedCreateWithoutCompanyInput = {
   id?: string
   number: number
+  implementationId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1372,6 +1494,105 @@ export type DailyReportUncheckedCreateWithoutImplementationInput = {
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
+}
+
+export type DailyReportCreateOrConnectWithoutCompanyInput = {
+  where: Prisma.DailyReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.DailyReportCreateWithoutCompanyInput, Prisma.DailyReportUncheckedCreateWithoutCompanyInput>
+}
+
+export type DailyReportCreateManyCompanyInputEnvelope = {
+  data: Prisma.DailyReportCreateManyCompanyInput | Prisma.DailyReportCreateManyCompanyInput[]
+  skipDuplicates?: boolean
+}
+
+export type DailyReportUpsertWithWhereUniqueWithoutCompanyInput = {
+  where: Prisma.DailyReportWhereUniqueInput
+  update: Prisma.XOR<Prisma.DailyReportUpdateWithoutCompanyInput, Prisma.DailyReportUncheckedUpdateWithoutCompanyInput>
+  create: Prisma.XOR<Prisma.DailyReportCreateWithoutCompanyInput, Prisma.DailyReportUncheckedCreateWithoutCompanyInput>
+}
+
+export type DailyReportUpdateWithWhereUniqueWithoutCompanyInput = {
+  where: Prisma.DailyReportWhereUniqueInput
+  data: Prisma.XOR<Prisma.DailyReportUpdateWithoutCompanyInput, Prisma.DailyReportUncheckedUpdateWithoutCompanyInput>
+}
+
+export type DailyReportUpdateManyWithWhereWithoutCompanyInput = {
+  where: Prisma.DailyReportScalarWhereInput
+  data: Prisma.XOR<Prisma.DailyReportUpdateManyMutationInput, Prisma.DailyReportUncheckedUpdateManyWithoutCompanyInput>
+}
+
+export type DailyReportCreateWithoutImplementationInput = {
+  id?: string
+  number: number
+  workName?: string | null
+  reportDate: Date | string
+  status?: $Enums.DailyReportStatus
+  revision?: number
+  version?: number
+  morningConditionId?: string | null
+  morningConditionName?: string | null
+  morningWorkable?: boolean | null
+  afternoonConditionId?: string | null
+  afternoonConditionName?: string | null
+  afternoonWorkable?: boolean | null
+  weatherNotes?: string | null
+  notes?: string | null
+  createdByName: string
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  approvedByName?: string | null
+  approvedAt?: Date | string | null
+  rejectedReason?: string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
+  labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
+  activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
+  photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
+  revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
+}
+
+export type DailyReportUncheckedCreateWithoutImplementationInput = {
+  id?: string
+  number: number
+  companyId?: string | null
+  workName?: string | null
+  reportDate: Date | string
+  status?: $Enums.DailyReportStatus
+  revision?: number
+  version?: number
+  morningConditionId?: string | null
+  morningConditionName?: string | null
+  morningWorkable?: boolean | null
+  afternoonConditionId?: string | null
+  afternoonConditionName?: string | null
+  afternoonWorkable?: boolean | null
+  weatherNotes?: string | null
+  notes?: string | null
+  createdById?: string | null
+  createdByName: string
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  approvedById?: string | null
+  approvedByName?: string | null
+  approvedAt?: Date | string | null
+  rejectedReason?: string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  labor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutDailyReportInput
+  activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
+  photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
+  revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutImplementationInput = {
@@ -1400,9 +1621,10 @@ export type DailyReportUpdateManyWithWhereWithoutImplementationInput = {
   data: Prisma.XOR<Prisma.DailyReportUpdateManyMutationInput, Prisma.DailyReportUncheckedUpdateManyWithoutImplementationInput>
 }
 
-export type DailyReportCreateWithoutLaborInput = {
+export type DailyReportCreateWithoutEventsInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1425,18 +1647,182 @@ export type DailyReportCreateWithoutLaborInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
+  labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
 }
 
+export type DailyReportUncheckedCreateWithoutEventsInput = {
+  id?: string
+  number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
+  reportDate: Date | string
+  status?: $Enums.DailyReportStatus
+  revision?: number
+  version?: number
+  morningConditionId?: string | null
+  morningConditionName?: string | null
+  morningWorkable?: boolean | null
+  afternoonConditionId?: string | null
+  afternoonConditionName?: string | null
+  afternoonWorkable?: boolean | null
+  weatherNotes?: string | null
+  notes?: string | null
+  createdById?: string | null
+  createdByName: string
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  approvedById?: string | null
+  approvedByName?: string | null
+  approvedAt?: Date | string | null
+  rejectedReason?: string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  labor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutDailyReportInput
+  activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
+  photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
+  revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+}
+
+export type DailyReportCreateOrConnectWithoutEventsInput = {
+  where: Prisma.DailyReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.DailyReportCreateWithoutEventsInput, Prisma.DailyReportUncheckedCreateWithoutEventsInput>
+}
+
+export type DailyReportUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.DailyReportUpdateWithoutEventsInput, Prisma.DailyReportUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.DailyReportCreateWithoutEventsInput, Prisma.DailyReportUncheckedCreateWithoutEventsInput>
+  where?: Prisma.DailyReportWhereInput
+}
+
+export type DailyReportUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.DailyReportWhereInput
+  data: Prisma.XOR<Prisma.DailyReportUpdateWithoutEventsInput, Prisma.DailyReportUncheckedUpdateWithoutEventsInput>
+}
+
+export type DailyReportUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  morningConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afternoonConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weatherNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
+  labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
+  activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
+  photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
+  revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+}
+
+export type DailyReportUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  morningConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afternoonConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weatherNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  labor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutDailyReportNestedInput
+  activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
+  photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
+  revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+}
+
+export type DailyReportCreateWithoutLaborInput = {
+  id?: string
+  number: number
+  workName?: string | null
+  reportDate: Date | string
+  status?: $Enums.DailyReportStatus
+  revision?: number
+  version?: number
+  morningConditionId?: string | null
+  morningConditionName?: string | null
+  morningWorkable?: boolean | null
+  afternoonConditionId?: string | null
+  afternoonConditionName?: string | null
+  afternoonWorkable?: boolean | null
+  weatherNotes?: string | null
+  notes?: string | null
+  createdByName: string
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  approvedByName?: string | null
+  approvedAt?: Date | string | null
+  rejectedReason?: string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
+  activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
+  photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
+  revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
+}
+
 export type DailyReportUncheckedCreateWithoutLaborInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1464,6 +1850,7 @@ export type DailyReportUncheckedCreateWithoutLaborInput = {
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutLaborInput = {
@@ -1485,6 +1872,7 @@ export type DailyReportUpdateToOneWithWhereWithoutLaborInput = {
 export type DailyReportUpdateWithoutLaborInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1507,18 +1895,22 @@ export type DailyReportUpdateWithoutLaborInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutLaborInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1546,11 +1938,13 @@ export type DailyReportUncheckedUpdateWithoutLaborInput = {
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportCreateWithoutActivitiesInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1573,18 +1967,22 @@ export type DailyReportCreateWithoutActivitiesInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUncheckedCreateWithoutActivitiesInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1612,6 +2010,7 @@ export type DailyReportUncheckedCreateWithoutActivitiesInput = {
   labor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutActivitiesInput = {
@@ -1633,6 +2032,7 @@ export type DailyReportUpdateToOneWithWhereWithoutActivitiesInput = {
 export type DailyReportUpdateWithoutActivitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1655,18 +2055,22 @@ export type DailyReportUpdateWithoutActivitiesInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutActivitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1694,11 +2098,13 @@ export type DailyReportUncheckedUpdateWithoutActivitiesInput = {
   labor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportCreateWithoutPhotosInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1721,18 +2127,22 @@ export type DailyReportCreateWithoutPhotosInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUncheckedCreateWithoutPhotosInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1760,6 +2170,7 @@ export type DailyReportUncheckedCreateWithoutPhotosInput = {
   labor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   revisions?: Prisma.DailyReportRevisionUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutPhotosInput = {
@@ -1781,6 +2192,7 @@ export type DailyReportUpdateToOneWithWhereWithoutPhotosInput = {
 export type DailyReportUpdateWithoutPhotosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1803,18 +2215,22 @@ export type DailyReportUpdateWithoutPhotosInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutPhotosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1842,11 +2258,13 @@ export type DailyReportUncheckedUpdateWithoutPhotosInput = {
   labor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportCreateWithoutRevisionsInput = {
   id?: string
   number: number
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1869,18 +2287,22 @@ export type DailyReportCreateWithoutRevisionsInput = {
   deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  implementation: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutDailyReportsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDailyReportsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDailyReportsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedDailyReportsInput
   labor?: Prisma.DailyReportLaborCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportUncheckedCreateWithoutRevisionsInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -1908,6 +2330,7 @@ export type DailyReportUncheckedCreateWithoutRevisionsInput = {
   labor?: Prisma.DailyReportLaborUncheckedCreateNestedManyWithoutDailyReportInput
   activities?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutDailyReportInput
   photos?: Prisma.DailyReportPhotoUncheckedCreateNestedManyWithoutDailyReportInput
+  events?: Prisma.DailyReportEventUncheckedCreateNestedManyWithoutDailyReportInput
 }
 
 export type DailyReportCreateOrConnectWithoutRevisionsInput = {
@@ -1929,6 +2352,7 @@ export type DailyReportUpdateToOneWithWhereWithoutRevisionsInput = {
 export type DailyReportUpdateWithoutRevisionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1951,18 +2375,22 @@ export type DailyReportUpdateWithoutRevisionsInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutRevisionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1990,12 +2418,15 @@ export type DailyReportUncheckedUpdateWithoutRevisionsInput = {
   labor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportCreateManyCreatedByInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -2023,8 +2454,10 @@ export type DailyReportCreateManyCreatedByInput = {
 
 export type DailyReportCreateManyApprovedByInput = {
   id?: string
-  implementationId: string
   number: number
+  implementationId?: string | null
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -2053,6 +2486,7 @@ export type DailyReportCreateManyApprovedByInput = {
 export type DailyReportUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2075,18 +2509,22 @@ export type DailyReportUpdateWithoutCreatedByInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2114,12 +2552,15 @@ export type DailyReportUncheckedUpdateWithoutCreatedByInput = {
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2148,6 +2589,7 @@ export type DailyReportUncheckedUpdateManyWithoutCreatedByInput = {
 export type DailyReportUpdateWithoutApprovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2170,18 +2612,22 @@ export type DailyReportUpdateWithoutApprovedByInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  implementation?: Prisma.ImplementationUpdateOneRequiredWithoutDailyReportsNestedInput
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutApprovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2209,12 +2655,15 @@ export type DailyReportUncheckedUpdateWithoutApprovedByInput = {
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateManyWithoutApprovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  implementationId?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2240,9 +2689,145 @@ export type DailyReportUncheckedUpdateManyWithoutApprovedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type DailyReportCreateManyCompanyInput = {
+  id?: string
+  number: number
+  implementationId?: string | null
+  workName?: string | null
+  reportDate: Date | string
+  status?: $Enums.DailyReportStatus
+  revision?: number
+  version?: number
+  morningConditionId?: string | null
+  morningConditionName?: string | null
+  morningWorkable?: boolean | null
+  afternoonConditionId?: string | null
+  afternoonConditionName?: string | null
+  afternoonWorkable?: boolean | null
+  weatherNotes?: string | null
+  notes?: string | null
+  createdById?: string | null
+  createdByName: string
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  approvedById?: string | null
+  approvedByName?: string | null
+  approvedAt?: Date | string | null
+  rejectedReason?: string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DailyReportUpdateWithoutCompanyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  morningConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afternoonConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weatherNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  implementation?: Prisma.ImplementationUpdateOneWithoutDailyReportsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
+  labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
+  activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
+  photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
+  revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
+}
+
+export type DailyReportUncheckedUpdateWithoutCompanyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  morningConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afternoonConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weatherNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  labor?: Prisma.DailyReportLaborUncheckedUpdateManyWithoutDailyReportNestedInput
+  activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
+  photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
+  revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
+}
+
+export type DailyReportUncheckedUpdateManyWithoutCompanyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  morningConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  morningWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afternoonConditionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonConditionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afternoonWorkable?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weatherNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type DailyReportCreateManyImplementationInput = {
   id?: string
   number: number
+  companyId?: string | null
+  workName?: string | null
   reportDate: Date | string
   status?: $Enums.DailyReportStatus
   revision?: number
@@ -2272,6 +2857,7 @@ export type DailyReportCreateManyImplementationInput = {
 export type DailyReportUpdateWithoutImplementationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2294,17 +2880,21 @@ export type DailyReportUpdateWithoutImplementationInput = {
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneWithoutDailyReportsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedDailyReportsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedDailyReportsNestedInput
   labor?: Prisma.DailyReportLaborUpdateManyWithoutDailyReportNestedInput
   activities?: Prisma.DailyReportActivityUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateWithoutImplementationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2333,11 +2923,14 @@ export type DailyReportUncheckedUpdateWithoutImplementationInput = {
   activities?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutDailyReportNestedInput
   photos?: Prisma.DailyReportPhotoUncheckedUpdateManyWithoutDailyReportNestedInput
   revisions?: Prisma.DailyReportRevisionUncheckedUpdateManyWithoutDailyReportNestedInput
+  events?: Prisma.DailyReportEventUncheckedUpdateManyWithoutDailyReportNestedInput
 }
 
 export type DailyReportUncheckedUpdateManyWithoutImplementationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumDailyReportStatusFieldUpdateOperationsInput | $Enums.DailyReportStatus
   revision?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2374,6 +2967,7 @@ export type DailyReportCountOutputType = {
   activities: number
   photos: number
   revisions: number
+  events: number
 }
 
 export type DailyReportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2381,6 +2975,7 @@ export type DailyReportCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   activities?: boolean | DailyReportCountOutputTypeCountActivitiesArgs
   photos?: boolean | DailyReportCountOutputTypeCountPhotosArgs
   revisions?: boolean | DailyReportCountOutputTypeCountRevisionsArgs
+  events?: boolean | DailyReportCountOutputTypeCountEventsArgs
 }
 
 /**
@@ -2421,11 +3016,20 @@ export type DailyReportCountOutputTypeCountRevisionsArgs<ExtArgs extends runtime
   where?: Prisma.DailyReportRevisionWhereInput
 }
 
+/**
+ * DailyReportCountOutputType without action
+ */
+export type DailyReportCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyReportEventWhereInput
+}
+
 
 export type DailyReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  implementationId?: boolean
   number?: boolean
+  implementationId?: boolean
+  companyId?: boolean
+  workName?: boolean
   reportDate?: boolean
   status?: boolean
   revision?: boolean
@@ -2450,20 +3054,24 @@ export type DailyReportSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
+  implementation?: boolean | Prisma.DailyReport$implementationArgs<ExtArgs>
+  company?: boolean | Prisma.DailyReport$companyArgs<ExtArgs>
   createdBy?: boolean | Prisma.DailyReport$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.DailyReport$approvedByArgs<ExtArgs>
   labor?: boolean | Prisma.DailyReport$laborArgs<ExtArgs>
   activities?: boolean | Prisma.DailyReport$activitiesArgs<ExtArgs>
   photos?: boolean | Prisma.DailyReport$photosArgs<ExtArgs>
   revisions?: boolean | Prisma.DailyReport$revisionsArgs<ExtArgs>
+  events?: boolean | Prisma.DailyReport$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.DailyReportCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dailyReport"]>
 
 export type DailyReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  implementationId?: boolean
   number?: boolean
+  implementationId?: boolean
+  companyId?: boolean
+  workName?: boolean
   reportDate?: boolean
   status?: boolean
   revision?: boolean
@@ -2488,15 +3096,18 @@ export type DailyReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
+  implementation?: boolean | Prisma.DailyReport$implementationArgs<ExtArgs>
+  company?: boolean | Prisma.DailyReport$companyArgs<ExtArgs>
   createdBy?: boolean | Prisma.DailyReport$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.DailyReport$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["dailyReport"]>
 
 export type DailyReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  implementationId?: boolean
   number?: boolean
+  implementationId?: boolean
+  companyId?: boolean
+  workName?: boolean
   reportDate?: boolean
   status?: boolean
   revision?: boolean
@@ -2521,15 +3132,18 @@ export type DailyReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
+  implementation?: boolean | Prisma.DailyReport$implementationArgs<ExtArgs>
+  company?: boolean | Prisma.DailyReport$companyArgs<ExtArgs>
   createdBy?: boolean | Prisma.DailyReport$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.DailyReport$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["dailyReport"]>
 
 export type DailyReportSelectScalar = {
   id?: boolean
-  implementationId?: boolean
   number?: boolean
+  implementationId?: boolean
+  companyId?: boolean
+  workName?: boolean
   reportDate?: boolean
   status?: boolean
   revision?: boolean
@@ -2556,24 +3170,28 @@ export type DailyReportSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DailyReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "implementationId" | "number" | "reportDate" | "status" | "revision" | "version" | "morningConditionId" | "morningConditionName" | "morningWorkable" | "afternoonConditionId" | "afternoonConditionName" | "afternoonWorkable" | "weatherNotes" | "notes" | "createdById" | "createdByName" | "submittedById" | "submittedAt" | "approvedById" | "approvedByName" | "approvedAt" | "rejectedReason" | "deletedAt" | "deletedById" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyReport"]>
+export type DailyReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "implementationId" | "companyId" | "workName" | "reportDate" | "status" | "revision" | "version" | "morningConditionId" | "morningConditionName" | "morningWorkable" | "afternoonConditionId" | "afternoonConditionName" | "afternoonWorkable" | "weatherNotes" | "notes" | "createdById" | "createdByName" | "submittedById" | "submittedAt" | "approvedById" | "approvedByName" | "approvedAt" | "rejectedReason" | "deletedAt" | "deletedById" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyReport"]>
 export type DailyReportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
+  implementation?: boolean | Prisma.DailyReport$implementationArgs<ExtArgs>
+  company?: boolean | Prisma.DailyReport$companyArgs<ExtArgs>
   createdBy?: boolean | Prisma.DailyReport$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.DailyReport$approvedByArgs<ExtArgs>
   labor?: boolean | Prisma.DailyReport$laborArgs<ExtArgs>
   activities?: boolean | Prisma.DailyReport$activitiesArgs<ExtArgs>
   photos?: boolean | Prisma.DailyReport$photosArgs<ExtArgs>
   revisions?: boolean | Prisma.DailyReport$revisionsArgs<ExtArgs>
+  events?: boolean | Prisma.DailyReport$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.DailyReportCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DailyReportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
+  implementation?: boolean | Prisma.DailyReport$implementationArgs<ExtArgs>
+  company?: boolean | Prisma.DailyReport$companyArgs<ExtArgs>
   createdBy?: boolean | Prisma.DailyReport$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.DailyReport$approvedByArgs<ExtArgs>
 }
 export type DailyReportIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  implementation?: boolean | Prisma.ImplementationDefaultArgs<ExtArgs>
+  implementation?: boolean | Prisma.DailyReport$implementationArgs<ExtArgs>
+  company?: boolean | Prisma.DailyReport$companyArgs<ExtArgs>
   createdBy?: boolean | Prisma.DailyReport$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.DailyReport$approvedByArgs<ExtArgs>
 }
@@ -2581,18 +3199,31 @@ export type DailyReportIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $DailyReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "DailyReport"
   objects: {
-    implementation: Prisma.$ImplementationPayload<ExtArgs>
+    implementation: Prisma.$ImplementationPayload<ExtArgs> | null
+    company: Prisma.$CompanyPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
     labor: Prisma.$DailyReportLaborPayload<ExtArgs>[]
     activities: Prisma.$DailyReportActivityPayload<ExtArgs>[]
     photos: Prisma.$DailyReportPhotoPayload<ExtArgs>[]
     revisions: Prisma.$DailyReportRevisionPayload<ExtArgs>[]
+    events: Prisma.$DailyReportEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    implementationId: string
+    /**
+     * Sequência única geral (não depende de cliente nem de implantação).
+     */
     number: number
+    /**
+     * Vínculos opcionais: o diário pode ser aberto sem cliente nem implantação.
+     */
+    implementationId: string | null
+    companyId: string | null
+    /**
+     * "Obra / serviço" em texto livre (padrão: nome da implantação vinculada).
+     */
+    workName: string | null
     reportDate: Date
     status: $Enums.DailyReportStatus
     /**
@@ -3017,13 +3648,15 @@ readonly fields: DailyReportFieldRefs;
  */
 export interface Prisma__DailyReportClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  implementation<T extends Prisma.ImplementationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImplementationDefaultArgs<ExtArgs>>): Prisma.Prisma__ImplementationClient<runtime.Types.Result.GetResult<Prisma.$ImplementationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  implementation<T extends Prisma.DailyReport$implementationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$implementationArgs<ExtArgs>>): Prisma.Prisma__ImplementationClient<runtime.Types.Result.GetResult<Prisma.$ImplementationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  company<T extends Prisma.DailyReport$companyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$companyArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.DailyReport$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.DailyReport$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   labor<T extends Prisma.DailyReport$laborArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$laborArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportLaborPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.DailyReport$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   photos<T extends Prisma.DailyReport$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisions<T extends Prisma.DailyReport$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.DailyReport$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DailyReport$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3054,8 +3687,10 @@ export interface Prisma__DailyReportClient<T, Null = never, ExtArgs extends runt
  */
 export interface DailyReportFieldRefs {
   readonly id: Prisma.FieldRef<"DailyReport", 'String'>
-  readonly implementationId: Prisma.FieldRef<"DailyReport", 'String'>
   readonly number: Prisma.FieldRef<"DailyReport", 'Int'>
+  readonly implementationId: Prisma.FieldRef<"DailyReport", 'String'>
+  readonly companyId: Prisma.FieldRef<"DailyReport", 'String'>
+  readonly workName: Prisma.FieldRef<"DailyReport", 'String'>
   readonly reportDate: Prisma.FieldRef<"DailyReport", 'DateTime'>
   readonly status: Prisma.FieldRef<"DailyReport", 'DailyReportStatus'>
   readonly revision: Prisma.FieldRef<"DailyReport", 'Int'>
@@ -3481,6 +4116,44 @@ export type DailyReportDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * DailyReport.implementation
+ */
+export type DailyReport$implementationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Implementation
+   */
+  select?: Prisma.ImplementationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Implementation
+   */
+  omit?: Prisma.ImplementationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImplementationInclude<ExtArgs> | null
+  where?: Prisma.ImplementationWhereInput
+}
+
+/**
+ * DailyReport.company
+ */
+export type DailyReport$companyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude<ExtArgs> | null
+  where?: Prisma.CompanyWhereInput
+}
+
+/**
  * DailyReport.createdBy
  */
 export type DailyReport$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3612,6 +4285,30 @@ export type DailyReport$revisionsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.DailyReportRevisionScalarFieldEnum | Prisma.DailyReportRevisionScalarFieldEnum[]
+}
+
+/**
+ * DailyReport.events
+ */
+export type DailyReport$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyReportEvent
+   */
+  select?: Prisma.DailyReportEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyReportEvent
+   */
+  omit?: Prisma.DailyReportEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyReportEventInclude<ExtArgs> | null
+  where?: Prisma.DailyReportEventWhereInput
+  orderBy?: Prisma.DailyReportEventOrderByWithRelationInput | Prisma.DailyReportEventOrderByWithRelationInput[]
+  cursor?: Prisma.DailyReportEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyReportEventScalarFieldEnum | Prisma.DailyReportEventScalarFieldEnum[]
 }
 
 /**

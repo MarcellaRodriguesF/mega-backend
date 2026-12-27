@@ -13,7 +13,7 @@ import type {
 } from "./storage.types.js";
 
 const STORAGE_KEY_PATTERN =
-  /^(documents|evidences)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z0-9]+$/;
+  /^(documents|evidences|help)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z0-9]+$/;
 
 export interface OpenedStoredFile {
   stream: ReadStream;

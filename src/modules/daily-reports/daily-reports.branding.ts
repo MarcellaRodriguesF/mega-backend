@@ -14,11 +14,8 @@ export const COMPANY_BRANDING = {
   cnpj: process.env.PDF_COMPANY_CNPJ?.trim() || "33954219000189",
 };
 
-export function formatCnpj(value: string) {
-  const digits = value.replace(/\D/g, "");
-  if (digits.length !== 14) return value;
-  return digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
-}
+/** Mesmo formatador do cadastro (aceita o CNPJ alfanumérico). */
+export { formatCnpj } from "../../shared/documents/cnpj.js";
 
 /**
  * Logo em mega-backend/assets/branding. O caminho relativo vale tanto para

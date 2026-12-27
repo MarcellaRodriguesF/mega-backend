@@ -2,7 +2,7 @@ import PDFDocument from "pdfkit";
 import type { Writable } from "node:stream";
 
 import { COMPANY_BRANDING, formatCnpj, resolveLogoPath } from "./daily-reports.branding.js";
-import type { DailyReportContent } from "./daily-reports.presenter.js";
+import { reportClientName, reportWorkLabel, type DailyReportContent } from "./daily-reports.presenter.js";
 
 /**
  * PDF do Diário de Obra, no modelo do "Relatório Diário de Obras" da MEGA:
@@ -313,7 +313,7 @@ class Renderer {
     // Identificação.
     const [w1, w2] = this.widths(0.6, 0.4) as [number, number];
     this.row([{ text: "Obra", width: w1, bold: false }, { text: "Cliente", width: w2 }], { header: true, onBreak: repeatTitle });
-    this.row([{ text: report.implementation.name, width: w1 }, { text: report.implementation.company?.name ?? "-", width: w2 }], { onBreak: repeatTitle });
+    this.row([{ text: reportWorkLabel(report) ?? "-", width: w1 }, { text: reportClientName(report) ?? "-", width: w2 }], { onBreak: repeatTitle });
 
     const [c1, c2, c3] = this.widths(0.42, 0.3, 0.28) as [number, number, number];
     this.row(

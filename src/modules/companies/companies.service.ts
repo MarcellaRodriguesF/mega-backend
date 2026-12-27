@@ -1,15 +1,23 @@
 import { ApiError } from "../../shared/http/api-error.js";
+import { isValidCnpj } from "../../shared/documents/cnpj.js";
 import { CompaniesRepository } from "./companies.repository.js";
 import type {
   CreateCompanyInput,
   UpdateCompanyInput,
 } from "./companies.schemas.js";
 
+function assertValidCnpj(cnpj: string) {
+  if (!isValidCnpj(cnpj)) {
+    throw new ApiError("CNPJ inválido. Confira os dígitos verificadores.", 422, "COMPANY_CNPJ_INVALID");
+  }
+}
+
 export class CompaniesService {
   private readonly companiesRepository = new CompaniesRepository();
 
   async create(data: CreateCompanyInput) {
     if (data.cnpj) {
+      assertValidCnpj(data.cnpj);
       const existingCompany = await this.companiesRepository.findByCnpj(
         data.cnpj,
       );
@@ -48,6 +56,7 @@ export class CompaniesService {
     }
 
     if (data.cnpj && data.cnpj !== company.cnpj) {
+      assertValidCnpj(data.cnpj);
       const existingCompany = await this.companiesRepository.findByCnpj(
         data.cnpj,
       );

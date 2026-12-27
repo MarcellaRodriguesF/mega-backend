@@ -10,8 +10,9 @@ import { deflateSync } from "node:zlib";
 import { after, before, describe, it } from "node:test";
 
 /**
- * Diário de Obra (mega_test): numeração, salvamento progressivo, hierarquia,
- * evolução, fotos, aprovação, retificação, PDF, permissões e isolamento por obra.
+ * Diário de Obra (mega_test): numeração geral, vínculos opcionais (cliente e
+ * implantação), salvamento progressivo, hierarquia, evolução, fotos, aprovação,
+ * retificação, PDF, permissões e isolamento por obra.
  * Arquivos vão para um diretório temporário, nunca para o storage de desenvolvimento.
  */
 const storageDir = await mkdtemp(path.join(tmpdir(), "mega-rdo-"));
@@ -24,13 +25,14 @@ const { DailyReportsService } = await import("./daily-reports.service.js");
 const { signAccessToken } = await import("../auth/auth.tokens.js");
 type SaveInput = import("./daily-reports.schemas.js").SaveDailyReportContentInput;
 type ActivityInput = SaveInput["activities"][number];
+type CreateInput = import("./daily-reports.schemas.js").CreateDailyReportInput;
 
 const suffix = `rdo-${Date.now()}`;
 const service = new DailyReportsService();
 
 type Actor = { id: string; accessProfileId: string };
 const actors = {} as Record<"filler" | "filler2" | "approver" | "manager" | "reader" | "responsible", Actor>;
-const created = { users: [] as string[], profiles: [] as string[], implementations: [] as string[], conditions: [] as string[] };
+const created = { users: [] as string[], profiles: [] as string[], implementations: [] as string[], conditions: [] as string[], companies: [] as string[] };
 let server: Server;
 let base = "";
 let sunny = "";
@@ -52,13 +54,23 @@ async function makeActor(key: keyof typeof actors, codes: string[]) {
   actors[key] = { id: user.id, accessProfileId: profile.id };
 }
 
-async function makeImplementation(key: string, status: "IN_PROGRESS" | "WAITING_RECEIPT" | "COMPLETED" = "IN_PROGRESS") {
+async function makeImplementation(key: string, status: "IN_PROGRESS" | "WAITING_RECEIPT" | "COMPLETED" = "IN_PROGRESS", companyId: string | null = null) {
   const implementation = await prisma.implementation.create({
-    data: { name: `${key} ${suffix}`, status, receivedAt: status === "WAITING_RECEIPT" ? null : new Date(), responsibleUserId: actors.responsible.id },
+    data: { name: `${key} ${suffix}`, status, receivedAt: status === "WAITING_RECEIPT" ? null : new Date(), responsibleUserId: actors.responsible.id, companyId },
   });
   created.implementations.push(implementation.id);
   return implementation.id;
 }
+
+async function makeCompany(key: string) {
+  const company = await prisma.company.create({ data: { tradeName: `${key} ${suffix}`, corporateName: `${key} ${suffix} S/A` } });
+  created.companies.push(company.id);
+  return company.id;
+}
+
+/** Abertura com os vínculos opcionais em branco por padrão. */
+const open = (input: Partial<CreateInput> & { reportDate: string }, actor: Actor = actors.filler) =>
+  service.create({ companyId: null, implementationId: null, workName: null, copyLaborFromPrevious: false, ...input }, actor);
 
 async function http(actor: Actor, method: string, url: string, body?: unknown) {
   const session = await prisma.authSession.create({
@@ -117,8 +129,21 @@ const photoFields = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-const content = (version: number, activities: ActivityInput[], extra: Partial<SaveInput> = {}): SaveInput => ({
-  version,
+/** Conteúdo completo para salvar, mantendo versão e vínculos atuais do diário (sobrescrevíveis em `extra`). */
+async function content(reportId: string, activities: ActivityInput[], extra: Partial<SaveInput> = {}): Promise<SaveInput> {
+  const row = await prisma.dailyReport.findUniqueOrThrow({ where: { id: reportId }, select: { version: true, companyId: true, implementationId: true, workName: true } });
+  return {
+    version: row.version,
+    companyId: row.companyId,
+    implementationId: row.implementationId,
+    workName: row.workName,
+    ...baseContent(),
+    activities,
+    ...extra,
+  };
+}
+
+const baseContent = () => ({
   morningConditionId: sunny,
   afternoonConditionId: rainy,
   weatherNotes: null,
@@ -127,8 +152,6 @@ const content = (version: number, activities: ActivityInput[], extra: Partial<Sa
     { role: "Técnico de instalação I", quantity: 1, userId: null, providerId: null, professionalName: "Jonathas", companyName: null, notes: null },
     { role: "Líder técnico", quantity: 1, userId: actors.filler.id, providerId: null, professionalName: null, companyName: null, notes: null },
   ],
-  activities,
-  ...extra,
 });
 
 const activity = (id: string, name: string, overrides: Partial<ActivityInput> = {}): ActivityInput => ({
@@ -174,9 +197,10 @@ after(async () => {
   try {
     if (server) await new Promise<void>((resolve) => server.close(() => resolve()));
     await prisma.notification.deleteMany({ where: { userId: { in: created.users } } });
-    await prisma.dailyReport.deleteMany({ where: { implementationId: { in: created.implementations } } });
+    await prisma.dailyReport.deleteMany({ where: { OR: [{ implementationId: { in: created.implementations } }, { createdById: { in: created.users } }] } });
     await prisma.activity.deleteMany({ where: { implementationId: { in: created.implementations } } });
     await prisma.implementation.deleteMany({ where: { id: { in: created.implementations } } });
+    await prisma.company.deleteMany({ where: { id: { in: created.companies } } });
     await prisma.dailyReportWeatherCondition.deleteMany({ where: { id: { in: created.conditions } } });
     await prisma.authSession.deleteMany({ where: { userId: { in: created.users } } });
     await prisma.user.deleteMany({ where: { id: { in: created.users } } });
@@ -189,43 +213,102 @@ after(async () => {
 });
 
 describe("abertura e numeração", () => {
-  it("numera em sequência por obra, sem duplicidade em aberturas simultâneas", async () => {
+  it("numera em sequência única geral, sem duplicidade em aberturas simultâneas", async () => {
     const first = await makeImplementation("Numeração A");
     const second = await makeImplementation("Numeração B");
     const dates = ["2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04", "2026-08-05"];
-    const results = await Promise.all(dates.map((reportDate) => service.create({ implementationId: first, reportDate, copyLaborFromPrevious: false }, actors.filler)));
-    assert.deepEqual(results.map((report) => report.number).sort((a, b) => a - b), [1, 2, 3, 4, 5]);
-    const other = await service.create({ implementationId: second, reportDate: "2026-08-01", copyLaborFromPrevious: false }, actors.filler);
-    assert.equal(other.number, 1, "cada obra tem a própria sequência");
+    const results = await Promise.all([
+      ...dates.map((reportDate) => open({ implementationId: first, reportDate })),
+      open({ implementationId: second, reportDate: "2026-08-01" }),
+      open({ reportDate: "2026-08-01" }),
+    ]);
+    const numbers = results.map((report) => report.number).sort((a, b) => a - b);
+    assert.equal(new Set(numbers).size, numbers.length, "sem duplicidade");
+    assert.deepEqual(numbers, numbers.map((_, index) => numbers[0]! + index), "sequência contínua, independente da obra");
     assert.equal(results[0]!.status, "DRAFT");
   });
 
-  it("recusa segundo diário no mesmo dia, data futura e obra aguardando recebimento", async () => {
-    const id = await makeImplementation("Regras de abertura");
-    await service.create({ implementationId: id, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler);
-    await assert.rejects(() => service.create({ implementationId: id, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler), rejectsWith("DAILY_REPORT_DATE_TAKEN"));
-    await assert.rejects(() => service.create({ implementationId: id, reportDate: "2999-01-01", copyLaborFromPrevious: false }, actors.filler), rejectsWith("DAILY_REPORT_FUTURE_DATE"));
+  it("abre sem cliente nem implantação e permite vários diários no mesmo dia", async () => {
+    const a = await open({ reportDate: "2026-08-05" });
+    const b = await open({ reportDate: "2026-08-05", workName: "Manutenção CFTV UFVs" });
+    assert.notEqual(a.number, b.number);
+    assert.equal(a.implementation, null);
+    assert.equal(a.company, null);
+    assert.equal(a.workLabel, null);
+    assert.equal(b.workLabel, "Manutenção CFTV UFVs");
+    const implementationId = await makeImplementation("Mesmo dia");
+    await open({ implementationId, reportDate: "2026-08-05" });
+    await open({ implementationId, reportDate: "2026-08-05" });
+  });
+
+  it("herda cliente e obra da implantação e recusa cliente divergente", async () => {
+    const companyId = await makeCompany("ALSOL");
+    const otherCompany = await makeCompany("Outro cliente");
+    const implementationId = await makeImplementation("UFV Uberaba", "IN_PROGRESS", companyId);
+    const report = await open({ implementationId, reportDate: "2026-08-05" });
+    assert.equal(report.company?.id, companyId);
+    assert.equal(report.workName, `UFV Uberaba ${suffix}`, "obra/serviço preenchida com o nome da implantação");
+    const onlyCompany = await open({ companyId, reportDate: "2026-08-05" });
+    assert.equal(onlyCompany.company?.id, companyId);
+    assert.equal(onlyCompany.implementation, null);
+    await assert.rejects(() => open({ companyId: otherCompany, implementationId, reportDate: "2026-08-05" }), rejectsWith("DAILY_REPORT_COMPANY_MISMATCH"));
+  });
+
+  it("recusa data futura e implantação aguardando recebimento", async () => {
+    await assert.rejects(() => open({ reportDate: "2999-01-01" }), rejectsWith("DAILY_REPORT_FUTURE_DATE"));
     const waiting = await makeImplementation("Aguardando", "WAITING_RECEIPT");
-    await assert.rejects(() => service.create({ implementationId: waiting, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler), rejectsWith("IMPLEMENTATION_RECEIPT_REQUIRED"));
+    await assert.rejects(() => open({ implementationId: waiting, reportDate: "2026-08-05" }), rejectsWith("IMPLEMENTATION_RECEIPT_REQUIRED"));
   });
 
   it("exclui rascunho logicamente e não reaproveita o número", async () => {
-    const id = await makeImplementation("Exclusão");
-    const draft = await service.create({ implementationId: id, reportDate: "2026-08-01", copyLaborFromPrevious: false }, actors.filler);
+    const draft = await open({ reportDate: "2026-08-01" });
     await assert.rejects(() => service.delete(draft.id, actors.filler2), rejectsWith("FORBIDDEN"));
     await service.delete(draft.id, actors.filler);
     await assert.rejects(() => service.findById(draft.id, actors.filler), rejectsWith("DAILY_REPORT_NOT_FOUND"));
-    const next = await service.create({ implementationId: id, reportDate: "2026-08-01", copyLaborFromPrevious: false }, actors.filler);
-    assert.equal(next.number, 2, "a data fica livre, o número não volta");
+    const next = await open({ reportDate: "2026-08-01" });
+    assert.ok(next.number > draft.number, "o número excluído não volta");
   });
 
-  it("copia a mão de obra do último diário da obra", async () => {
+  it("copia a mão de obra do último diário da mesma obra (implantação, cliente ou diários sem vínculo do próprio usuário)", async () => {
     const id = await makeImplementation("Cópia de equipe");
-    const first = await service.create({ implementationId: id, reportDate: "2026-08-01", copyLaborFromPrevious: false }, actors.filler);
-    await service.saveContent(first.id, content(first.version, []), actors.filler);
-    const second = await service.create({ implementationId: id, reportDate: "2026-08-02", copyLaborFromPrevious: true }, actors.filler);
+    const first = await open({ implementationId: id, reportDate: "2026-08-01" });
+    await service.saveContent(first.id, await content(first.id, []), actors.filler);
+    const previous = await service.previousLabor({ implementationId: id }, actors.filler);
+    assert.equal(previous?.number, first.number);
+    assert.equal(previous?.workers, 2);
+    const second = await open({ implementationId: id, reportDate: "2026-08-02", copyLaborFromPrevious: true });
     assert.equal(second.labor.length, 2);
     assert.equal(second.status, "IN_PROGRESS");
+
+    // Sem vínculo: só os diários sem vínculo do próprio usuário contam.
+    assert.equal(await service.previousLabor({}, actors.filler2), null);
+    const loose = await open({ reportDate: "2026-08-01" }, actors.filler2);
+    await service.saveContent(loose.id, await content(loose.id, []), actors.filler2);
+    const copied = await open({ reportDate: "2026-08-02", copyLaborFromPrevious: true }, actors.filler2);
+    assert.equal(copied.labor.length, 2);
+  });
+});
+
+describe("vínculos editáveis e histórico próprio", () => {
+  it("vincula a implantação depois, registra no histórico do diário e espelha na obra", async () => {
+    const report = await open({ reportDate: "2026-08-06" });
+    const implementationId = await makeImplementation("Vínculo posterior");
+    const planned = await prisma.activity.create({ data: { name: `Planejada vínculo ${suffix}`, implementationId } });
+
+    // Sem implantação não há atividade planejada para relacionar.
+    await assert.rejects(
+      async () => service.saveContent(report.id, await content(report.id, [activity(randomUUID(), "X", { activityId: planned.id })]), actors.filler),
+      rejectsWith("DAILY_REPORT_INVALID_PLANNED_ACTIVITY"),
+    );
+
+    const linked = await service.saveContent(report.id, await content(report.id, [activity(randomUUID(), "X", { activityId: planned.id })], { implementationId, workName: "Obra X" }), actors.filler);
+    assert.equal(linked.implementation?.id, implementationId);
+    assert.equal(linked.workLabel, "Obra X");
+
+    const history = await service.history(report.id, 1, 50);
+    assert.deepEqual(history.items.map((item) => item.eventType).sort(), ["DAILY_REPORT_CREATED", "DAILY_REPORT_LINKS_CHANGED"]);
+    const mirrored = await prisma.implementationEvent.count({ where: { implementationId, entityType: "DAILY_REPORT", entityId: report.id } });
+    assert.equal(mirrored, 1, "a alteração de vínculo aparece no histórico da obra");
   });
 });
 
@@ -241,13 +324,13 @@ describe("salvamento progressivo, hierarquia e evolução", () => {
     implementationId = await makeImplementation("Preenchimento");
     const planned = await prisma.activity.create({ data: { name: `Manutenção CFTV ${suffix}`, implementationId } });
     plannedId = planned.id;
-    reportId = (await service.create({ implementationId, reportDate: "2026-08-10", copyLaborFromPrevious: false }, actors.filler)).id;
+    reportId = (await open({ implementationId, reportDate: "2026-08-10" })).id;
   });
 
   it("grava mão de obra e atividades hierárquicas, calcula evolução e tira do rascunho", async () => {
     const saved = await service.saveContent(
       reportId,
-      content(1, [
+      await content(reportId, [
         activity(rootId, "UFV PEDRINÓPOLIS 2", { description: "Manutenção CFTV", activityId: plannedId }),
         activity(childA, "PTZ 01", { parentId: rootId, description: "Substituição cabo de rede PTZ01" }),
         activity(childB, "CP13", { parentId: rootId, status: "IN_PROGRESS", plannedQuantity: 10, executedQuantity: 4.5 }),
@@ -266,25 +349,25 @@ describe("salvamento progressivo, hierarquia e evolução", () => {
   });
 
   it("recusa versão desatualizada (outra aba/dispositivo)", async () => {
-    await assert.rejects(() => service.saveContent(reportId, content(1, []), actors.filler), rejectsWith("DAILY_REPORT_VERSION_CONFLICT"));
+    await assert.rejects(async () => service.saveContent(reportId, await content(reportId, [], { version: 1 }), actors.filler), rejectsWith("DAILY_REPORT_VERSION_CONFLICT"));
   });
 
   it("recusa estrutura inválida e atividade planejada de outra obra", async () => {
     const otherImplementation = await makeImplementation("Outra obra");
     const foreign = await prisma.activity.create({ data: { name: `Estrangeira ${suffix}`, implementationId: otherImplementation } });
-    await assert.rejects(() => service.saveContent(reportId, content(2, [activity(randomUUID(), "Filha órfã", { parentId: randomUUID() })]), actors.filler), rejectsWith("DAILY_REPORT_INVALID_ACTIVITIES"));
-    await assert.rejects(() => service.saveContent(reportId, content(2, [activity(randomUUID(), "X", { activityId: foreign.id })]), actors.filler), rejectsWith("DAILY_REPORT_INVALID_PLANNED_ACTIVITY"));
+    await assert.rejects(async () => service.saveContent(reportId, await content(reportId, [activity(randomUUID(), "Filha órfã", { parentId: randomUUID() })]), actors.filler), rejectsWith("DAILY_REPORT_INVALID_ACTIVITIES"));
+    await assert.rejects(async () => service.saveContent(reportId, await content(reportId, [activity(randomUUID(), "X", { activityId: foreign.id })]), actors.filler), rejectsWith("DAILY_REPORT_INVALID_PLANNED_ACTIVITY"));
   });
 
   it("ajuste manual da evolução calculada exige permissão", async () => {
     const manual = [activity(rootId, "UFV PEDRINÓPOLIS 2"), activity(childB, "CP13", { parentId: rootId, status: "IN_PROGRESS", plannedQuantity: 10, executedQuantity: 4.5, progressPercent: 60, progressManual: true })];
-    await assert.rejects(() => service.saveContent(reportId, content(2, manual), actors.filler), rejectsWith("DAILY_REPORT_PROGRESS_OVERRIDE_FORBIDDEN"));
-    const saved = await service.saveContent(reportId, content(2, manual), actors.manager);
+    await assert.rejects(async () => service.saveContent(reportId, await content(reportId, manual), actors.filler), rejectsWith("DAILY_REPORT_PROGRESS_OVERRIDE_FORBIDDEN"));
+    const saved = await service.saveContent(reportId, await content(reportId, manual), actors.manager);
     const cp13 = saved.activities.find((item) => item.id === childB)!;
     assert.equal(cp13.progressPercent, 60);
     assert.equal(cp13.progressManual, true);
     // Outro usuário salva sem mexer no ajuste: preservado.
-    const kept = await service.saveContent(reportId, content(saved.version, manual), actors.filler);
+    const kept = await service.saveContent(reportId, await content(reportId, manual), actors.filler);
     assert.equal(kept.activities.find((item) => item.id === childB)!.progressPercent, 60);
   });
 });
@@ -295,10 +378,9 @@ describe("fotografias", () => {
 
   before(async () => {
     const implementationId = await makeImplementation("Fotos");
-    const report = await service.create({ implementationId, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler);
-    reportId = report.id;
+    reportId = (await open({ implementationId, reportDate: "2026-08-05" })).id;
     activityId = randomUUID();
-    await service.saveContent(reportId, content(report.version, [activity(activityId, "UFV UBERABA 1 E 2")]), actors.filler);
+    await service.saveContent(reportId, await content(reportId, [activity(activityId, "UFV UBERABA 1 E 2")]), actors.filler);
   });
 
   it("aceita JPEG/PNG vinculados à atividade e é idempotente por clientRequestId", async () => {
@@ -335,17 +417,16 @@ describe("aprovação, reprovação e retificação", () => {
 
   before(async () => {
     implementationId = await makeImplementation("Aprovação");
-    reportId = (await service.create({ implementationId, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler)).id;
+    reportId = (await open({ implementationId, reportDate: "2026-08-05" })).id;
   });
 
   it("não envia incompleto; envia completo, trava edição e notifica o responsável da obra", async () => {
     await assert.rejects(() => service.submit(reportId, actors.filler), rejectsWith("DAILY_REPORT_INCOMPLETE"));
-    const current = await service.findById(reportId, actors.filler);
-    await service.saveContent(reportId, content(current.version, [activity(rootId, "UFV UBERABA 1 E 2")]), actors.filler);
+    await service.saveContent(reportId, await content(reportId, [activity(rootId, "UFV UBERABA 1 E 2")]), actors.filler);
     const submitted = await service.submit(reportId, actors.filler);
     assert.equal(submitted.status, "IN_REVIEW");
     assert.equal(submitted.actions.edit.allowed, false);
-    await assert.rejects(() => service.saveContent(reportId, content(submitted.version, []), actors.filler), rejectsWith("DAILY_REPORT_INVALID_STATUS"));
+    await assert.rejects(async () => service.saveContent(reportId, await content(reportId, []), actors.filler), rejectsWith("DAILY_REPORT_INVALID_STATUS"));
     const notification = await prisma.notification.findFirst({ where: { userId: actors.responsible.id, entityId: reportId, type: "DAILY_REPORT_SUBMITTED" } });
     assert.ok(notification, "responsável geral avisado");
   });
@@ -377,7 +458,7 @@ describe("aprovação, reprovação e retificação", () => {
     const rectifying = await service.rectify(reportId, "Corrigir nome da atividade.", actors.approver);
     assert.equal(rectifying.status, "RECTIFIED");
     assert.equal(rectifying.approvedBy, null);
-    await service.saveContent(reportId, content(rectifying.version, [activity(rootId, "UFV UBERABA 1 E 2 (corrigido)")]), actors.filler);
+    await service.saveContent(reportId, await content(reportId, [activity(rootId, "UFV UBERABA 1 E 2 (corrigido)")]), actors.filler);
 
     // Enquanto retifica, o PDF de aprovados usa o conteúdo da última aprovação.
     const pdfData = await service.pdfDataForPeriod({ implementationId, scope: "approved" });
@@ -399,27 +480,28 @@ describe("aprovação, reprovação e retificação", () => {
 
   it("obra concluída bloqueia preenchimento e retificação", async () => {
     const closed = await makeImplementation("Encerrada");
-    const report = await service.create({ implementationId: closed, reportDate: "2026-08-01", copyLaborFromPrevious: false }, actors.filler);
+    const report = await open({ implementationId: closed, reportDate: "2026-08-01" });
     await prisma.implementation.update({ where: { id: closed }, data: { status: "COMPLETED", completedAt: new Date() } });
-    await assert.rejects(() => service.saveContent(report.id, content(report.version, []), actors.filler), rejectsWith("IMPLEMENTATION_CLOSED"));
+    await assert.rejects(async () => service.saveContent(report.id, await content(report.id, []), actors.filler), rejectsWith("IMPLEMENTATION_CLOSED"));
   });
 });
 
 describe("PDF, permissões e isolamento (HTTP)", () => {
   let implementationId = "";
+  let companyId = "";
   let reportId = "";
   let otherReportId = "";
   let photoId = "";
 
   before(async () => {
-    implementationId = await makeImplementation("PDF");
-    const report = await service.create({ implementationId, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler);
-    reportId = report.id;
+    companyId = await makeCompany("Cliente PDF");
+    implementationId = await makeImplementation("PDF", "IN_PROGRESS", companyId);
+    reportId = (await open({ implementationId, reportDate: "2026-08-05" })).id;
     const activityId = randomUUID();
-    await service.saveContent(reportId, content(report.version, [activity(activityId, "UFV UBERABA 1 E 2", { description: "Levantamento de materiais" })]), actors.filler);
+    await service.saveContent(reportId, await content(reportId, [activity(activityId, "UFV UBERABA 1 E 2", { description: "Levantamento de materiais" })]), actors.filler);
     photoId = (await service.addPhoto(reportId, photoFields({ dailyReportActivityId: activityId, caption: "Vista geral" }), { buffer: png(60, 40), originalName: "v.png" }, actors.filler)).id;
     const other = await makeImplementation("PDF outra obra");
-    otherReportId = (await service.create({ implementationId: other, reportDate: "2026-08-05", copyLaborFromPrevious: false }, actors.filler)).id;
+    otherReportId = (await open({ implementationId: other, reportDate: "2026-08-05" })).id;
   });
 
   it("gera o PDF individual e o consolidado da obra", async () => {
@@ -432,10 +514,17 @@ describe("PDF, permissões e isolamento (HTTP)", () => {
     const consolidatedAll = await http(actors.reader, "GET", `/daily-reports/export/pdf?implementationId=${implementationId}&scope=all&from=2026-08-01&to=2026-08-31`);
     assert.equal(consolidatedAll.status, 200);
     assert.ok((consolidatedAll.pdf?.length ?? 0) > 2000);
+    const byCompany = await http(actors.reader, "GET", `/daily-reports/export/pdf?companyId=${companyId}&scope=all`);
+    assert.equal(byCompany.status, 200, "relatório completo do cliente");
+    const noCriteria = await http(actors.reader, "GET", "/daily-reports/export/pdf?scope=all");
+    assert.equal(noCriteria.status, 422, "exige implantação, cliente ou período");
+    const data = await service.pdfDataForPeriod({ companyId, scope: "all" });
+    assert.equal(data.clientName, `Cliente PDF ${suffix} S/A`);
+    assert.equal(data.title, `PDF ${suffix}`);
   });
 
   it("respeita permissões de rota e de serviço", async () => {
-    assert.equal((await http(actors.reader, "POST", "/daily-reports", { implementationId, reportDate: "2026-08-06" })).status, 403);
+    assert.equal((await http(actors.reader, "POST", "/daily-reports", { reportDate: "2026-08-06" })).status, 403);
     assert.equal((await http(actors.reader, "POST", `/daily-reports/${reportId}/submit`)).status, 403);
     assert.equal((await http(actors.filler, "POST", `/daily-reports/${reportId}/approve`, {})).status, 403);
     assert.equal((await http(actors.filler, "POST", "/daily-reports/catalog/weather-conditions", { name: "Neblina", workable: true })).status, 403);
@@ -446,9 +535,11 @@ describe("PDF, permissões e isolamento (HTTP)", () => {
   it("isola por obra: foto de um diário não abre pelo caminho de outro", async () => {
     const crossed = await http(actors.reader, "GET", `/daily-reports/${otherReportId}/photos/${photoId}/file`);
     assert.equal(crossed.status, 404);
-    const listed = await service.list({ implementationId, status: undefined, createdBy: "ALL", page: 1, pageSize: 50 }, actors.reader);
-    assert.ok(listed.items.every((item) => item.implementation.id === implementationId));
+    const listed = await service.list({ implementationId, status: undefined, createdBy: "ALL", sortBy: "reportDate", sortDirection: "desc", page: 1, pageSize: 50 }, actors.reader);
+    assert.ok(listed.items.every((item) => item.implementation?.id === implementationId));
     assert.ok(!listed.items.some((item) => item.id === otherReportId));
+    const byCompany = await service.list({ companyId, status: undefined, createdBy: "ALL", sortBy: "reportDate", sortDirection: "desc", page: 1, pageSize: 50 }, actors.reader);
+    assert.deepEqual(byCompany.items.map((item) => item.id), [reportId]);
   });
 
   it("lista a execução registrada para a atividade planejada (Central de Atividades)", async () => {
@@ -456,7 +547,7 @@ describe("PDF, permissões e isolamento (HTTP)", () => {
     const current = await service.findById(reportId, actors.filler);
     await service.saveContent(
       reportId,
-      content(current.version, [...current.activities.map((item) => activity(item.id, item.name)), activity(randomUUID(), "Execução vinculada", { activityId: planned.id, plannedQuantity: 4, executedQuantity: 2, status: "IN_PROGRESS" })]),
+      await content(reportId, [...current.activities.map((item) => activity(item.id, item.name)), activity(randomUUID(), "Execução vinculada", { activityId: planned.id, plannedQuantity: 4, executedQuantity: 2, status: "IN_PROGRESS" })]),
       actors.filler,
     );
     const executions = await service.activityExecutions(planned.id);

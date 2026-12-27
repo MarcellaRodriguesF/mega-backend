@@ -255,6 +255,12 @@ export type DailyReportWeatherCondition = Prisma.DailyReportWeatherConditionMode
  */
 export type DailyReport = Prisma.DailyReportModel
 /**
+ * Model DailyReportEvent
+ * Histórico próprio do diário (vale também para diários sem implantação).
+ * Quando há implantação vinculada, o evento é espelhado em implementation_events.
+ */
+export type DailyReportEvent = Prisma.DailyReportEventModel
+/**
  * Model DailyReportLabor
  * 
  */
@@ -279,3 +285,23 @@ export type DailyReportRevision = Prisma.DailyReportRevisionModel
  * 
  */
 export type ImplementationFormField = Prisma.ImplementationFormFieldModel
+/**
+ * Model HelpCategory
+ * Central de Ajuda: categorias da documentação (ordenáveis; podem exigir a permissão de um módulo).
+ */
+export type HelpCategory = Prisma.HelpCategoryModel
+/**
+ * Model HelpArticle
+ * Artigo da Central de Ajuda. O conteúdo é uma lista de blocos estruturados (JSON validado na API).
+ */
+export type HelpArticle = Prisma.HelpArticleModel
+/**
+ * Model HelpArticleRelation
+ * Artigos relacionados escolhidos manualmente (ordem definida pelo editor).
+ */
+export type HelpArticleRelation = Prisma.HelpArticleRelationModel
+/**
+ * Model HelpImage
+ * Imagens da documentação (capturas de tela), no armazenamento de arquivos (contexto "help").
+ */
+export type HelpImage = Prisma.HelpImageModel

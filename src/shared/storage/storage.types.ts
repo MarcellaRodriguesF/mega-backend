@@ -1,4 +1,4 @@
-export const STORAGE_CONTEXTS = ["documents", "evidences"] as const;
+export const STORAGE_CONTEXTS = ["documents", "evidences", "help"] as const;
 
 export type StorageContext = (typeof STORAGE_CONTEXTS)[number];
 

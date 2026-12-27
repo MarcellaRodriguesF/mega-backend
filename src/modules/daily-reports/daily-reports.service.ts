@@ -19,6 +19,8 @@ import {
   dailyReportFullInclude,
   presentDailyReportContent,
   presentPhoto,
+  reportClientName,
+  reportWorkLabel,
   type DailyReportContent,
   type DailyReportFull,
 } from "./daily-reports.presenter.js";
@@ -40,6 +42,7 @@ import type {
   ExportPdfQuery,
   ListDailyReportsQuery,
   PhotoFieldsInput,
+  PreviousLaborQuery,
   SaveDailyReportContentInput,
   UpdatePhotoInput,
   WeatherConditionInput,
@@ -63,6 +66,33 @@ interface ActorContext {
 }
 
 const dateOnly = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
+
+interface LinkInput {
+  companyId: string | null;
+  implementationId: string | null;
+  workName: string | null;
+}
+
+interface ResolvedLinks {
+  companyId: string | null;
+  implementationId: string | null;
+  implementationName: string | null;
+}
+
+function listOrder(sortBy: ListDailyReportsQuery["sortBy"], direction: "asc" | "desc"): Prisma.DailyReportOrderByWithRelationInput[] {
+  const primary: Prisma.DailyReportOrderByWithRelationInput =
+    sortBy === "number" ? { number: direction } : sortBy === "status" ? { status: direction } : sortBy === "createdBy" ? { createdByName: direction } : { reportDate: direction };
+  return [primary, { number: direction }, { id: "asc" }];
+}
+
+const slugify = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase()
+    .slice(0, 60);
 
 function notFound(): never {
   throw new ApiError("Diário de obra não encontrado.", 404, "DAILY_REPORT_NOT_FOUND");
@@ -90,13 +120,14 @@ export class DailyReportsService {
     return { id: user.id, name: user.name?.trim() || user.email, permissions: new Set(codes) };
   }
 
-  private actionsFor(report: Pick<DailyReportFull, "status" | "deletedAt" | "submittedAt" | "createdById"> & { implementation: { status: string } }, actor: ActorContext) {
+  private actionsFor(report: Pick<DailyReportFull, "status" | "deletedAt" | "submittedAt" | "createdById"> & { implementation: { status: string } | null }, actor: ActorContext) {
     return dailyReportActions({
       status: report.status as DailyReportStatus,
       deleted: Boolean(report.deletedAt),
       everSubmitted: Boolean(report.submittedAt),
       isCreator: report.createdById === actor.id,
-      implementationBlock: implementationOperationBlock(report.implementation.status, "DAILY_REPORT"),
+      // Sem implantação vinculada não há ciclo de vida a respeitar.
+      implementationBlock: report.implementation ? implementationOperationBlock(report.implementation.status, "DAILY_REPORT") : null,
       permissions: {
         edit: actor.permissions.has(PERMISSIONS.DAILY_REPORTS_EDIT),
         approve: actor.permissions.has(PERMISSIONS.DAILY_REPORTS_APPROVE),
@@ -107,46 +138,87 @@ export class DailyReportsService {
     });
   }
 
-  /** Lê e trava a linha do diário até o fim da transação (sempre depois da implantação, mesma ordem em todo o módulo). */
-  private async lockReport(tx: Prisma.TransactionClient, id: string) {
+  /**
+   * Lê e trava a linha do diário até o fim da transação. Ordem de travas do
+   * módulo: diário primeiro, depois a implantação vinculada (`implementation`),
+   * que bloqueia a operação durante o encerramento da obra.
+   */
+  private async lockReport(tx: Prisma.TransactionClient, id: string, options: { implementation?: boolean } = {}) {
     await tx.$queryRaw`SELECT id FROM daily_reports WHERE id = ${id}::uuid FOR UPDATE`;
     const report = await tx.dailyReport.findUnique({ where: { id }, include: dailyReportFullInclude });
     if (!report || report.deletedAt) notFound();
+    if (options.implementation && report.implementationId) {
+      await assertImplementationOperationLocked(tx, report.implementationId, "DAILY_REPORT");
+    }
     return report;
   }
 
-  private async implementationIdOf(id: string) {
-    const report = await prisma.dailyReport.findFirst({ where: { id, deletedAt: null }, select: { implementationId: true } });
+  private async ensureReport(id: string) {
+    const report = await prisma.dailyReport.findFirst({ where: { id, deletedAt: null }, select: { id: true } });
     if (!report) notFound();
-    return report.implementationId;
+  }
+
+  /**
+   * Valida cliente e implantação informados. Uma implantação nova é travada e
+   * precisa aceitar diários; o cliente, se informado, deve ser o da implantação.
+   */
+  private async resolveLinks(tx: Prisma.TransactionClient, input: LinkInput, current: ResolvedLinks | null): Promise<ResolvedLinks> {
+    let companyId = input.companyId;
+    let implementationName: string | null = null;
+    if (input.implementationId) {
+      if (input.implementationId !== current?.implementationId) {
+        await assertImplementationOperationLocked(tx, input.implementationId, "DAILY_REPORT");
+      }
+      const implementation = await tx.implementation.findUnique({ where: { id: input.implementationId }, select: { id: true, name: true, companyId: true } });
+      if (!implementation) throw new ApiError("Implantação não encontrada.", 404, "IMPLEMENTATION_NOT_FOUND");
+      if (companyId && implementation.companyId && companyId !== implementation.companyId) {
+        throw new ApiError("A implantação selecionada pertence a outro cliente.", 422, "DAILY_REPORT_COMPANY_MISMATCH", [
+          { field: "implementationId", message: "A implantação não é do cliente selecionado." },
+        ]);
+      }
+      companyId = companyId ?? implementation.companyId;
+      implementationName = implementation.name;
+    }
+    if (companyId && companyId !== current?.companyId) {
+      const company = await tx.company.findUnique({ where: { id: companyId }, select: { id: true } });
+      if (!company) throw new ApiError("Cliente não encontrado.", 404, "COMPANY_NOT_FOUND");
+    }
+    return { companyId, implementationId: input.implementationId, implementationName };
+  }
+
+  /** Escopo da "mesma obra" para copiar e sugerir mão de obra: implantação, senão cliente, senão os diários sem vínculo do próprio usuário. */
+  private previousScope(input: { implementationId?: string | null; companyId?: string | null }, actorId: string): Prisma.DailyReportWhereInput {
+    if (input.implementationId) return { implementationId: input.implementationId };
+    if (input.companyId) return { companyId: input.companyId };
+    return { createdById: actorId, implementationId: null, companyId: null };
   }
 
   private async logEvent(
     tx: Prisma.TransactionClient,
-    report: { id: string; implementationId: string; number: number },
+    report: { id: string; implementationId: string | null; number: number },
     actor: ActorContext,
     eventType: string,
     description: string,
     values: { previous?: Prisma.InputJsonValue; next?: Prisma.InputJsonValue; reason?: string | null } = {},
   ) {
-    await tx.implementationEvent.create({
-      data: {
-        implementationId: report.implementationId,
-        actorUserId: actor.id,
-        actorName: actor.name,
-        eventType,
-        description,
-        entityType: "DAILY_REPORT",
-        entityId: report.id,
-        previousValues: values.previous,
-        newValues: values.next,
-        reason: values.reason ?? null,
-      },
-    });
+    const common = {
+      actorUserId: actor.id,
+      actorName: actor.name,
+      eventType,
+      description,
+      previousValues: values.previous,
+      newValues: values.next,
+      reason: values.reason ?? null,
+    };
+    await tx.dailyReportEvent.create({ data: { dailyReportId: report.id, ...common } });
+    // Espelho no histórico da obra, quando houver implantação vinculada.
+    if (report.implementationId) {
+      await tx.implementationEvent.create({ data: { implementationId: report.implementationId, entityType: "DAILY_REPORT", entityId: report.id, ...common } });
+    }
   }
 
   private notificationRef(report: DailyReportFull) {
-    return { id: report.id, number: report.number, reportDate: report.reportDate, implementationName: report.implementation.name };
+    return { id: report.id, number: report.number, reportDate: report.reportDate, workLabel: report.workName ?? report.implementation?.name ?? null };
   }
 
   private async detail(id: string, actor: ActorContext) {
@@ -178,7 +250,7 @@ export class DailyReportsService {
     const base: Prisma.DailyReportWhereInput = {
       deletedAt: null,
       ...(query.implementationId ? { implementationId: query.implementationId } : {}),
-      ...(query.companyId ? { implementation: { companyId: query.companyId } } : {}),
+      ...(query.companyId ? { companyId: query.companyId } : {}),
       ...(query.createdBy === "MINE" ? { createdById: actor.id } : {}),
       ...(query.from || query.to
         ? { reportDate: { ...(query.from ? { gte: dateOnly(query.from) } : {}), ...(query.to ? { lte: dateOnly(query.to) } : {}) } }
@@ -187,7 +259,9 @@ export class DailyReportsService {
     if (query.search) {
       const asNumber = Number(query.search);
       base.OR = [
+        { workName: { contains: query.search, mode: "insensitive" } },
         { implementation: { name: { contains: query.search, mode: "insensitive" } } },
+        { company: { tradeName: { contains: query.search, mode: "insensitive" } } },
         { createdByName: { contains: query.search, mode: "insensitive" } },
         ...(Number.isInteger(asNumber) && asNumber > 0 ? [{ number: asNumber }] : []),
       ];
@@ -197,11 +271,12 @@ export class DailyReportsService {
     const [items, total, byStatus] = await prisma.$transaction([
       prisma.dailyReport.findMany({
         where,
-        orderBy: [{ reportDate: "desc" }, { number: "desc" }, { id: "asc" }],
+        orderBy: listOrder(query.sortBy, query.sortDirection),
         skip: (query.page - 1) * query.pageSize,
         take: query.pageSize,
         include: {
-          implementation: { select: { id: true, name: true, companyTradeName: true, company: { select: { tradeName: true } } } },
+          implementation: { select: { id: true, name: true, companyTradeName: true, company: { select: { id: true, tradeName: true } } } },
+          company: { select: { id: true, tradeName: true } },
           labor: { select: { quantity: true } },
           _count: { select: { activities: true, photos: { where: { deletedAt: null } } } },
         },
@@ -227,11 +302,16 @@ export class DailyReportsService {
           status: report.status,
           statusLabel: DAILY_REPORT_STATUS_LABEL[report.status as DailyReportStatus],
           revision: report.revision,
-          implementation: {
-            id: report.implementation.id,
-            name: report.implementation.name,
-            companyName: report.implementation.company?.tradeName ?? report.implementation.companyTradeName,
-          },
+          workName: report.workName,
+          workLabel: report.workName ?? report.implementation?.name ?? null,
+          implementation: report.implementation ? { id: report.implementation.id, name: report.implementation.name } : null,
+          company: report.company
+            ? { id: report.company.id, name: report.company.tradeName }
+            : report.implementation?.company
+              ? { id: report.implementation.company.id, name: report.implementation.company.tradeName }
+              : report.implementation?.companyTradeName
+                ? { id: null, name: report.implementation.companyTradeName }
+                : null,
           createdBy: { id: report.createdById, name: report.createdByName },
           approvedBy: report.approvedByName ? { id: report.approvedById, name: report.approvedByName } : null,
           morningConditionName: report.morningConditionName,
@@ -255,23 +335,23 @@ export class DailyReportsService {
   }
 
   async history(id: string, page: number, pageSize: number) {
-    const implementationId = await this.implementationIdOf(id);
-    const where = { implementationId, entityType: "DAILY_REPORT", entityId: id };
+    await this.ensureReport(id);
+    const where = { dailyReportId: id };
     const [items, total] = await prisma.$transaction([
-      prisma.implementationEvent.findMany({
+      prisma.dailyReportEvent.findMany({
         where,
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         skip: (page - 1) * pageSize,
         take: pageSize,
         select: { id: true, actorName: true, eventType: true, description: true, previousValues: true, newValues: true, reason: true, createdAt: true },
       }),
-      prisma.implementationEvent.count({ where }),
+      prisma.dailyReportEvent.count({ where }),
     ]);
     return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
   }
 
   async revisions(id: string) {
-    await this.implementationIdOf(id);
+    await this.ensureReport(id);
     const rows = await prisma.dailyReportRevision.findMany({ where: { dailyReportId: id }, orderBy: { revision: "desc" } });
     return rows.map((row) => ({
       id: row.id,
@@ -312,6 +392,28 @@ export class DailyReportsService {
     }));
   }
 
+  /** Clientes ativos (mesmo critério do catálogo de Chamados). */
+  catalogCompanies() {
+    return prisma.company.findMany({ where: { status: "ACTIVE" }, orderBy: [{ tradeName: "asc" }, { id: "asc" }], select: { id: true, tradeName: true } });
+  }
+
+  /** Último diário da mesma obra com mão de obra registrada (para a opção de copiar na abertura). */
+  async previousLabor(query: PreviousLaborQuery, actor: Actor) {
+    const previous = await prisma.dailyReport.findFirst({
+      where: { ...this.previousScope(query, actor.id), deletedAt: null, labor: { some: {} } },
+      orderBy: [{ reportDate: "desc" }, { number: "desc" }],
+      select: { id: true, number: true, reportDate: true, labor: { select: { quantity: true } } },
+    });
+    if (!previous) return null;
+    return {
+      id: previous.id,
+      number: previous.number,
+      reportDate: previous.reportDate.toISOString().slice(0, 10),
+      rows: previous.labor.length,
+      workers: previous.labor.reduce((sum, item) => sum + item.quantity, 0),
+    };
+  }
+
   weatherConditions(includeInactive: boolean) {
     return prisma.dailyReportWeatherCondition.findMany({
       where: includeInactive ? {} : { isActive: true },
@@ -331,9 +433,8 @@ export class DailyReportsService {
     return prisma.dailyReportWeatherCondition.update({ where: { id }, data: input, select: { id: true, name: true, workable: true, isActive: true, sortOrder: true } });
   }
 
-  /** Usuários ativos, provedores ativos e a equipe já registrada em diários recentes da obra. */
-  async laborSuggestions(implementationId: string) {
-    await this.ensureImplementation(implementationId);
+  /** Usuários ativos, provedores ativos e a equipe já registrada em diários recentes da mesma obra. */
+  async laborSuggestions(query: PreviousLaborQuery, actor: Actor) {
     const [users, providers, recentReports] = await Promise.all([
       prisma.user.findMany({
         where: { status: "ACTIVE", accessProfile: { is: { status: "ACTIVE" } } },
@@ -342,7 +443,7 @@ export class DailyReportsService {
       }),
       prisma.provider.findMany({ where: { status: "ACTIVE" }, orderBy: { name: "asc" }, select: { id: true, name: true } }),
       prisma.dailyReport.findMany({
-        where: { implementationId, deletedAt: null },
+        where: { ...this.previousScope(query, actor.id), deletedAt: null },
         orderBy: [{ reportDate: "desc" }, { number: "desc" }],
         take: 10,
         select: { labor: { orderBy: { sortOrder: "asc" } } },
@@ -466,29 +567,18 @@ export class DailyReportsService {
     const reportDate = dateOnly(input.reportDate);
 
     const id = await prisma.$transaction(async (tx) => {
-      // Trava a obra: numeração sequencial sem duplicidade e nenhuma abertura durante o encerramento.
-      await assertImplementationOperationLocked(tx, input.implementationId, "DAILY_REPORT");
+      // Implantação vinculada: travada e precisa aceitar diários (nenhuma abertura durante o encerramento).
+      const links = await this.resolveLinks(tx, input, null);
 
-      const sameDay = await tx.dailyReport.findFirst({
-        where: { implementationId: input.implementationId, reportDate, deletedAt: null },
-        select: { id: true, number: true },
-      });
-      if (sameDay) {
-        throw new ApiError(
-          `Já existe o diário nº ${sameDay.number} para esta obra nesta data.`,
-          409,
-          "DAILY_REPORT_DATE_TAKEN",
-          [{ field: "existingId", message: sameDay.id }],
-        );
-      }
-
-      const last = await tx.dailyReport.aggregate({ where: { implementationId: input.implementationId }, _max: { number: true } });
+      // Sequência única geral: a trava transacional serializa as aberturas simultâneas.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('daily_reports.number'))`;
+      const last = await tx.dailyReport.aggregate({ _max: { number: true } });
       const number = (last._max.number ?? 0) + 1;
 
       let labor: Prisma.DailyReportLaborCreateWithoutDailyReportInput[] = [];
       if (input.copyLaborFromPrevious) {
         const previous = await tx.dailyReport.findFirst({
-          where: { implementationId: input.implementationId, deletedAt: null, reportDate: { lt: reportDate } },
+          where: { ...this.previousScope(links, context.id), deletedAt: null, labor: { some: {} } },
           orderBy: [{ reportDate: "desc" }, { number: "desc" }],
           select: { labor: { orderBy: { sortOrder: "asc" } } },
         });
@@ -504,11 +594,14 @@ export class DailyReportsService {
         }));
       }
 
+      const workName = input.workName ?? links.implementationName;
       const report = await tx.dailyReport.create({
         data: {
-          implementationId: input.implementationId,
           number,
           reportDate,
+          implementationId: links.implementationId,
+          companyId: links.companyId,
+          workName,
           status: labor.length ? "IN_PROGRESS" : "DRAFT",
           createdById: context.id,
           createdByName: context.name,
@@ -516,7 +609,7 @@ export class DailyReportsService {
         },
       });
       await this.logEvent(tx, report, context, "DAILY_REPORT_CREATED", `Diário de obra nº ${number} aberto para ${describeReportDate(reportDate).short}.`, {
-        next: { number, reportDate: input.reportDate, copiedLabor: labor.length },
+        next: { number, reportDate: input.reportDate, companyId: links.companyId, implementationId: links.implementationId, workName, copiedLabor: labor.length },
       });
       return report.id;
     });
@@ -526,11 +619,9 @@ export class DailyReportsService {
 
   async saveContent(id: string, input: SaveDailyReportContentInput, actor: Actor) {
     const context = await this.actorContext(actor);
-    const implementationId = await this.implementationIdOf(id);
 
     await prisma.$transaction(async (tx) => {
-      await assertImplementationOperationLocked(tx, implementationId, "DAILY_REPORT");
-      const report = await this.lockReport(tx, id);
+      const report = await this.lockReport(tx, id, { implementation: true });
       denyIfNot(this.actionsFor(report, context).edit);
 
       if (report.version !== input.version) {
@@ -547,8 +638,9 @@ export class DailyReportsService {
         throw new ApiError("A estrutura de atividades é inválida.", 422, "DAILY_REPORT_INVALID_ACTIVITIES", treeIssues.map((issue) => ({ field: `activities.${issue.index}`, message: issue.message })));
       }
 
+      const links = await this.resolveLinks(tx, input, { companyId: report.companyId, implementationId: report.implementationId, implementationName: null });
       const weather = await this.resolveWeather(tx, report, input);
-      await this.assertReferences(tx, report, input);
+      await this.assertReferences(tx, links.implementationId, input);
 
       const payloadIds = input.activities.map((item) => item.id);
       const foreign = payloadIds.length
@@ -611,6 +703,9 @@ export class DailyReportsService {
       await tx.dailyReport.update({
         where: { id },
         data: {
+          companyId: links.companyId,
+          implementationId: links.implementationId,
+          workName: input.workName,
           ...weather,
           weatherNotes: input.weatherNotes,
           notes: input.notes,
@@ -618,6 +713,15 @@ export class DailyReportsService {
           version: { increment: 1 },
         },
       });
+
+      const linksChanged =
+        links.companyId !== report.companyId || links.implementationId !== report.implementationId || input.workName !== report.workName;
+      if (linksChanged) {
+        await this.logEvent(tx, { ...report, implementationId: links.implementationId ?? report.implementationId }, context, "DAILY_REPORT_LINKS_CHANGED", `Identificação do diário de obra nº ${report.number} alterada.`, {
+          previous: { companyId: report.companyId, implementationId: report.implementationId, workName: report.workName },
+          next: { companyId: links.companyId, implementationId: links.implementationId, workName: input.workName },
+        });
+      }
     });
 
     return this.detail(id, context);
@@ -644,14 +748,17 @@ export class DailyReportsService {
     };
   }
 
-  /** Vínculos só com registros existentes; atividade planejada precisa ser da mesma obra. */
-  private async assertReferences(tx: Prisma.TransactionClient, report: DailyReportFull, input: SaveDailyReportContentInput) {
+  /** Vínculos só com registros existentes; atividade planejada precisa ser da implantação vinculada ao diário. */
+  private async assertReferences(tx: Prisma.TransactionClient, implementationId: string | null, input: SaveDailyReportContentInput) {
     const unique = (values: (string | null)[]) => [...new Set(values.filter((value): value is string => Boolean(value)))];
     const activityIds = unique(input.activities.map((item) => item.activityId));
     const userIds = unique(input.labor.map((item) => item.userId));
     const providerIds = unique(input.labor.map((item) => item.providerId));
     // Sequencial: consultas paralelas no mesmo cliente de transação não são suportadas pelo driver.
-    const activities = activityIds.length ? await tx.activity.count({ where: { id: { in: activityIds }, implementationId: report.implementationId } }) : 0;
+    if (activityIds.length && !implementationId) {
+      throw new ApiError("Vincule a implantação ao diário para relacionar atividades planejadas.", 422, "DAILY_REPORT_INVALID_PLANNED_ACTIVITY");
+    }
+    const activities = activityIds.length ? await tx.activity.count({ where: { id: { in: activityIds }, implementationId: implementationId! } }) : 0;
     const users = userIds.length ? await tx.user.count({ where: { id: { in: userIds } } }) : 0;
     const providers = providerIds.length ? await tx.provider.count({ where: { id: { in: providerIds } } }) : 0;
     if (activities !== activityIds.length) throw new ApiError("Atividade planejada inexistente ou de outra obra.", 422, "DAILY_REPORT_INVALID_PLANNED_ACTIVITY");
@@ -670,10 +777,8 @@ export class DailyReportsService {
 
   async submit(id: string, actor: Actor) {
     const context = await this.actorContext(actor);
-    const implementationId = await this.implementationIdOf(id);
     await prisma.$transaction(async (tx) => {
-      await assertImplementationOperationLocked(tx, implementationId, "DAILY_REPORT");
-      const report = await this.lockReport(tx, id);
+      const report = await this.lockReport(tx, id, { implementation: true });
       denyIfNot(this.actionsFor(report, context).submit);
       const issues = submitIssues({ morningConditionId: report.morningConditionId, afternoonConditionId: report.afternoonConditionId, activityCount: report.activities.length });
       if (issues.length) throw new ApiError("Complete o diário antes de enviar para análise.", 422, "DAILY_REPORT_INCOMPLETE", issues.map((message) => ({ message })));
@@ -686,7 +791,7 @@ export class DailyReportsService {
         previous: { status: report.status },
         next: { status: "IN_REVIEW" },
       });
-      await dispatchNotifications(tx, [dailyReportNotifications.submitted(report.implementation.responsibleUserId, this.notificationRef(report), context.name)], context.id);
+      await dispatchNotifications(tx, [dailyReportNotifications.submitted(report.implementation?.responsibleUserId ?? null, this.notificationRef(report), context.name)], context.id);
     });
     return this.detail(id, context);
   }
@@ -753,10 +858,8 @@ export class DailyReportsService {
   /** Reabre um aprovado para correção. A aprovação anterior fica preservada em daily_report_revisions. */
   async rectify(id: string, reason: string, actor: Actor) {
     const context = await this.actorContext(actor);
-    const implementationId = await this.implementationIdOf(id);
     await prisma.$transaction(async (tx) => {
-      await assertImplementationOperationLocked(tx, implementationId, "DAILY_REPORT");
-      const report = await this.lockReport(tx, id);
+      const report = await this.lockReport(tx, id, { implementation: true });
       denyIfNot(this.actionsFor(report, context).rectify);
       await tx.dailyReport.update({
         where: { id },
@@ -805,7 +908,6 @@ export class DailyReportsService {
       throw new ApiError("Envie fotografias em JPEG ou PNG.", 422, "DAILY_REPORT_PHOTO_TYPE");
     }
 
-    const implementationId = await this.implementationIdOf(id);
     // Valida antes de gravar o arquivo (evita arquivo órfão no caso comum de recusa).
     const precheck = await prisma.dailyReport.findUnique({ where: { id }, include: { implementation: { select: { status: true } } } });
     if (!precheck || precheck.deletedAt) notFound();
@@ -814,8 +916,7 @@ export class DailyReportsService {
     const stored = await fileStorage.save(PHOTO_CONTEXT, file);
     try {
       const photo = await prisma.$transaction(async (tx) => {
-        await assertImplementationOperationLocked(tx, implementationId, "DAILY_REPORT");
-        const report = await this.lockReport(tx, id);
+        const report = await this.lockReport(tx, id, { implementation: true });
         denyIfNot(this.actionsFor(report, context).addPhoto);
         if (report.photos.length >= MAX_PHOTOS_PER_REPORT) {
           throw new ApiError(`Limite de ${MAX_PHOTOS_PER_REPORT} fotografias por diário.`, 422, "DAILY_REPORT_PHOTO_LIMIT");
@@ -920,7 +1021,8 @@ export class DailyReportsService {
     if (!report || report.deletedAt) notFound();
     const content = presentDailyReportContent(report);
     return {
-      implementation: report.implementation,
+      title: content.workLabel ?? content.company?.name ?? "Diário de Obra",
+      clientName: content.company?.name ?? null,
       reports: [content],
       period: { from: content.reportDate, to: content.reportDate },
       fileName: `diario-de-obra-n${report.number}-${content.reportDate}.pdf`,
@@ -928,18 +1030,25 @@ export class DailyReportsService {
   }
 
   /**
-   * Relatório consolidado (período) ou completo (sem período).
+   * Relatório consolidado (período) ou completo (implantação ou cliente, sem período).
    * scope=approved: somente aprovados; um diário em retificação entra com o
    * conteúdo da última aprovação (snapshot), nunca com a correção em andamento.
    * scope=all: todos os diários não excluídos, com o conteúdo atual.
    */
   async pdfDataForPeriod(query: ExportPdfQuery) {
-    const implementation = await prisma.implementation.findUnique({ where: { id: query.implementationId }, select: dailyReportFullInclude.implementation.select });
-    if (!implementation) throw new ApiError("Implantação não encontrada.", 404, "IMPLEMENTATION_NOT_FOUND");
+    const implementation = query.implementationId
+      ? await prisma.implementation.findUnique({ where: { id: query.implementationId }, select: { id: true, name: true } })
+      : null;
+    if (query.implementationId && !implementation) throw new ApiError("Implantação não encontrada.", 404, "IMPLEMENTATION_NOT_FOUND");
+    const company = query.companyId
+      ? await prisma.company.findUnique({ where: { id: query.companyId }, select: { id: true, tradeName: true, corporateName: true } })
+      : null;
+    if (query.companyId && !company) throw new ApiError("Cliente não encontrado.", 404, "COMPANY_NOT_FOUND");
 
     const where: Prisma.DailyReportWhereInput = {
-      implementationId: query.implementationId,
       deletedAt: null,
+      ...(query.implementationId ? { implementationId: query.implementationId } : {}),
+      ...(query.companyId ? { companyId: query.companyId } : {}),
       ...(query.from || query.to ? { reportDate: { ...(query.from ? { gte: dateOnly(query.from) } : {}), ...(query.to ? { lte: dateOnly(query.to) } : {}) } } : {}),
       ...(query.scope === "approved" ? { status: { in: ["APPROVED", "RECTIFIED"] } } : {}),
     };
@@ -961,16 +1070,18 @@ export class DailyReportsService {
     }
     if (!reports.length) throw new ApiError("Nenhum diário aprovado encontrado para os critérios informados.", 422, "DAILY_REPORT_EXPORT_EMPTY");
 
+    // Capa: cliente e obra só quando são únicos no conjunto exportado.
+    const single = <T>(values: (T | null | undefined)[]) => {
+      const unique = [...new Set(values.filter((value): value is T => value !== null && value !== undefined))];
+      return unique.length === 1 ? unique[0]! : null;
+    };
+    const clientName = company ? company.corporateName?.trim() || company.tradeName : single(reports.map((report) => reportClientName(report)));
+    const workLabel = implementation?.name ?? single(reports.map((report) => reportWorkLabel(report)));
+    const title = workLabel ?? (company ? company.tradeName : null) ?? "Diários de Obra";
+
     const from = query.from ?? reports[0]!.reportDate;
     const to = query.to ?? reports[reports.length - 1]!.reportDate;
-    const slug = implementation.name
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .toLowerCase()
-      .slice(0, 60);
-    return { implementation, reports, period: { from, to }, fileName: `diarios-de-obra-${slug || "obra"}-${from}_${to}.pdf` };
+    return { title, clientName, reports, period: { from, to }, fileName: `diarios-de-obra-${slugify(title) || "obra"}-${from}_${to}.pdf` };
   }
 
   /** Usado pelos testes e pelo controller para checar uma ação específica. */

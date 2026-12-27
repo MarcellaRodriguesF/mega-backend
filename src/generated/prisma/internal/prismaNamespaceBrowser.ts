@@ -93,11 +93,16 @@ export const ModelName = {
   ImplementationFormSnapshot: 'ImplementationFormSnapshot',
   DailyReportWeatherCondition: 'DailyReportWeatherCondition',
   DailyReport: 'DailyReport',
+  DailyReportEvent: 'DailyReportEvent',
   DailyReportLabor: 'DailyReportLabor',
   DailyReportActivity: 'DailyReportActivity',
   DailyReportPhoto: 'DailyReportPhoto',
   DailyReportRevision: 'DailyReportRevision',
-  ImplementationFormField: 'ImplementationFormField'
+  ImplementationFormField: 'ImplementationFormField',
+  HelpCategory: 'HelpCategory',
+  HelpArticle: 'HelpArticle',
+  HelpArticleRelation: 'HelpArticleRelation',
+  HelpImage: 'HelpImage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -806,8 +811,10 @@ export type DailyReportWeatherConditionScalarFieldEnum = (typeof DailyReportWeat
 
 export const DailyReportScalarFieldEnum = {
   id: 'id',
-  implementationId: 'implementationId',
   number: 'number',
+  implementationId: 'implementationId',
+  companyId: 'companyId',
+  workName: 'workName',
   reportDate: 'reportDate',
   status: 'status',
   revision: 'revision',
@@ -835,6 +842,22 @@ export const DailyReportScalarFieldEnum = {
 } as const
 
 export type DailyReportScalarFieldEnum = (typeof DailyReportScalarFieldEnum)[keyof typeof DailyReportScalarFieldEnum]
+
+
+export const DailyReportEventScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  actorUserId: 'actorUserId',
+  actorName: 'actorName',
+  eventType: 'eventType',
+  description: 'description',
+  previousValues: 'previousValues',
+  newValues: 'newValues',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type DailyReportEventScalarFieldEnum = (typeof DailyReportEventScalarFieldEnum)[keyof typeof DailyReportEventScalarFieldEnum]
 
 
 export const DailyReportLaborScalarFieldEnum = {
@@ -935,6 +958,70 @@ export const ImplementationFormFieldScalarFieldEnum = {
 } as const
 
 export type ImplementationFormFieldScalarFieldEnum = (typeof ImplementationFormFieldScalarFieldEnum)[keyof typeof ImplementationFormFieldScalarFieldEnum]
+
+
+export const HelpCategoryScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  icon: 'icon',
+  sortOrder: 'sortOrder',
+  requiredPermission: 'requiredPermission',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HelpCategoryScalarFieldEnum = (typeof HelpCategoryScalarFieldEnum)[keyof typeof HelpCategoryScalarFieldEnum]
+
+
+export const HelpArticleScalarFieldEnum = {
+  id: 'id',
+  categoryId: 'categoryId',
+  slug: 'slug',
+  title: 'title',
+  summary: 'summary',
+  kind: 'kind',
+  keywords: 'keywords',
+  contextKeys: 'contextKeys',
+  content: 'content',
+  searchText: 'searchText',
+  status: 'status',
+  requiredPermission: 'requiredPermission',
+  sortOrder: 'sortOrder',
+  publishedAt: 'publishedAt',
+  updatedById: 'updatedById',
+  updatedByName: 'updatedByName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HelpArticleScalarFieldEnum = (typeof HelpArticleScalarFieldEnum)[keyof typeof HelpArticleScalarFieldEnum]
+
+
+export const HelpArticleRelationScalarFieldEnum = {
+  articleId: 'articleId',
+  relatedArticleId: 'relatedArticleId',
+  sortOrder: 'sortOrder'
+} as const
+
+export type HelpArticleRelationScalarFieldEnum = (typeof HelpArticleRelationScalarFieldEnum)[keyof typeof HelpArticleRelationScalarFieldEnum]
+
+
+export const HelpImageScalarFieldEnum = {
+  id: 'id',
+  storageKey: 'storageKey',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  alt: 'alt',
+  seedKey: 'seedKey',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type HelpImageScalarFieldEnum = (typeof HelpImageScalarFieldEnum)[keyof typeof HelpImageScalarFieldEnum]
 
 
 export const SortOrder = {

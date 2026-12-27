@@ -174,8 +174,10 @@ export const ticketNotifications = {
   }),
 };
 
-type DailyReportRef = { id: string; number: number; reportDate: Date; implementationName: string };
-const reportLabel = (report: DailyReportRef) => `Diário nº ${report.number} (${day(report.reportDate)}) de “${report.implementationName}”`;
+/** workLabel: obra/serviço ou implantação; o diário pode não ter nenhum vínculo. */
+type DailyReportRef = { id: string; number: number; reportDate: Date; workLabel: string | null };
+const reportLabel = (report: DailyReportRef) =>
+  `Diário nº ${report.number} (${day(report.reportDate)})${report.workLabel ? ` de “${report.workLabel}”` : ""}`;
 
 export const dailyReportNotifications = {
   submitted: (to: To, report: DailyReportRef, actorName: string): NotificationDraft => ({

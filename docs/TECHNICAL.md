@@ -386,3 +386,21 @@ Detalhes em `docs/DAILY-REPORTS-MODULE.md`. Resumo técnico:
 - Fotos usam `fileStorage` no contexto `evidences` e entram na contagem de `file-references.ts`.
 - Concorrência: numeração com lock da implantação; salvamento com `version` (409 `DAILY_REPORT_VERSION_CONFLICT`); ordem de locks implantação → diário.
 - Aviso conhecido: `DeprecationWarning` do `pg` ("client.query() when the client is already executing") aparece também nos testes de integração preexistentes (notificações); não é específico do módulo.
+
+## Dashboard, Mapa Operacional e Relatórios (27/12/2026)
+
+Detalhes em `docs/DASHBOARD-MAP-REPORTS.md`. Resumo técnico:
+
+- Novos módulos somente leitura: `src/modules/analytics/` (recorte comum), `src/modules/dashboard/` e `src/modules/reports/` (29 relatórios, PDF via pdfkit e Excel via `@e965/xlsx`, as dependências já existentes).
+- Sem migration e sem tabela nova. Permissões `DASHBOARD_ACCESS` e `REPORTS_ACCESS` já existiam no catálogo.
+- Rotas: `GET /api/v1/dashboard`, `/dashboard/filter-options`, `/reports`, `/reports/filter-options`, `/reports/:key`, `/reports/:key/export.pdf`, `/reports/:key/export.xlsx`.
+- Frontend: Google Maps substituído por MapLibre GL JS + OpenFreeMap (`NEXT_PUBLIC_MAP_STYLE_URL` troca o provedor); removidos `@googlemaps/js-api-loader`, `leaflet`, `react-leaflet`, `@types/leaflet`.
+
+## Central de Ajuda e consulta de CNPJ (28/12/2026)
+
+Detalhes em `docs/HELP-CENTER-AND-CNPJ.md`. Resumo técnico:
+
+- Módulo `src/modules/help/` e migration `20261228100000_help_center` (só criação; `mega_test`/`mega_demo`, **pendente em `mega`**). Permissão `HELP_MANAGE`. Contexto de arquivos `help`.
+- Conteúdo inicial: `npm run seed:help -- --target demo|default [--refresh-images]` (idempotente).
+- Módulo `src/modules/cnpj-lookup/` (BrasilAPI + reserva CNPJá) e `src/shared/documents/cnpj.ts` (CNPJ numérico e alfanumérico). Rota `GET /api/v1/companies/cnpj-lookup/:cnpj`.
+- Novas variáveis opcionais: `CNPJ_LOOKUP_PROVIDERS`, `CNPJ_LOOKUP_TIMEOUT_MS`, `CNPJ_LOOKUP_CACHE_TTL_MS`, `CNPJ_LOOKUP_PER_USER_LIMIT`, `CNPJ_LOOKUP_USER_AGENT`, `CNPJ_BRASILAPI_URL`, `CNPJ_CNPJA_URL`.

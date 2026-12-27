@@ -56,6 +56,7 @@ export const PERMISSION_CATALOG: readonly PermissionDefinition[] = [
   { code: "TICKETS_MANAGE_REASONS", name: "Configurar motivos de chamados", description: "Permite cadastrar e manter motivos", module: "OCCURRENCES" },
   { code: "TICKETS_DELETE", name: "Excluir chamados", description: "Permite excluir chamados de forma lógica", module: "OCCURRENCES" },
   { code: "REPORTS_ACCESS", name: "Acessar relatórios", description: "Permite acessar o módulo de relatórios", module: "REPORTS" },
+  { code: "HELP_MANAGE", name: "Gerenciar a Central de Ajuda", description: "Permite criar, editar, publicar, arquivar e organizar artigos, categorias e imagens da documentação", module: "HELP" },
   { code: "SETTINGS_ACCESS", name: "Acessar configurações", description: "Permite acessar as configurações do sistema", module: "SETTINGS" },
   { code: "USERS_ACCESS", name: "Acessar usuários", description: "Permite acessar o módulo de usuários", module: "USERS" },
   { code: "ACCESS_PROFILES_ACCESS", name: "Acessar perfis e permissões", description: "Permite acessar a gestão de perfis e permissões", module: "ACCESS_PROFILES" },

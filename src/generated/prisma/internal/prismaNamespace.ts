@@ -439,11 +439,16 @@ export const ModelName = {
   ImplementationFormSnapshot: 'ImplementationFormSnapshot',
   DailyReportWeatherCondition: 'DailyReportWeatherCondition',
   DailyReport: 'DailyReport',
+  DailyReportEvent: 'DailyReportEvent',
   DailyReportLabor: 'DailyReportLabor',
   DailyReportActivity: 'DailyReportActivity',
   DailyReportPhoto: 'DailyReportPhoto',
   DailyReportRevision: 'DailyReportRevision',
-  ImplementationFormField: 'ImplementationFormField'
+  ImplementationFormField: 'ImplementationFormField',
+  HelpCategory: 'HelpCategory',
+  HelpArticle: 'HelpArticle',
+  HelpArticleRelation: 'HelpArticleRelation',
+  HelpImage: 'HelpImage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -459,7 +464,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authSession" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "ticketReason" | "ticket" | "ticketEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "dailyReportWeatherCondition" | "dailyReport" | "dailyReportLabor" | "dailyReportActivity" | "dailyReportPhoto" | "dailyReportRevision" | "implementationFormField"
+    modelProps: "user" | "authSession" | "accessProfile" | "permission" | "profilePermission" | "company" | "companyAddress" | "companyContact" | "opportunity" | "provider" | "providerContact" | "providerDocument" | "unit" | "unitAddress" | "unitDocument" | "unitConnectivity" | "template" | "templateStage" | "templateActivity" | "activityRequirement" | "activityRequirementEvidenceType" | "formTemplate" | "formField" | "implementation" | "notification" | "implementationDocument" | "implementationEvent" | "ticketReason" | "ticket" | "ticketEvent" | "implementationStage" | "activity" | "activityDependency" | "activityAssignment" | "activityPlacement" | "activityEvidence" | "activityFieldResponse" | "implementationRequirement" | "implementationRequirementEvidenceType" | "implementationFormSnapshot" | "dailyReportWeatherCondition" | "dailyReport" | "dailyReportEvent" | "dailyReportLabor" | "dailyReportActivity" | "dailyReportPhoto" | "dailyReportRevision" | "implementationFormField" | "helpCategory" | "helpArticle" | "helpArticleRelation" | "helpImage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3571,6 +3576,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DailyReportEvent: {
+      payload: Prisma.$DailyReportEventPayload<ExtArgs>
+      fields: Prisma.DailyReportEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyReportEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyReportEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyReportEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyReportEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>
+        }
+        findMany: {
+          args: Prisma.DailyReportEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>[]
+        }
+        create: {
+          args: Prisma.DailyReportEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>
+        }
+        createMany: {
+          args: Prisma.DailyReportEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyReportEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyReportEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>
+        }
+        update: {
+          args: Prisma.DailyReportEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyReportEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyReportEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyReportEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyReportEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyReportEventPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyReportEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyReportEvent>
+        }
+        groupBy: {
+          args: Prisma.DailyReportEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyReportEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyReportEventCountAggregateOutputType> | number
+        }
+      }
+    }
     DailyReportLabor: {
       payload: Prisma.$DailyReportLaborPayload<ExtArgs>
       fields: Prisma.DailyReportLaborFieldRefs
@@ -3938,6 +4017,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ImplementationFormFieldCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ImplementationFormFieldCountAggregateOutputType> | number
+        }
+      }
+    }
+    HelpCategory: {
+      payload: Prisma.$HelpCategoryPayload<ExtArgs>
+      fields: Prisma.HelpCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HelpCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HelpCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.HelpCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HelpCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.HelpCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.HelpCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.HelpCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HelpCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.HelpCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>
+        }
+        update: {
+          args: Prisma.HelpCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.HelpCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HelpCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HelpCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.HelpCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.HelpCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHelpCategory>
+        }
+        groupBy: {
+          args: Prisma.HelpCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HelpCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    HelpArticle: {
+      payload: Prisma.$HelpArticlePayload<ExtArgs>
+      fields: Prisma.HelpArticleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HelpArticleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HelpArticleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>
+        }
+        findFirst: {
+          args: Prisma.HelpArticleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HelpArticleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>
+        }
+        findMany: {
+          args: Prisma.HelpArticleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>[]
+        }
+        create: {
+          args: Prisma.HelpArticleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>
+        }
+        createMany: {
+          args: Prisma.HelpArticleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HelpArticleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>[]
+        }
+        delete: {
+          args: Prisma.HelpArticleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>
+        }
+        update: {
+          args: Prisma.HelpArticleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>
+        }
+        deleteMany: {
+          args: Prisma.HelpArticleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HelpArticleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HelpArticleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>[]
+        }
+        upsert: {
+          args: Prisma.HelpArticleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticlePayload>
+        }
+        aggregate: {
+          args: Prisma.HelpArticleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHelpArticle>
+        }
+        groupBy: {
+          args: Prisma.HelpArticleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpArticleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HelpArticleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpArticleCountAggregateOutputType> | number
+        }
+      }
+    }
+    HelpArticleRelation: {
+      payload: Prisma.$HelpArticleRelationPayload<ExtArgs>
+      fields: Prisma.HelpArticleRelationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HelpArticleRelationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HelpArticleRelationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>
+        }
+        findFirst: {
+          args: Prisma.HelpArticleRelationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HelpArticleRelationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>
+        }
+        findMany: {
+          args: Prisma.HelpArticleRelationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>[]
+        }
+        create: {
+          args: Prisma.HelpArticleRelationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>
+        }
+        createMany: {
+          args: Prisma.HelpArticleRelationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HelpArticleRelationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>[]
+        }
+        delete: {
+          args: Prisma.HelpArticleRelationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>
+        }
+        update: {
+          args: Prisma.HelpArticleRelationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>
+        }
+        deleteMany: {
+          args: Prisma.HelpArticleRelationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HelpArticleRelationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HelpArticleRelationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>[]
+        }
+        upsert: {
+          args: Prisma.HelpArticleRelationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpArticleRelationPayload>
+        }
+        aggregate: {
+          args: Prisma.HelpArticleRelationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHelpArticleRelation>
+        }
+        groupBy: {
+          args: Prisma.HelpArticleRelationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpArticleRelationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HelpArticleRelationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpArticleRelationCountAggregateOutputType> | number
+        }
+      }
+    }
+    HelpImage: {
+      payload: Prisma.$HelpImagePayload<ExtArgs>
+      fields: Prisma.HelpImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HelpImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HelpImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>
+        }
+        findFirst: {
+          args: Prisma.HelpImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HelpImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>
+        }
+        findMany: {
+          args: Prisma.HelpImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>[]
+        }
+        create: {
+          args: Prisma.HelpImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>
+        }
+        createMany: {
+          args: Prisma.HelpImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HelpImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>[]
+        }
+        delete: {
+          args: Prisma.HelpImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>
+        }
+        update: {
+          args: Prisma.HelpImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.HelpImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HelpImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HelpImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.HelpImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpImagePayload>
+        }
+        aggregate: {
+          args: Prisma.HelpImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHelpImage>
+        }
+        groupBy: {
+          args: Prisma.HelpImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HelpImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpImageCountAggregateOutputType> | number
         }
       }
     }
@@ -4670,8 +5045,10 @@ export type DailyReportWeatherConditionScalarFieldEnum = (typeof DailyReportWeat
 
 export const DailyReportScalarFieldEnum = {
   id: 'id',
-  implementationId: 'implementationId',
   number: 'number',
+  implementationId: 'implementationId',
+  companyId: 'companyId',
+  workName: 'workName',
   reportDate: 'reportDate',
   status: 'status',
   revision: 'revision',
@@ -4699,6 +5076,22 @@ export const DailyReportScalarFieldEnum = {
 } as const
 
 export type DailyReportScalarFieldEnum = (typeof DailyReportScalarFieldEnum)[keyof typeof DailyReportScalarFieldEnum]
+
+
+export const DailyReportEventScalarFieldEnum = {
+  id: 'id',
+  dailyReportId: 'dailyReportId',
+  actorUserId: 'actorUserId',
+  actorName: 'actorName',
+  eventType: 'eventType',
+  description: 'description',
+  previousValues: 'previousValues',
+  newValues: 'newValues',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type DailyReportEventScalarFieldEnum = (typeof DailyReportEventScalarFieldEnum)[keyof typeof DailyReportEventScalarFieldEnum]
 
 
 export const DailyReportLaborScalarFieldEnum = {
@@ -4799,6 +5192,70 @@ export const ImplementationFormFieldScalarFieldEnum = {
 } as const
 
 export type ImplementationFormFieldScalarFieldEnum = (typeof ImplementationFormFieldScalarFieldEnum)[keyof typeof ImplementationFormFieldScalarFieldEnum]
+
+
+export const HelpCategoryScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  icon: 'icon',
+  sortOrder: 'sortOrder',
+  requiredPermission: 'requiredPermission',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HelpCategoryScalarFieldEnum = (typeof HelpCategoryScalarFieldEnum)[keyof typeof HelpCategoryScalarFieldEnum]
+
+
+export const HelpArticleScalarFieldEnum = {
+  id: 'id',
+  categoryId: 'categoryId',
+  slug: 'slug',
+  title: 'title',
+  summary: 'summary',
+  kind: 'kind',
+  keywords: 'keywords',
+  contextKeys: 'contextKeys',
+  content: 'content',
+  searchText: 'searchText',
+  status: 'status',
+  requiredPermission: 'requiredPermission',
+  sortOrder: 'sortOrder',
+  publishedAt: 'publishedAt',
+  updatedById: 'updatedById',
+  updatedByName: 'updatedByName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HelpArticleScalarFieldEnum = (typeof HelpArticleScalarFieldEnum)[keyof typeof HelpArticleScalarFieldEnum]
+
+
+export const HelpArticleRelationScalarFieldEnum = {
+  articleId: 'articleId',
+  relatedArticleId: 'relatedArticleId',
+  sortOrder: 'sortOrder'
+} as const
+
+export type HelpArticleRelationScalarFieldEnum = (typeof HelpArticleRelationScalarFieldEnum)[keyof typeof HelpArticleRelationScalarFieldEnum]
+
+
+export const HelpImageScalarFieldEnum = {
+  id: 'id',
+  storageKey: 'storageKey',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  alt: 'alt',
+  seedKey: 'seedKey',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type HelpImageScalarFieldEnum = (typeof HelpImageScalarFieldEnum)[keyof typeof HelpImageScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -5292,11 +5749,16 @@ export type GlobalOmitConfig = {
   implementationFormSnapshot?: Prisma.ImplementationFormSnapshotOmit
   dailyReportWeatherCondition?: Prisma.DailyReportWeatherConditionOmit
   dailyReport?: Prisma.DailyReportOmit
+  dailyReportEvent?: Prisma.DailyReportEventOmit
   dailyReportLabor?: Prisma.DailyReportLaborOmit
   dailyReportActivity?: Prisma.DailyReportActivityOmit
   dailyReportPhoto?: Prisma.DailyReportPhotoOmit
   dailyReportRevision?: Prisma.DailyReportRevisionOmit
   implementationFormField?: Prisma.ImplementationFormFieldOmit
+  helpCategory?: Prisma.HelpCategoryOmit
+  helpArticle?: Prisma.HelpArticleOmit
+  helpArticleRelation?: Prisma.HelpArticleRelationOmit
+  helpImage?: Prisma.HelpImageOmit
 }
 
 /* Types for Logging */

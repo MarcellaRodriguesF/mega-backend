@@ -25,6 +25,7 @@ export const dailyReportFullInclude = {
       unit: { select: { id: true, name: true } },
     },
   },
+  company: { select: { id: true, tradeName: true, corporateName: true } },
   labor: { orderBy: [{ sortOrder: "asc" }, { id: "asc" }] },
   activities: {
     orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
@@ -105,7 +106,9 @@ export function presentDailyReportContent(report: DailyReportFull) {
     activities.map((activity) => ({ id: activity.id, parentId: activity.parentId, name: activity.name })),
     report.photos,
   ).map((group) => ({ key: group.key, title: group.title, photoIds: group.photos.map((photo) => photo.id) }));
-  const company = report.implementation.company;
+  const implementation = report.implementation;
+  // Cliente: o vínculo direto do diário; sem ele, o cliente da implantação.
+  const company = report.company ?? implementation?.company ?? null;
 
   return {
     id: report.id,
@@ -116,17 +119,22 @@ export function presentDailyReportContent(report: DailyReportFull) {
     status,
     statusLabel: DAILY_REPORT_STATUS_LABEL[status],
     revision: report.revision,
-    implementation: {
-      id: report.implementation.id,
-      name: report.implementation.name,
-      status: report.implementation.status,
-      unitName: report.implementation.unit?.name ?? report.implementation.unitName,
-      company: company
-        ? { id: company.id, name: company.corporateName?.trim() || company.tradeName, tradeName: company.tradeName }
-        : report.implementation.companyTradeName
-          ? { id: null, name: report.implementation.companyTradeName, tradeName: report.implementation.companyTradeName }
-          : null,
-    },
+    workName: report.workName,
+    /** Identificação da obra no cabeçalho e no PDF: obra/serviço informado ou nome da implantação. */
+    workLabel: report.workName ?? implementation?.name ?? null,
+    implementation: implementation
+      ? {
+          id: implementation.id,
+          name: implementation.name,
+          status: implementation.status,
+          unitName: implementation.unit?.name ?? implementation.unitName,
+        }
+      : null,
+    company: company
+      ? { id: company.id as string | null, name: company.corporateName?.trim() || company.tradeName, tradeName: company.tradeName }
+      : implementation?.companyTradeName
+        ? { id: null, name: implementation.companyTradeName, tradeName: implementation.companyTradeName }
+        : null,
     weather: {
       morning: report.morningConditionId
         ? { conditionId: report.morningConditionId, name: report.morningConditionName ?? "", workable: report.morningWorkable ?? true }
@@ -156,3 +164,16 @@ export function presentDailyReportContent(report: DailyReportFull) {
 }
 
 export type DailyReportContent = ReturnType<typeof presentDailyReportContent>;
+
+/** Snapshots aprovados antes da mudança guardavam o cliente dentro da implantação. */
+type LegacyContent = { company?: { name: string } | null; workLabel?: string | null; implementation?: { name?: string; company?: { name: string } | null } | null };
+
+export function reportClientName(report: DailyReportContent) {
+  const content = report as unknown as LegacyContent;
+  return content.company?.name ?? content.implementation?.company?.name ?? null;
+}
+
+export function reportWorkLabel(report: DailyReportContent) {
+  const content = report as unknown as LegacyContent;
+  return content.workLabel ?? content.implementation?.name ?? null;
+}
