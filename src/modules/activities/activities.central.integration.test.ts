@@ -1,5 +1,6 @@
 // Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
 import "../../test/integration-database.js";
+import "../../test/fixed-clock.js";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 
@@ -291,7 +292,8 @@ describe("Central de Atividades — execução", () => {
     await assert.rejects(() => service.start(actors.viewer, a1), rejectsWith("ACTIVITY_EXECUTE_FORBIDDEN"));
     await assert.rejects(() => service.start(actors.other, a1), rejectsWith("ACTIVITY_EXECUTE_FORBIDDEN"));
     await assert.rejects(() => service.start(actors.sup, a1), rejectsWith("ACTIVITY_EXECUTE_FORBIDDEN"));
-    await assert.rejects(() => service.complete(actors.exec, a1), rejectsWith("ACTIVITY_COMPLETE_FORBIDDEN"));
+    // Etapa D: o executor conclui o que é dele; quem não está atribuído, não.
+    await assert.rejects(() => service.complete(actors.other, a1), rejectsWith("ACTIVITY_COMPLETE_FORBIDDEN"));
     // Bloqueio não é revelado antes da autorização.
     await assert.rejects(() => service.start(actors.viewer, ids.activities["a2-projeto"]!), rejectsWith("ACTIVITY_EXECUTE_FORBIDDEN"));
     const listed = (await list(actors.viewer)).items.find((item) => item.id === a1)!;

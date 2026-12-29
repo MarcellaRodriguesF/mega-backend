@@ -1,3 +1,4 @@
+import { businessTodayIso } from "../../shared/dates/business-date.js";
 import type { Request, Response } from "express";
 
 import { ApiError } from "../../shared/http/api-error.js";
@@ -14,7 +15,7 @@ function actor(req: Request) {
 }
 
 function fileName(key: string, extension: string) {
-  return `relatorio-${key}-${new Date().toISOString().slice(0, 10)}.${extension}`;
+  return `relatorio-${key}-${businessTodayIso()}.${extension}`;
 }
 
 export class ReportsController {

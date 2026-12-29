@@ -681,10 +681,6 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type CompanyAddressCreateWithoutCompanyInput = {
   id?: string
   name: string

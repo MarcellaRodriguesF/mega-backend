@@ -439,7 +439,7 @@ export class DailyReportsService {
       prisma.user.findMany({
         where: { status: "ACTIVE", accessProfile: { is: { status: "ACTIVE" } } },
         orderBy: [{ name: "asc" }, { email: "asc" }],
-        select: { id: true, name: true, email: true },
+        select: { id: true, name: true, email: true, professionalFunction: { select: { name: true } } },
       }),
       prisma.provider.findMany({ where: { status: "ACTIVE" }, orderBy: { name: "asc" }, select: { id: true, name: true } }),
       prisma.dailyReport.findMany({
@@ -459,9 +459,18 @@ export class DailyReportsService {
         recent.push({ role: item.role, professionalName: item.professionalName, companyName: item.companyName, userId: item.userId, providerId: item.providerId });
       }
     }
-    const roles = [...new Set(recent.map((item) => item.role))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    // Sugestões de "Função": as usadas nos diários recentes e as funções
+    // profissionais ativas do cadastro central (o campo continua livre).
+    const registered = await prisma.professionalFunction.findMany({ where: { isActive: true }, select: { name: true } });
+    const roles = [...new Set([...recent.map((item) => item.role), ...registered.map((item) => item.name)])].sort((a, b) =>
+      a.localeCompare(b, "pt-BR"),
+    );
     return {
-      users: users.map((user) => ({ id: user.id, name: user.name?.trim() || user.email })),
+      users: users.map((user) => ({
+        id: user.id,
+        name: user.name?.trim() || user.email,
+        professionalFunction: user.professionalFunction?.name ?? null,
+      })),
       providers,
       recent: recent.slice(0, 50),
       roles,

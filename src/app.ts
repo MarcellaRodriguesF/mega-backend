@@ -3,6 +3,7 @@ import cors from "cors";
 
 import { env } from "./config/env.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { auditRoutes } from "./modules/audit/audit.routes.js";
 import { companiesRoutes } from "./modules/companies/companies.routes.js";
 import { usersRoutes } from "./modules/users/users.routes.js";
 
@@ -24,6 +25,8 @@ import { dashboardRoutes } from "./modules/dashboard/dashboard.routes.js";
 import { reportsRoutes } from "./modules/reports/reports.routes.js";
 import { helpRoutes } from "./modules/help/help.routes.js";
 import { dailyReportsRoutes } from "./modules/daily-reports/daily-reports.routes.js";
+import { healthRoutes } from "./modules/health/health.routes.js";
+import { professionalFunctionsRoutes } from "./modules/professional-functions/professional-functions.routes.js";
 import {
   corsOptions,
   originGuard,
@@ -43,6 +46,7 @@ app.use(originGuard());
 // Importação de cronograma envia até 500 linhas (CSV de até 2 MB) como JSON.
 app.use(express.json({ limit: "4mb" }));
 
+app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/companies", companiesRoutes);
 app.use("/api/v1/users", usersRoutes);
@@ -62,6 +66,8 @@ app.use("/api/v1/dashboard", dashboardRoutes);
 app.use("/api/v1/reports", reportsRoutes);
 app.use("/api/v1/help", helpRoutes);
 app.use("/api/v1/daily-reports", dailyReportsRoutes);
+app.use("/api/v1/audit-logs", auditRoutes);
+app.use("/api/v1/professional-functions", professionalFunctionsRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 

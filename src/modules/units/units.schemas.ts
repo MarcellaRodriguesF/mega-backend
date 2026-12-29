@@ -27,7 +27,9 @@ export const createUnitAddressSchema = z
       .nullable()
       .optional(),
 
-    areaType: z.string().trim().max(20).optional(),
+    // Zona é opcional na tela, que envia null quando não escolhida. A coluna
+    // não aceita nulo (padrão URBAN): null equivale a "não informado".
+    areaType: z.preprocess((value) => (value === null ? undefined : value), z.string().trim().max(20).optional()),
 
     latitude: z
       .number()

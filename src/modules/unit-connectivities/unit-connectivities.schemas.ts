@@ -21,6 +21,7 @@ export const createUnitConnectivitySchema = z.object({
   providerId: providerIdField,
   technology: technologyField,
   publicIp: optionalString(45),
+  monitoringEnabled: z.boolean().optional(),
   observations: z.string().trim().nullable().optional(),
 });
 
@@ -30,6 +31,7 @@ export const updateUnitConnectivitySchema = z
     name: nameField.optional(),
     technology: technologyField.optional(),
     publicIp: optionalString(45),
+    monitoringEnabled: z.boolean().optional(),
     observations: z.string().trim().nullable().optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {

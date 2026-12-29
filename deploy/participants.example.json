@@ -1,0 +1,5 @@
+[
+  { "name": "Pessoa Administradora", "email": "administracao@exemplo.com.br", "profile": "ADMINISTRADOR" },
+  { "name": "Pessoa Engenheira", "email": "engenharia@exemplo.com.br", "profile": "ENGENHEIRO", "professionalFunction": "Engenheiro" },
+  { "name": "Pessoa Técnica", "email": "campo@exemplo.com.br", "profile": "EXECUTOR", "professionalFunction": "Técnico de instalação" }
+]

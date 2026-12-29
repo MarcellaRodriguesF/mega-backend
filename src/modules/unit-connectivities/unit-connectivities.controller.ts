@@ -1,5 +1,6 @@
 
 import type { Request, Response } from "express";
+import { auditActorFrom } from "../audit/audit.actor.js";
 
 import { UnitConnectivitiesService } from "./unit-connectivities.service.js";
 import {
@@ -14,7 +15,7 @@ export class UnitConnectivitiesController {
   create = async (req: Request, res: Response) => {
     const data = createUnitConnectivitySchema.parse(req.body);
 
-    const connectivity = await this.service.create(data);
+    const connectivity = await this.service.create(data, auditActorFrom(req));
 
     return successResponse(
       res,
@@ -75,7 +76,7 @@ export class UnitConnectivitiesController {
 
     const data = updateUnitConnectivitySchema.parse(req.body);
 
-    const connectivity = await this.service.update(id, data);
+    const connectivity = await this.service.update(id, data, auditActorFrom(req));
 
     return successResponse(
       res,
@@ -91,7 +92,7 @@ export class UnitConnectivitiesController {
       throw new Error("ID da conectividade inválido.");
     }
 
-    await this.service.delete(id);
+    await this.service.delete(id, auditActorFrom(req));
 
     return successResponse(
       res,

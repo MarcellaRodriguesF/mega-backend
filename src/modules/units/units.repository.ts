@@ -1,5 +1,6 @@
 
 import { prisma } from "../../database/prisma.js";
+import { inTransaction, type Db } from "../../database/transaction.js";
 import { RecordStatus } from "../../shared/enums/record-status.enum.js";
 import type {
   CreateUnitData,
@@ -7,10 +8,10 @@ import type {
 } from "./units.types.js";
 
 export class UnitsRepository {
-  create(data: CreateUnitData) {
+  create(data: CreateUnitData, db: Db = prisma) {
     const { address, ...unitData } = data;
 
-    return prisma.unit.create({
+    return db.unit.create({
       data: {
         ...unitData,
         ...(address && {
@@ -45,8 +46,8 @@ export class UnitsRepository {
     });
   }
 
-  findById(id: string) {
-    return prisma.unit.findUnique({
+  findById(id: string, db: Db = prisma) {
+    return db.unit.findUnique({
       where: { id },
       include: {
         company: true,
@@ -108,10 +109,10 @@ export class UnitsRepository {
     });
   }
 
-  async update(id: string, data: UpdateUnitData) {
+  async update(id: string, data: UpdateUnitData, db: Db = prisma) {
     const { address, ...unitData } = data;
 
-    return prisma.$transaction(async (transaction) => {
+    return inTransaction(db, async (transaction) => {
       await transaction.unit.update({
         where: { id },
         data: unitData,
@@ -157,8 +158,8 @@ export class UnitsRepository {
     });
   }
 
-  delete(id: string) {
-    return prisma.unit.delete({
+  delete(id: string, db: Db = prisma) {
+    return db.unit.delete({
       where: { id },
     });
   }

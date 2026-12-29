@@ -7,16 +7,39 @@ datasource db {
   provider = "postgresql"
 }
 
+/// Cadastro dinâmico de funções profissionais (não é enum: a MEGA cadastra,
+/// edita e desativa). Desativada, deixa de ser oferecida em novas seleções,
+/// mas quem já a tem continua exibindo. Não pode ser excluída enquanto houver
+/// usuário vinculado.
+model ProfessionalFunction {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(100)
+  /// Nome normalizado (minúsculas, sem acento e espaços extras) para impedir duplicidade.
+  nameKey     String   @unique @map("name_key") @db.VarChar(100)
+  description String?  @db.VarChar(500)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  users User[]
+
+  @@index([isActive, name])
+  @@map("professional_functions")
+}
+
 model User {
-  id              String    @id @default(uuid()) @db.Uuid
-  name            String?   @db.VarChar(150)
-  email           String    @unique @db.VarChar(255)
-  passwordHash    String    @map("password_hash") @db.VarChar(255)
-  accessProfileId String    @map("access_profile_id") @db.Uuid
-  status          String    @default("ACTIVE") @db.VarChar(20)
-  lastLoginAt     DateTime? @map("last_login_at")
-  createdAt       DateTime  @default(now()) @map("created_at")
-  updatedAt       DateTime  @updatedAt @map("updated_at")
+  id                     String    @id @default(uuid()) @db.Uuid
+  name                   String?   @db.VarChar(150)
+  email                  String    @unique @db.VarChar(255)
+  passwordHash           String    @map("password_hash") @db.VarChar(255)
+  accessProfileId        String    @map("access_profile_id") @db.Uuid
+  /// Função profissional (atuação: Engenheiro, Técnico...). Independente do
+  /// perfil de acesso: nunca concede nem retira permissões.
+  professionalFunctionId String?   @map("professional_function_id") @db.Uuid
+  status                 String    @default("ACTIVE") @db.VarChar(20)
+  lastLoginAt            DateTime? @map("last_login_at")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
 
   assignedOpportunities           Opportunity[]            @relation("OpportunityOwner")
   passwordResetTokens             PasswordResetToken[]
@@ -33,15 +56,21 @@ model User {
   assignedTickets                 Ticket[]                 @relation("TicketAssignee")
   deletedTickets                  Ticket[]                 @relation("TicketDeleter")
   ticketEvents                    TicketEvent[]
+  ticketAttachments               TicketAttachment[]       @relation("TicketAttachmentUploader")
+  startedActivities               Activity[]               @relation("ActivityStartedBy")
+  completedActivities             Activity[]               @relation("ActivityCompletedBy")
   authSessions                    AuthSession[]
   createdDailyReports             DailyReport[]            @relation("DailyReportCreator")
   dailyReportEvents               DailyReportEvent[]       @relation("DailyReportEventActor")
   approvedDailyReports            DailyReport[]            @relation("DailyReportApprover")
   dailyReportLabor                DailyReportLabor[]       @relation("DailyReportLaborUser")
+  professionalFunction            ProfessionalFunction?    @relation(fields: [professionalFunctionId], references: [id], onDelete: Restrict)
   uploadedDailyReportPhotos       DailyReportPhoto[]       @relation("DailyReportPhotoUploader")
+  auditLogs                       AuditLog[]               @relation("AuditLogActor")
   accessProfile                   AccessProfile            @relation(fields: [accessProfileId], references: [id])
 
   @@index([accessProfileId])
+  @@index([professionalFunctionId])
   @@map("users")
 }
 
@@ -848,14 +877,15 @@ model Ticket {
   createdAt     DateTime     @default(now()) @map("created_at")
   updatedAt     DateTime     @updatedAt @map("updated_at")
 
-  company    Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
-  unit       Unit?         @relation(fields: [unitId], references: [id], onDelete: Restrict)
-  provider   Provider      @relation(fields: [providerId], references: [id], onDelete: Restrict)
-  reason     TicketReason  @relation(fields: [reasonId], references: [id], onDelete: Restrict)
-  assignedTo User?         @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
-  createdBy  User?         @relation("TicketCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  deletedBy  User?         @relation("TicketDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
-  events     TicketEvent[]
+  company     Company            @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  unit        Unit?              @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  provider    Provider           @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  reason      TicketReason       @relation(fields: [reasonId], references: [id], onDelete: Restrict)
+  assignedTo  User?              @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy   User?              @relation("TicketCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  deletedBy   User?              @relation("TicketDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
+  events      TicketEvent[]
+  attachments TicketAttachment[]
 
   @@index([name])
   @@index([companyId, openedAt])
@@ -867,6 +897,28 @@ model Ticket {
   @@index([assignedToId, status])
   @@index([deletedAt])
   @@map("tickets")
+}
+
+/// Anexo (evidência) de chamado: foto ou documento privado, servido só pela API
+/// a quem acessa chamados. Arquivo no armazenamento local (contexto "evidences").
+model TicketAttachment {
+  id             String   @id @default(uuid()) @db.Uuid
+  ticketId       String   @map("ticket_id") @db.Uuid
+  fileName       String   @map("file_name") @db.VarChar(255)
+  mimeType       String   @map("mime_type") @db.VarChar(150)
+  sizeBytes      Int      @map("size_bytes")
+  storageKey     String   @map("storage_key") @db.VarChar(255)
+  uploadedById   String?  @map("uploaded_by_id") @db.Uuid
+  uploadedByName String   @map("uploaded_by_name") @db.VarChar(150)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  ticket     Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  uploadedBy User?  @relation("TicketAttachmentUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt])
+  @@index([uploadedById])
+  @@index([storageKey])
+  @@map("ticket_attachments")
 }
 
 model TicketEvent {
@@ -928,6 +980,9 @@ model Activity {
   status              ImplementationWorkStatus @default(NOT_STARTED)
   startedAt           DateTime?                @map("started_at")
   completedAt         DateTime?                @map("completed_at")
+  /// Quem iniciou e quem concluiu a execução (data e hora em startedAt/completedAt).
+  startedById         String?                  @map("started_by_id") @db.Uuid
+  completedById       String?                  @map("completed_by_id") @db.Uuid
   plannedStartAt      DateTime?                @map("planned_start_at") @db.Date
   plannedEndAt        DateTime?                @map("planned_end_at") @db.Date
   plannedDurationDays Int?                     @map("planned_duration_days")
@@ -962,6 +1017,8 @@ model Activity {
   dailyReportEntries DailyReportActivity[]
   predecessors       ActivityDependency[]         @relation("ActivityDependencySuccessor")
   successors         ActivityDependency[]         @relation("ActivityDependencyPredecessor")
+  startedBy          User?                        @relation("ActivityStartedBy", fields: [startedById], references: [id], onDelete: SetNull)
+  completedBy        User?                        @relation("ActivityCompletedBy", fields: [completedById], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -973,6 +1030,8 @@ model Activity {
   @@index([sourceActivityId])
   @@index([initialProviderId])
   @@index([status])
+  @@index([startedById])
+  @@index([completedById])
   @@map("activities")
 }
 
@@ -1469,4 +1528,28 @@ model HelpImage {
 
   @@index([storageKey])
   @@map("help_images")
+}
+
+/// Trilha de auditoria das ações administrativas críticas (usuários, perfis,
+/// permissões e cadastros). Somente inserção: um gatilho no banco recusa
+/// UPDATE/DELETE, exceto anular o autor quando o usuário é removido.
+/// `changes` guarda apenas os campos alterados (antes/depois), nunca senhas,
+/// hashes ou tokens.
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  action      String   @db.VarChar(64)
+  entityType  String   @map("entity_type") @db.VarChar(40)
+  entityId    String   @map("entity_id") @db.Uuid
+  changes     Json?
+  ipAddress   String?  @map("ip_address") @db.VarChar(64)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  actor User? @relation("AuditLogActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
 }

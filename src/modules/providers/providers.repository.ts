@@ -1,12 +1,13 @@
 import { prisma } from "../../database/prisma.js";
+import type { Db } from "../../database/transaction.js";
 import type {
   CreateProviderData,
   UpdateProviderData,
 } from "./providers.types.js";
 
 export class ProvidersRepository {
-  create(data: CreateProviderData) {
-    return prisma.provider.create({
+  create(data: CreateProviderData, db: Db = prisma) {
+    return db.provider.create({
       data,
       include: {
         contacts: true,
@@ -48,8 +49,8 @@ export class ProvidersRepository {
     });
   }
 
-  update(id: string, data: UpdateProviderData) {
-    return prisma.provider.update({
+  update(id: string, data: UpdateProviderData, db: Db = prisma) {
+    return db.provider.update({
       where: { id },
       data,
       include: {
@@ -64,8 +65,8 @@ export class ProvidersRepository {
     });
   }
 
-  delete(id: string) {
-    return prisma.provider.delete({
+  delete(id: string, db: Db = prisma) {
+    return db.provider.delete({
       where: { id },
     });
   }

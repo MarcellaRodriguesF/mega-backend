@@ -11,7 +11,11 @@ export interface AssignmentLike {
   userId: string;
   userName: string;
   role: string;
+  /** Função profissional atual do usuário (somente exibição). */
+  user?: { professionalFunction: { name: string } | null } | null;
 }
+
+const functionOf = (item: AssignmentLike) => item.user?.professionalFunction?.name ?? null;
 
 export interface DependencyLike {
   id: string;
@@ -73,7 +77,7 @@ export function presentDerived(activity: PresentableActivity, viewer: Viewer, to
   const deadline = resolveActivityDeadline(activity, today);
   const executors = activity.assignments
     .filter((item) => item.role === "EXECUTOR")
-    .map((item) => ({ assignmentId: item.id, userId: item.userId, userName: item.userName }));
+    .map((item) => ({ assignmentId: item.id, userId: item.userId, userName: item.userName, professionalFunction: functionOf(item) }));
   const supervisorAssignment = activity.assignments.find((item) => item.role === "SUPERVISOR");
 
   // Cliente/unidade: valores capturados na atividade; na falta, os da implantação.
@@ -87,7 +91,12 @@ export function presentDerived(activity: PresentableActivity, viewer: Viewer, to
     unit: unitId || unitName ? { id: unitId, name: unitName } : null,
     executors,
     supervisor: supervisorAssignment
-      ? { assignmentId: supervisorAssignment.id, userId: supervisorAssignment.userId, userName: supervisorAssignment.userName }
+      ? {
+          assignmentId: supervisorAssignment.id,
+          userId: supervisorAssignment.userId,
+          userName: supervisorAssignment.userName,
+          professionalFunction: functionOf(supervisorAssignment),
+        }
       : null,
     deadline,
     dependencies: {

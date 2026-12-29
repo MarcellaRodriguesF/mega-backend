@@ -8,7 +8,10 @@ import {
 import { CENTRAL_ORDER_BY } from "./activities.central.js";
 
 const activityDetailInclude = {
-  assignments: { orderBy: { createdAt: "asc" as const } },
+  assignments: {
+    orderBy: { createdAt: "asc" as const },
+    include: { user: { select: { professionalFunction: { select: { name: true } } } } },
+  },
   requirements: {
     orderBy: { order: "asc" as const },
     include: {
@@ -36,13 +39,21 @@ const activityDetailInclude = {
     },
   },
   stage: { select: { id: true, name: true, implementationId: true } },
+  startedBy: { select: { id: true, name: true, email: true } },
+  completedBy: { select: { id: true, name: true, email: true } },
 } satisfies Prisma.ActivityInclude;
 
 /** Relações da linha da Central: o suficiente para prazo, bloqueio e ações. */
 export const activityCentralInclude = {
   assignments: {
     orderBy: [{ createdAt: "asc" as const }, { id: "asc" as const }],
-    select: { id: true, userId: true, userName: true, role: true },
+    select: {
+      id: true,
+      userId: true,
+      userName: true,
+      role: true,
+      user: { select: { professionalFunction: { select: { name: true } } } },
+    },
   },
   implementation: {
     select: {
@@ -135,7 +146,7 @@ export class ActivitiesRepository {
     return prisma.user.findMany({
       where: { status: "ACTIVE", accessProfile: { is: { status: "ACTIVE" } } },
       orderBy: [{ name: "asc" }, { email: "asc" }],
-      select: { id: true, name: true, email: true },
+      select: { id: true, name: true, email: true, professionalFunction: { select: { name: true } } },
     });
   }
 
@@ -384,7 +395,13 @@ export class ActivitiesRepository {
   async transitionStatus(
     id: string,
     expected: ("NOT_STARTED" | "IN_PROGRESS")[],
-    data: { status: "IN_PROGRESS" | "COMPLETED"; startedAt?: Date; completedAt?: Date },
+    data: {
+      status: "IN_PROGRESS" | "COMPLETED";
+      startedAt?: Date;
+      startedById?: string | null;
+      completedAt?: Date;
+      completedById?: string | null;
+    },
     db: Db = prisma,
   ) {
     const result = await db.activity.updateMany({

@@ -3,6 +3,7 @@ import { ZodError } from "zod";
 
 import { Prisma } from "../generated/prisma/client.js";
 import { ApiError, RateLimitError } from "../shared/http/api-error.js";
+import { logger } from "../shared/logging/logger.js";
 
 /**
  * Registro de erro inesperado sem dados sensíveis: nunca o corpo da
@@ -10,16 +11,7 @@ import { ApiError, RateLimitError } from "../shared/http/api-error.js";
  * para depuração; em produção, só nome, código e mensagem.
  */
 function logUnexpected(error: unknown, method: string, path: string) {
-  const isProduction = process.env.NODE_ENV === "production";
-  if (error instanceof Error) {
-    const code = (error as { code?: unknown }).code;
-    console.error(
-      `[erro] ${method} ${path}: ${error.name}${typeof code === "string" ? ` (${code})` : ""}: ${error.message}`,
-      isProduction ? "" : `\n${error.stack ?? ""}`,
-    );
-    return;
-  }
-  console.error(`[erro] ${method} ${path}: erro não identificado`);
+  logger.error("Erro inesperado na requisição", { method, path, error });
 }
 
 export const notFoundMiddleware: RequestHandler = (_req, res) => {

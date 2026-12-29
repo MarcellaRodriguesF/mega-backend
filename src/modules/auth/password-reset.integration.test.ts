@@ -212,6 +212,13 @@ describe("recuperação de senha", () => {
     const reused = await client.call("POST", "/auth/reset-password", { token, password: "Outra-senha-789", passwordConfirmation: "Outra-senha-789" });
     assert.equal(reused.code, "PASSWORD_RESET_TOKEN_INVALID");
     assert.equal((await client.call("POST", "/auth/reset-password/verify", { token })).code, "PASSWORD_RESET_TOKEN_INVALID");
+
+    // Auditoria: uma única redefinição registrada, feita pelo próprio titular, sem senha nem token.
+    const audit = await prisma.auditLog.findMany({ where: { entityId: user.id, action: "USER_PASSWORD_RESET" } });
+    assert.equal(audit.length, 1);
+    assert.equal(audit[0]!.actorUserId, user.id);
+    assert.deepEqual(audit[0]!.changes, { method: "EMAIL_LINK" });
+    assert.equal(JSON.stringify(audit).includes(token), false);
   });
 
   it("token expirado e link antigo substituído por um pedido novo", async () => {

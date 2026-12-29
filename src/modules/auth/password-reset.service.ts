@@ -6,6 +6,7 @@ import { emailMode, sendEmail } from "../../shared/email/email.service.js";
 import { passwordChangedEmail, passwordResetEmail } from "../../shared/email/templates/password-reset.js";
 import { ApiError, RateLimitError } from "../../shared/http/api-error.js";
 import { FixedWindowCounter } from "../../shared/security/rate-limiter.js";
+import { AUDIT_ACTIONS, AUDIT_ENTITIES, recordAudit } from "../audit/audit.service.js";
 import { AuthRepository } from "./auth.repository.js";
 import { loginAttempts, type ClientMeta } from "./auth.service.js";
 import { hashTokenId, newTokenId } from "./auth.tokens.js";
@@ -149,6 +150,13 @@ export class PasswordResetService {
         data: { invalidatedAt: new Date() },
       });
       await this.authRepository.revokeUserSessions(record.userId, "PASSWORD_CHANGED", tx);
+      // O próprio titular redefiniu pelo link enviado ao e-mail; nunca se grava senha ou token.
+      await recordAudit(tx, { id: record.userId, ip: meta.ip }, {
+        action: AUDIT_ACTIONS.USER_PASSWORD_RESET,
+        entityType: AUDIT_ENTITIES.USER,
+        entityId: record.userId,
+        changes: { method: "EMAIL_LINK" },
+      });
     });
 
     // A conta volta a poder tentar o login normalmente com a nova senha.

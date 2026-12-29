@@ -8,6 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/ProfessionalFunction.js'
 export type * from './models/User.js'
 export type * from './models/PasswordResetToken.js'
 export type * from './models/AuthSession.js'
@@ -38,6 +39,7 @@ export type * from './models/ImplementationDocument.js'
 export type * from './models/ImplementationEvent.js'
 export type * from './models/TicketReason.js'
 export type * from './models/Ticket.js'
+export type * from './models/TicketAttachment.js'
 export type * from './models/TicketEvent.js'
 export type * from './models/ImplementationStage.js'
 export type * from './models/Activity.js'
@@ -61,4 +63,5 @@ export type * from './models/HelpCategory.js'
 export type * from './models/HelpArticle.js'
 export type * from './models/HelpArticleRelation.js'
 export type * from './models/HelpImage.js'
+export type * from './models/AuditLog.js'
 export type * from './commonInputTypes.js'

@@ -405,7 +405,7 @@ export class ImplementationsRepository {
         ],
       },
       orderBy: [{ name: "asc" }, { email: "asc" }],
-      select: { id: true, name: true, email: true },
+      select: { id: true, name: true, email: true, professionalFunction: { select: { name: true } } },
     });
   }
 

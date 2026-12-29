@@ -1,0 +1,20 @@
+# MODELO — não instalado. Worker de notificações (independente da API: se cair, a API segue).
+[Unit]
+Description=MEGA homologação — worker de notificações
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=mega
+WorkingDirectory=/srv/mega-homolog/api
+EnvironmentFile=/srv/mega-homolog/api/.env
+ExecStart=/usr/bin/node dist/workers/notifications.worker.js
+Restart=on-failure
+RestartSec=30
+# A execução em andamento tem até 30 s para terminar.
+KillSignal=SIGTERM
+TimeoutStopSec=40
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

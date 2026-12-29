@@ -69,8 +69,18 @@ describe("matriz de autorização atual", () => {
     assert.equal(canExecuteActivity(new Set([PERMISSIONS.ACTIVITIES_EXECUTE]), "u1", supervisor), false);
     assert.equal(canExecuteActivity(new Set(), "u1", executor), false);
     assert.equal(canCompleteActivity(new Set([PERMISSIONS.ACTIVITIES_COMPLETE]), "u1", supervisor), true);
+    // ACTIVITIES_COMPLETE sozinha não basta para executor (só para supervisor).
     assert.equal(canCompleteActivity(new Set([PERMISSIONS.ACTIVITIES_COMPLETE]), "u1", executor), false);
     assert.equal(canCompleteActivity(new Set([PERMISSIONS.ACTIVITIES_MANAGE]), "u9", []), true);
+  });
+
+  it("executor conclui somente atividades atribuídas a ele (Etapa D)", () => {
+    const execute = new Set([PERMISSIONS.ACTIVITIES_EXECUTE]);
+    assert.equal(canCompleteActivity(execute, "u1", executor), true);
+    assert.equal(canCompleteActivity(execute, "u2", executor), false, "atribuída a outra pessoa");
+    assert.equal(canCompleteActivity(execute, "u1", supervisor), false, "supervisor precisa de ACTIVITIES_COMPLETE");
+    assert.equal(canCompleteActivity(execute, "u1", []), false, "sem atribuição");
+    assert.equal(canCompleteActivity(new Set(), "u1", executor), false, "sem permissão de execução");
   });
 
   it("apresenta ação não autorizada sem botão e autorizada com motivo de bloqueio", () => {
@@ -95,7 +105,10 @@ describe("matriz de autorização atual", () => {
     assert.equal(derived.actions.start.authorized, true);
     assert.equal(derived.actions.start.available, false);
     assert.equal(derived.actions.start.reasonCode, "ACTIVITY_DEPENDENCIES_BLOCKED");
-    assert.equal(derived.actions.complete.authorized, false);
+    // Etapa D: o executor atribuído pode concluir, mas a dependência pendente bloqueia.
+    assert.equal(derived.actions.complete.authorized, true);
+    assert.equal(derived.actions.complete.available, false);
+    assert.equal(derived.actions.complete.reasonCode, "ACTIVITY_DEPENDENCIES_BLOCKED");
     assert.equal(derived.dependencies.blocked, true);
     assert.deepEqual(derived.company, { id: "c1", name: "Cliente" });
   });

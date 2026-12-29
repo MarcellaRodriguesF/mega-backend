@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  ProfessionalFunction: 'ProfessionalFunction',
   User: 'User',
   PasswordResetToken: 'PasswordResetToken',
   AuthSession: 'AuthSession',
@@ -81,6 +82,7 @@ export const ModelName = {
   ImplementationEvent: 'ImplementationEvent',
   TicketReason: 'TicketReason',
   Ticket: 'Ticket',
+  TicketAttachment: 'TicketAttachment',
   TicketEvent: 'TicketEvent',
   ImplementationStage: 'ImplementationStage',
   Activity: 'Activity',
@@ -103,7 +105,8 @@ export const ModelName = {
   HelpCategory: 'HelpCategory',
   HelpArticle: 'HelpArticle',
   HelpArticleRelation: 'HelpArticleRelation',
-  HelpImage: 'HelpImage'
+  HelpImage: 'HelpImage',
+  AuditLog: 'AuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -122,12 +125,26 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const ProfessionalFunctionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  nameKey: 'nameKey',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProfessionalFunctionScalarFieldEnum = (typeof ProfessionalFunctionScalarFieldEnum)[keyof typeof ProfessionalFunctionScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
   passwordHash: 'passwordHash',
   accessProfileId: 'accessProfileId',
+  professionalFunctionId: 'professionalFunctionId',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
@@ -631,6 +648,21 @@ export const TicketScalarFieldEnum = {
 export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]
 
 
+export const TicketAttachmentScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  storageKey: 'storageKey',
+  uploadedById: 'uploadedById',
+  uploadedByName: 'uploadedByName',
+  createdAt: 'createdAt'
+} as const
+
+export type TicketAttachmentScalarFieldEnum = (typeof TicketAttachmentScalarFieldEnum)[keyof typeof TicketAttachmentScalarFieldEnum]
+
+
 export const TicketEventScalarFieldEnum = {
   id: 'id',
   ticketId: 'ticketId',
@@ -679,6 +711,8 @@ export const ActivityScalarFieldEnum = {
   status: 'status',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
+  startedById: 'startedById',
+  completedById: 'completedById',
   plannedStartAt: 'plannedStartAt',
   plannedEndAt: 'plannedEndAt',
   plannedDurationDays: 'plannedDurationDays',
@@ -1037,6 +1071,20 @@ export const HelpImageScalarFieldEnum = {
 } as const
 
 export type HelpImageScalarFieldEnum = (typeof HelpImageScalarFieldEnum)[keyof typeof HelpImageScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  changes: 'changes',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const SortOrder = {

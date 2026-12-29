@@ -1,4 +1,5 @@
 import type { Prisma } from "../../generated/prisma/client.js";
+import { businessToday } from "../../shared/dates/business-date.js";
 
 /**
  * Situação do prazo de uma implantação. Mesma regra do painel gerencial:
@@ -17,17 +18,9 @@ export type ImplementationDeadlineStatus =
   | "COMPLETED"
   | "CANCELLED";
 
-const OPERATIONAL_TIME_ZONE = "America/Sao_Paulo";
-
 /** Data de hoje no fuso operacional, como meia-noite UTC (formato das colunas DATE). */
 export function operationalToday(now: Date = new Date()) {
-  const isoDate = new Intl.DateTimeFormat("en-CA", {
-    timeZone: OPERATIONAL_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-  return new Date(`${isoDate}T00:00:00.000Z`);
+  return businessToday(now);
 }
 
 export function resolveDeadline(

@@ -1,5 +1,6 @@
 
 import type { Request, Response } from "express";
+import { auditActorFrom } from "../audit/audit.actor.js";
 
 import { UnitsService } from "./units.service.js";
 import {
@@ -15,7 +16,7 @@ export class UnitsController {
   create = async (req: Request, res: Response) => {
     const data = createUnitSchema.parse(req.body);
 
-    const unit = await this.unitsService.create(data);
+    const unit = await this.unitsService.create(data, auditActorFrom(req));
 
     return successResponse(
       res,
@@ -81,7 +82,7 @@ export class UnitsController {
 
     const data = updateUnitSchema.parse(req.body);
 
-    const unit = await this.unitsService.update(id, data);
+    const unit = await this.unitsService.update(id, data, auditActorFrom(req));
 
     return successResponse(
       res,
@@ -97,7 +98,7 @@ export class UnitsController {
       throw new Error("ID da unidade inválido.");
     }
 
-    await this.unitsService.delete(id);
+    await this.unitsService.delete(id, auditActorFrom(req));
 
     return successResponse(
       res,

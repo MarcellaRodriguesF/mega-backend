@@ -9,6 +9,9 @@ import {
   lockAdministration,
 } from "../authorization/administration.js";
 import { AuthRepository } from "../auth/auth.repository.js";
+import { diffFields, snapshotFields } from "../audit/audit.diff.js";
+import { AUDIT_ACTIONS, AUDIT_ENTITIES, recordAudit, type AuditEntry } from "../audit/audit.service.js";
+import { assertSelectableFunction } from "../professional-functions/professional-functions.rules.js";
 import { UsersRepository, codesOf } from "./users.repository.js";
 import type { CreateUserInput, UpdateUserInput } from "./users.schemas.js";
 
@@ -16,7 +19,11 @@ export interface UsersActor {
   id: string;
   accessProfileId: string;
   sessionId?: string;
+  /** IP da requisição, para a auditoria. */
+  ip?: string | null;
 }
+
+const USER_AUDIT_FIELDS = ["name", "email", "accessProfileId", "status"] as const;
 
 async function actorCodes(tx: Prisma.TransactionClient, accessProfileId: string) {
   const rows = await tx.profilePermission.findMany({
@@ -70,15 +77,33 @@ export class UsersService {
         "Você não pode atribuir um perfil com permissões que você não possui.",
       );
 
-      return this.usersRepository.create(
+      if (data.professionalFunctionId) {
+        const selected = await this.usersRepository.findProfessionalFunctionById(data.professionalFunctionId, tx);
+        assertSelectableFunction(selected, data.professionalFunctionId, null);
+      }
+
+      const created = await this.usersRepository.create(
         {
           ...(data.name !== undefined && { name: data.name }),
           email: data.email,
           passwordHash,
           accessProfileId: data.accessProfileId,
+          professionalFunctionId: data.professionalFunctionId ?? null,
         },
         tx,
       );
+
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.USER_CREATED,
+        entityType: AUDIT_ENTITIES.USER,
+        entityId: created.id,
+        changes: {
+          ...snapshotFields(created, USER_AUDIT_FIELDS, "created"),
+          ...(created.professionalFunction && { professionalFunction: { from: null, to: created.professionalFunction.name } }),
+        },
+      });
+
+      return created;
     });
   }
 
@@ -138,6 +163,13 @@ export class UsersService {
         );
       }
 
+      const functionChanging =
+        data.professionalFunctionId !== undefined && data.professionalFunctionId !== target.professionalFunctionId;
+      if (functionChanging && data.professionalFunctionId) {
+        const selected = await this.usersRepository.findProfessionalFunctionById(data.professionalFunctionId, tx);
+        assertSelectableFunction(selected, data.professionalFunctionId, target.professionalFunctionId);
+      }
+
       if (data.email) {
         const existingUser = await this.usersRepository.findByEmailExcludingId(data.email, id, tx);
 
@@ -158,6 +190,7 @@ export class UsersService {
           ...(passwordHash !== undefined && { passwordHash }),
           ...(profileChanging && { accessProfileId: data.accessProfileId }),
           ...(statusChanging && { status: data.status }),
+          ...(functionChanging && { professionalFunctionId: data.professionalFunctionId ?? null }),
         },
         tx,
       );
@@ -165,6 +198,51 @@ export class UsersService {
       if (profileChanging || statusChanging) {
         await assertAdministratorRemains(tx);
       }
+
+      const audit: AuditEntry[] = [];
+      const dataChanges = diffFields(target, updated, ["name", "email"]);
+      if (dataChanges) {
+        audit.push({ action: AUDIT_ACTIONS.USER_DATA_UPDATED, entityType: AUDIT_ENTITIES.USER, entityId: id, changes: dataChanges });
+      }
+      if (profileChanging) {
+        audit.push({
+          action: AUDIT_ACTIONS.USER_PROFILE_CHANGED,
+          entityType: AUDIT_ENTITIES.USER,
+          entityId: id,
+          changes: diffFields(target, updated, ["accessProfileId"]),
+        });
+      }
+      if (statusChanging) {
+        audit.push({
+          action: AUDIT_ACTIONS.USER_STATUS_CHANGED,
+          entityType: AUDIT_ENTITIES.USER,
+          entityId: id,
+          changes: diffFields(target, updated, ["status"]),
+        });
+      }
+      if (functionChanging) {
+        audit.push({
+          action: AUDIT_ACTIONS.USER_PROFESSIONAL_FUNCTION_CHANGED,
+          entityType: AUDIT_ENTITIES.USER,
+          entityId: id,
+          changes: {
+            professionalFunction: {
+              from: target.professionalFunction?.name ?? null,
+              to: updated.professionalFunction?.name ?? null,
+            },
+          },
+        });
+      }
+      if (passwordHash) {
+        // Registra apenas que a senha mudou e por quem; nunca o valor.
+        audit.push({
+          action: AUDIT_ACTIONS.USER_PASSWORD_CHANGED,
+          entityType: AUDIT_ENTITIES.USER,
+          entityId: id,
+          changes: { selfService: isSelf },
+        });
+      }
+      await recordAudit(tx, actor, audit);
 
       if (statusChanging && data.status === "INACTIVE") {
         await this.authRepository.revokeUserSessions(id, "USER_DEACTIVATED", tx);

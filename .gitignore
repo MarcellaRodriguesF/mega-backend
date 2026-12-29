@@ -25,6 +25,7 @@ Thumbs.db
 # Arquivos enviados pelos usuários
 /storage/
 /storage-demo/
+/storage-e2e/
 
 # Backups e dumps de banco (nunca versionar)
 *.dump
@@ -34,3 +35,7 @@ Thumbs.db
 
 # Credenciais e anotações locais (ex.: docs/DEMO-CREDENTIALS.local.md)
 *.local.md
+
+# Lista real de participantes do piloto (dados pessoais): nunca versionar.
+*participants*.json
+!deploy/participants.example.json

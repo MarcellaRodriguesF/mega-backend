@@ -47,6 +47,7 @@ export const PERMISSIONS = {
   SETTINGS: "SETTINGS_ACCESS",
   USERS: "USERS_ACCESS",
   ACCESS_PROFILES: "ACCESS_PROFILES_ACCESS",
+  AUDIT_LOGS: "AUDIT_LOGS_ACCESS",
 } as const;
 
 export type PermissionCode = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

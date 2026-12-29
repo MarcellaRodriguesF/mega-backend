@@ -1,5 +1,6 @@
 // Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
 import "../../test/integration-database.js";
+import "../../test/fixed-clock.js";
 import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import { after, before, describe, it } from "node:test";
@@ -15,6 +16,7 @@ process.env.CORS_ORIGINS = "http://frontend.analytics.test";
 const { prisma } = await import("../../database/prisma.js");
 const { signAccessToken } = await import("../auth/auth.tokens.js");
 const XLSX = await import("@e965/xlsx");
+const { addCalendarDays, businessTodayIso, dateOnly: dateOnlyFromIso } = await import("../../shared/dates/business-date.js");
 
 const suffix = `analytics-${Date.now()}`;
 type Actor = { id: string; accessProfileId: string };
@@ -27,8 +29,10 @@ let otherCompanyId = "";
 let overdueImplementationId = "";
 
 const DAY = 86_400_000;
-const isoDay = (offsetDays: number) => new Date(Date.now() + offsetDays * DAY).toISOString().slice(0, 10);
-const dateOnly = (offsetDays: number) => new Date(`${isoDay(offsetDays)}T00:00:00.000Z`);
+// "Hoje" no fuso operacional (o mesmo cálculo da API), não o dia UTC: entre
+// 21h e 24h de Brasília o dia UTC já é o seguinte.
+const isoDay = (offsetDays: number) => addCalendarDays(businessTodayIso(), offsetDays);
+const dateOnly = (offsetDays: number) => dateOnlyFromIso(isoDay(offsetDays));
 
 async function makeActor(key: keyof typeof actors, codes: string[]) {
   const permissions = await prisma.permission.findMany({ where: { code: { in: codes } } });

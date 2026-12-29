@@ -8,7 +8,7 @@ import { ApiError } from "../../shared/http/api-error.js";
 
 function actor(req: Request) {
   if (!req.user) throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
-  return req.user;
+  return { ...req.user, ip: req.ip ?? null };
 }
 
 export class UsersController {

@@ -1,3 +1,4 @@
+import { businessTodayIso } from "../../shared/dates/business-date.js";
 import type { Request, Response } from "express";
 import { ApiError } from "../../shared/http/api-error.js";
 import { successResponse } from "../../shared/http/api-response.js";
@@ -15,8 +16,37 @@ import {
 } from "./tickets.schemas.js";
 import { TicketsService } from "./tickets.service.js";
 import { AuthorizationRepository } from "../authorization/authorization.repository.js";
+import { streamStoredFile } from "../../shared/storage/stream-stored-file.js";
+import { TicketAttachmentsService } from "./ticket-attachments.service.js";
 
 const authorizationRepository = new AuthorizationRepository();
+const attachmentsService = new TicketAttachmentsService();
+
+function sessionActor(req: Request) {
+  if (!req.user) throw new ApiError("Usuário não autenticado.", 401, "AUTH_TOKEN_MISSING");
+  return { id: req.user.id, accessProfileId: req.user.accessProfileId };
+}
+
+/** Anexos (evidências) do chamado. */
+export const ticketAttachmentsController = {
+  list: async (req: Request, res: Response) => {
+    const data = await attachmentsService.list(param(req.params.id, "ID do chamado"), sessionActor(req));
+    return successResponse(res, data, "Anexos listados.");
+  },
+  create: async (req: Request, res: Response) => {
+    const file = req.file ? { buffer: req.file.buffer, originalName: req.file.originalname, mimeType: req.file.mimetype } : undefined;
+    const data = await attachmentsService.create(param(req.params.id, "ID do chamado"), file, sessionActor(req));
+    return successResponse(res, data, "Anexo adicionado.", 201);
+  },
+  file: async (req: Request, res: Response) => {
+    const file = await attachmentsService.open(param(req.params.id, "ID do chamado"), param(req.params.attachmentId, "ID do anexo"), req.query.disposition === "inline" ? "inline" : "attachment");
+    streamStoredFile(res, file);
+  },
+  delete: async (req: Request, res: Response) => {
+    await attachmentsService.delete(param(req.params.id, "ID do chamado"), param(req.params.attachmentId, "ID do anexo"), sessionActor(req));
+    return successResponse(res, null, "Anexo removido.");
+  },
+};
 
 function actorId(req: Request) {
   if (!req.user)
@@ -279,7 +309,7 @@ export class TicketsController {
     res.setHeader("Content-Type", data.contentType);
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="chamados-${new Date().toISOString().slice(0, 10)}.${data.extension}"`,
+      `attachment; filename="chamados-${businessTodayIso()}.${data.extension}"`,
     );
     res.setHeader("Cache-Control", "no-store");
     return res.status(200).send(data.buffer);

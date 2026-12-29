@@ -33,6 +33,31 @@ for (const envName of requiredEnv) {
 const nodeEnv = process.env.NODE_ENV?.trim() || "development";
 const isProduction = nodeEnv === "production";
 
+export const MIN_JWT_SECRET_LENGTH = 32;
+const PLACEHOLDER_SECRETS = new Set(["CHANGE_ME", "changeme", "secret", "segredo"]);
+
+/**
+ * Problemas dos segredos JWT. Em produção eles impedem a API de subir;
+ * fora dela viram aviso (o .env local de desenvolvimento não é bloqueado).
+ * Nunca inclui o valor do segredo na mensagem.
+ */
+export function jwtSecretProblems(access: string, refresh: string): string[] {
+  const problems: string[] = [];
+  for (const [name, value] of [["JWT_ACCESS_SECRET", access], ["JWT_REFRESH_SECRET", refresh]] as const) {
+    if (PLACEHOLDER_SECRETS.has(value.trim())) problems.push(`${name} ainda usa o valor de exemplo.`);
+    else if (value.length < MIN_JWT_SECRET_LENGTH) problems.push(`${name} deve ter pelo menos ${MIN_JWT_SECRET_LENGTH} caracteres.`);
+  }
+  if (access === refresh) problems.push("JWT_ACCESS_SECRET e JWT_REFRESH_SECRET devem ser diferentes.");
+  return problems;
+}
+
+const secretProblems = jwtSecretProblems(process.env.JWT_ACCESS_SECRET as string, process.env.JWT_REFRESH_SECRET as string);
+if (secretProblems.length) {
+  const detail = `${secretProblems.join(" ")} Gere com: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`;
+  if (isProduction) throw new Error(`Segredos JWT inválidos para produção. ${detail}`);
+  console.warn(`[env] Aviso (fora de produção): ${detail}`);
+}
+
 /** Converte "15m", "7d", "3600s" ou segundos em milissegundos (mesmo formato do jsonwebtoken). */
 export function durationToMs(value: string, variableName: string) {
   const match = /^(\d+)\s*(ms|s|m|h|d)?$/i.exec(value.trim());

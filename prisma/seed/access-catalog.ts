@@ -60,6 +60,7 @@ export const PERMISSION_CATALOG: readonly PermissionDefinition[] = [
   { code: "SETTINGS_ACCESS", name: "Acessar configurações", description: "Permite acessar as configurações do sistema", module: "SETTINGS" },
   { code: "USERS_ACCESS", name: "Acessar usuários", description: "Permite acessar o módulo de usuários", module: "USERS" },
   { code: "ACCESS_PROFILES_ACCESS", name: "Acessar perfis e permissões", description: "Permite acessar a gestão de perfis e permissões", module: "ACCESS_PROFILES" },
+  { code: "AUDIT_LOGS_ACCESS", name: "Consultar auditoria", description: "Permite consultar a trilha de auditoria das ações administrativas", module: "ACCESS_PROFILES" },
 ];
 
 export const ALL_PERMISSION_CODES = PERMISSION_CATALOG.map((permission) => permission.code);
@@ -99,6 +100,7 @@ export const BASE_PROFILES = {
       "IMPLEMENTATIONS_ACCESS",
       "IMPLEMENTATIONS_CREATE",
       "IMPLEMENTATIONS_UPDATE",
+      "IMPLEMENTATIONS_COMPLETE",
       "IMPLEMENTATIONS_MANAGE_STAGES",
       "IMPLEMENTATIONS_MANAGE_DOCUMENTS",
       "IMPLEMENTATIONS_ASSIGN_RESPONSIBLE",
@@ -113,15 +115,24 @@ export const BASE_PROFILES = {
       "ACTIVITIES_APPROVE",
       "ACTIVITIES_LINK",
       "ACTIVITIES_PLAN",
-      // Diário de Obra: distribuição inicial EM VALIDAÇÃO.
+      // Diário de Obra (decisão da Entrega 1 de adequação): ver e preencher.
+      // Aprovar, retificar, ajustar evolução e configurar ficam com o
+      // ADMINISTRADOR, que pode delegar pela tela de perfis.
       "DAILY_REPORTS_ACCESS",
       "DAILY_REPORTS_EDIT",
-      "DAILY_REPORTS_APPROVE",
-      "DAILY_REPORTS_RECTIFY",
       "PROVIDERS_ACCESS",
       "TECHNICIANS_ACCESS",
       ...TICKET_OPERATION_CODES,
       "REPORTS_ACCESS",
+      // Responsabilidades operacionais que o ENGENHEIRO já exerce no banco
+      // principal (Etapa D): gerenciar as atividades da equipe, cancelar
+      // implantação e configurações operacionais (templates, formulários e
+      // motivos de chamado). Gestão de acessos (usuários, perfis, auditoria)
+      // é exclusiva do ADMINISTRADOR.
+      "ACTIVITIES_MANAGE",
+      "IMPLEMENTATIONS_CANCEL",
+      "SETTINGS_ACCESS",
+      "TICKETS_MANAGE_REASONS",
     ],
   },
   executor: {
@@ -134,7 +145,7 @@ export const BASE_PROFILES = {
       "IMPLEMENTATIONS_RECEIVE",
       "ACTIVITIES_ACCESS",
       "ACTIVITIES_EXECUTE",
-      // Diário de Obra: distribuição inicial EM VALIDAÇÃO.
+      // Diário de Obra (decisão da Entrega 1 de adequação): ver e preencher.
       "DAILY_REPORTS_ACCESS",
       "DAILY_REPORTS_EDIT",
       ...TICKET_OPERATION_CODES,

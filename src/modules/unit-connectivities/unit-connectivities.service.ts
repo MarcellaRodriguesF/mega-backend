@@ -2,11 +2,15 @@ import { Prisma } from "../../generated/prisma/client.js";
 
 import { prisma } from "../../database/prisma.js";
 import { ApiError } from "../../shared/http/api-error.js";
+import { diffFields } from "../audit/audit.diff.js";
+import { AUDIT_ACTIONS, AUDIT_ENTITIES, recordAudit, type AuditActor } from "../audit/audit.service.js";
+import { connectivityAuditView, CONNECTIVITY_AUDIT_FIELDS } from "../audit/audit.views.js";
 import { RecordStatus } from "../../shared/enums/record-status.enum.js";
 import {
   UnitConnectivitiesRepository,
   type UnitConnectivityDb,
 } from "./unit-connectivities.repository.js";
+import { assertMonitoringTarget } from "./unit-connectivities.rules.js";
 import type {
   CreateUnitConnectivityInput,
   UpdateUnitConnectivityInput,
@@ -23,7 +27,7 @@ const DEFAULT_CONNECTIVITY_NAME = "";
 export class UnitConnectivitiesService {
   private readonly repository = new UnitConnectivitiesRepository();
 
-  async create(data: CreateUnitConnectivityInput) {
+  async create(data: CreateUnitConnectivityInput, actor: AuditActor) {
     return this.withActiveConflict(() => prisma.$transaction(async (tx) => {
       await this.lockUnit(tx, data.unitId);
       await this.assertProvider(tx, data.providerId);
@@ -49,29 +53,55 @@ export class UnitConnectivitiesService {
         inactive.providerId === data.providerId &&
         inactive.technology === data.technology
       ) {
-        return this.repository.update(tx, inactive.id, {
+        assertMonitoringTarget(
+          {
+            publicIp: data.publicIp !== undefined ? data.publicIp : inactive.publicIp,
+            wanIp: inactive.wanIp,
+            monitoringEnabled: data.monitoringEnabled ?? inactive.monitoringEnabled,
+          },
+          data,
+        );
+        const reactivated = await this.repository.update(tx, inactive.id, {
           status: RecordStatus.ACTIVE,
           ...(inactive.name !== undefined
             ? { name: this.connectivityName(inactive.name ?? undefined) }
             : {}),
           ...(data.publicIp !== undefined ? { publicIp: data.publicIp } : {}),
+          ...(data.monitoringEnabled !== undefined ? { monitoringEnabled: data.monitoringEnabled } : {}),
           ...(data.observations !== undefined
             ? { observations: data.observations }
             : {}),
         });
+        // Reativação de um registro inativo: para quem usa, é uma criação.
+        await recordAudit(tx, actor, {
+          action: AUDIT_ACTIONS.UNIT_CONNECTIVITY_CREATED,
+          entityType: AUDIT_ENTITIES.UNIT_CONNECTIVITY,
+          entityId: reactivated.id,
+          changes: diffFields(connectivityAuditView(inactive), connectivityAuditView(reactivated), CONNECTIVITY_AUDIT_FIELDS),
+        });
+        return reactivated;
       }
 
-      return this.repository.create(tx, {
+      assertMonitoringTarget({ publicIp: data.publicIp, wanIp: null, monitoringEnabled: data.monitoringEnabled ?? false }, data);
+      const created = await this.repository.create(tx, {
         unitId: data.unitId,
         providerId: data.providerId,
         name: this.connectivityName(inactive?.name ?? undefined),
         technology: data.technology,
         status: RecordStatus.ACTIVE,
         ...(data.publicIp !== undefined ? { publicIp: data.publicIp } : {}),
+        ...(data.monitoringEnabled !== undefined ? { monitoringEnabled: data.monitoringEnabled } : {}),
         ...(data.observations !== undefined
           ? { observations: data.observations }
           : {}),
       });
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.UNIT_CONNECTIVITY_CREATED,
+        entityType: AUDIT_ENTITIES.UNIT_CONNECTIVITY,
+        entityId: created.id,
+        changes: diffFields(null, connectivityAuditView(created), CONNECTIVITY_AUDIT_FIELDS),
+      });
+      return created;
     }));
   }
 
@@ -107,7 +137,7 @@ export class UnitConnectivitiesService {
     return this.repository.findByUnitId(unitId);
   }
 
-  async update(id: string, data: UpdateUnitConnectivityInput) {
+  async update(id: string, data: UpdateUnitConnectivityInput, actor: AuditActor) {
     const current = await this.repository.findById(id);
 
     if (!current) {
@@ -135,16 +165,35 @@ export class UnitConnectivitiesService {
         await this.assertProvider(tx, data.providerId);
       }
 
-      return this.repository.update(tx, fresh.id, {
+      assertMonitoringTarget(
+        {
+          publicIp: data.publicIp !== undefined ? data.publicIp : fresh.publicIp,
+          wanIp: fresh.wanIp,
+          monitoringEnabled: data.monitoringEnabled ?? fresh.monitoringEnabled,
+        },
+        data,
+      );
+
+      const updated = await this.repository.update(tx, fresh.id, {
         ...data,
         ...(data.name !== undefined
           ? { name: this.connectivityName(data.name) }
           : {}),
       });
+      const changes = diffFields(connectivityAuditView(fresh), connectivityAuditView(updated), CONNECTIVITY_AUDIT_FIELDS);
+      if (changes) {
+        await recordAudit(tx, actor, {
+          action: AUDIT_ACTIONS.UNIT_CONNECTIVITY_UPDATED,
+          entityType: AUDIT_ENTITIES.UNIT_CONNECTIVITY,
+          entityId: fresh.id,
+          changes,
+        });
+      }
+      return updated;
     }));
   }
 
-  async delete(id: string) {
+  async delete(id: string, actor: AuditActor) {
     const current = await this.repository.findById(id);
 
     if (!current) {
@@ -168,7 +217,15 @@ export class UnitConnectivitiesService {
         );
       }
 
-      return this.repository.inactivate(tx, fresh.id);
+      const inactivated = await this.repository.inactivate(tx, fresh.id);
+      // "Excluir" conectividade a inativa (o registro é preservado).
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.UNIT_CONNECTIVITY_DELETED,
+        entityType: AUDIT_ENTITIES.UNIT_CONNECTIVITY,
+        entityId: fresh.id,
+        changes: diffFields(connectivityAuditView(fresh), connectivityAuditView(inactivated), CONNECTIVITY_AUDIT_FIELDS),
+      });
+      return inactivated;
     });
   }
 

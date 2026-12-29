@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import type { Prisma } from "../../generated/prisma/client.js";
-import { operationalToday } from "../implementations/implementation-deadline.js";
+import { addCalendarDays, businessDayBounds, businessTodayIso, isoDateOf } from "../../shared/dates/business-date.js";
 
 /**
  * Recorte comum do Dashboard e dos Relatórios.
@@ -45,19 +45,19 @@ export interface Period {
 }
 
 const DAY_MS = 86_400_000;
-const OFFSET = "-03:00";
 
+/** "AAAA-MM-DD" de uma coluna DATE (meia-noite UTC). */
 export function isoDay(date: Date) {
-  return date.toISOString().slice(0, 10);
+  return isoDateOf(date);
 }
 
 export function addDays(iso: string, days: number) {
-  return isoDay(new Date(new Date(`${iso}T00:00:00.000Z`).getTime() + days * DAY_MS));
+  return addCalendarDays(iso, days);
 }
 
 /** Período informado ou, sem datas, os últimos `defaultDays` dias até hoje. */
 export function resolvePeriod(filters: { from?: string; to?: string }, defaultDays = 30): Period {
-  const today = isoDay(operationalToday());
+  const today = businessTodayIso();
   const to = filters.to ?? today;
   const from = filters.from ?? addDays(to, -(defaultDays - 1));
   return { from, to };
@@ -71,7 +71,7 @@ export function previousPeriod(period: Period): Period {
 
 /** Intervalo para colunas de data e hora (fuso operacional). */
 export function timestampRange(period: Period) {
-  return { gte: new Date(`${period.from}T00:00:00.000${OFFSET}`), lte: new Date(`${period.to}T23:59:59.999${OFFSET}`) };
+  return { gte: businessDayBounds(period.from).start, lte: businessDayBounds(period.to).end };
 }
 
 /** Intervalo para colunas DATE. */

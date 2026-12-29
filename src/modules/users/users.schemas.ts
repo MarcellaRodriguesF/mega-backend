@@ -20,6 +20,9 @@ export const createUserSchema = z
       .max(100),
 
     accessProfileId: z.uuid("Perfil de acesso inválido."),
+
+    // Função profissional: independente do perfil, não concede permissões.
+    professionalFunctionId: z.uuid("Função profissional inválida.").nullable().optional(),
   })
   .strict();
 
@@ -44,6 +47,8 @@ export const updateUserSchema = z
     accessProfileId: z.uuid("Perfil de acesso inválido.").optional(),
 
     status: z.enum(["ACTIVE", "INACTIVE"]).optional(),
+
+    professionalFunctionId: z.uuid("Função profissional inválida.").nullable().optional(),
   })
   .strict()
   .refine((data) => Object.keys(data).length > 0, {

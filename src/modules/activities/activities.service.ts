@@ -263,6 +263,9 @@ export class ActivitiesService {
       successors: activity.successors.map((item) => ({ dependencyId: item.id, ...item.successor })),
       independent: activity.implementationId === null,
       referenceDate: today.toISOString().slice(0, 10),
+      // Autoria da execução (data e hora em startedAt/completedAt).
+      startedBy: activity.startedBy ? { id: activity.startedBy.id, name: activity.startedBy.name?.trim() || activity.startedBy.email } : null,
+      completedBy: activity.completedBy ? { id: activity.completedBy.id, name: activity.completedBy.name?.trim() || activity.completedBy.email } : null,
     };
   }
 
@@ -764,7 +767,7 @@ export class ActivitiesService {
       const changed = await this.repository.transitionStatus(
         id,
         ["NOT_STARTED"],
-        { status: "IN_PROGRESS", startedAt },
+        { status: "IN_PROGRESS", startedAt, startedById: activity.startedById ?? actor.id },
         tx,
       );
       if (!changed) this.concurrentChange();
@@ -818,7 +821,10 @@ export class ActivitiesService {
         {
           status: "COMPLETED",
           startedAt: activity.startedAt ?? completedAt,
+          // Concluir direto (sem início registrado) também registra quem iniciou.
+          startedById: activity.startedById ?? actor.id,
           completedAt,
+          completedById: actor.id,
         },
         tx,
       );

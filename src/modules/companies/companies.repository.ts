@@ -1,14 +1,15 @@
 import { prisma } from "../../database/prisma.js";
+import { inTransaction, type Db } from "../../database/transaction.js";
 import type {
   CreateCompanyData,
   UpdateCompanyData,
 } from "./companies.types.js";
 
 export class CompaniesRepository {
-  create(data: CreateCompanyData) {
+  create(data: CreateCompanyData, db: Db = prisma) {
     const { address, ...companyData } = data;
 
-    return prisma.company.create({
+    return db.company.create({
       data: {
         ...companyData,
         ...(address && {
@@ -34,8 +35,8 @@ export class CompaniesRepository {
     });
   }
 
-  findById(id: string) {
-    return prisma.company.findUnique({
+  findById(id: string, db: Db = prisma) {
+    return db.company.findUnique({
       where: { id },
       include: {
         addresses: true,
@@ -51,10 +52,10 @@ export class CompaniesRepository {
     });
   }
 
-  async update(id: string, data: UpdateCompanyData) {
+  async update(id: string, data: UpdateCompanyData, db: Db = prisma) {
     const { address, ...companyData } = data;
 
-    return prisma.$transaction(async (transaction) => {
+    return inTransaction(db, async (transaction) => {
       await transaction.company.update({
         where: { id },
         data: companyData,
@@ -109,8 +110,8 @@ export class CompaniesRepository {
     });
   }
 
-  async delete(id: string) {
-    return prisma.company.delete({
+  async delete(id: string, db: Db = prisma) {
+    return db.company.delete({
       where: { id },
     });
   }

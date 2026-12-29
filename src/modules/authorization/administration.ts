@@ -20,6 +20,31 @@ export const ADMINISTRATION_PERMISSIONS = [
   PERMISSIONS.ACCESS_PROFILES,
 ] as const;
 
+/**
+ * Gestão de acessos (decisão da Etapa D, 28/12/2026): só o ADMINISTRADOR
+ * administra usuários, perfis/permissões e consulta a auditoria. As três
+ * permissões formam um pacote indivisível: um perfil tem todas (é um perfil
+ * administrador) ou nenhuma. Combinado com a delegação (só concede quem
+ * possui), nenhum perfil operacional recebe parte da gestão de acessos.
+ */
+export const ACCESS_MANAGEMENT_PERMISSIONS = [
+  PERMISSIONS.USERS,
+  PERMISSIONS.ACCESS_PROFILES,
+  PERMISSIONS.AUDIT_LOGS,
+] as const;
+
+export function assertAccessManagementBundle(requested: Iterable<string>) {
+  const codes = new Set(requested);
+  const present = ACCESS_MANAGEMENT_PERMISSIONS.filter((code) => codes.has(code));
+  if (present.length === 0 || present.length === ACCESS_MANAGEMENT_PERMISSIONS.length) return;
+  throw new ApiError(
+    "Gestão de usuários, de perfis e auditoria são concedidas juntas, apenas a perfis administradores.",
+    422,
+    "ACCESS_MANAGEMENT_BUNDLE",
+    ACCESS_MANAGEMENT_PERMISSIONS.filter((code) => !codes.has(code)).map((code) => ({ field: "permissionCodes", message: code })),
+  );
+}
+
 /** Chave fixa do advisory lock que serializa mudanças administrativas. */
 const ADMINISTRATION_LOCK_KEY = 7_291_004_118n;
 

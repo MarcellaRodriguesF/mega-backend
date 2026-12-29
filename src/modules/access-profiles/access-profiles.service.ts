@@ -4,10 +4,13 @@ import type { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../database/prisma.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import {
+  assertAccessManagementBundle,
   assertAdministratorRemains,
   assertCanDelegate,
   lockAdministration,
 } from "../authorization/administration.js";
+import { diffFields, permissionDelta, snapshotFields } from "../audit/audit.diff.js";
+import { AUDIT_ACTIONS, AUDIT_ENTITIES, recordAudit, type AuditEntry } from "../audit/audit.service.js";
 import { AccessProfilesRepository } from "./access-profiles.repository.js";
 import type {
   createAccessProfileSchema,
@@ -20,7 +23,12 @@ type UpdateAccessProfileData = z.infer<typeof updateAccessProfileSchema>;
 export interface ProfilesActor {
   id: string;
   accessProfileId: string;
+  /** IP da requisição, para a auditoria. */
+  ip?: string | null;
 }
+
+const codesOfProfile = (profile: { profilePermissions: { permission: { code: string } }[] }) =>
+  profile.profilePermissions.map((item) => item.permission.code).sort();
 
 async function actorCodes(tx: Prisma.TransactionClient, accessProfileId: string) {
   const rows = await tx.profilePermission.findMany({
@@ -72,8 +80,9 @@ export class AccessProfilesService {
 
       const permissions = await this.validatePermissionCodes(data.permissionCodes, tx);
       assertCanDelegate(await actorCodes(tx, actor.accessProfileId), data.permissionCodes);
+      assertAccessManagementBundle(data.permissionCodes);
 
-      return this.repository.create(
+      const created = await this.repository.create(
         {
           name: data.name,
           description: data.description,
@@ -81,6 +90,18 @@ export class AccessProfilesService {
         },
         tx,
       );
+
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.ACCESS_PROFILE_CREATED,
+        entityType: AUDIT_ENTITIES.ACCESS_PROFILE,
+        entityId: created.id,
+        changes: {
+          ...snapshotFields(created, ["name", "description", "status"], "created"),
+          permissions: { from: [], to: codesOfProfile(created) },
+        },
+      });
+
+      return created;
     });
   }
 
@@ -127,6 +148,7 @@ export class AccessProfilesService {
       if (data.permissionCodes !== undefined) {
         const permissions = await this.validatePermissionCodes(data.permissionCodes, tx);
         assertCanDelegate(codes, data.permissionCodes);
+        assertAccessManagementBundle(data.permissionCodes);
         permissionIds = permissions.map((permission) => permission.id);
       }
 
@@ -144,6 +166,26 @@ export class AccessProfilesService {
       if (permissionIds !== undefined || data.status !== undefined) {
         await assertAdministratorRemains(tx);
       }
+
+      const audit: AuditEntry[] = [];
+      const dataChanges = diffFields(profile, updated, ["name", "description"]);
+      if (dataChanges) {
+        audit.push({ action: AUDIT_ACTIONS.ACCESS_PROFILE_UPDATED, entityType: AUDIT_ENTITIES.ACCESS_PROFILE, entityId: id, changes: dataChanges });
+      }
+      const statusChanges = diffFields(profile, updated, ["status"]);
+      if (statusChanges) {
+        audit.push({ action: AUDIT_ACTIONS.ACCESS_PROFILE_STATUS_CHANGED, entityType: AUDIT_ENTITIES.ACCESS_PROFILE, entityId: id, changes: statusChanges });
+      }
+      const delta = permissionDelta(codesOfProfile(profile), codesOfProfile(updated));
+      if (delta.added.length || delta.removed.length) {
+        audit.push({
+          action: AUDIT_ACTIONS.ACCESS_PROFILE_PERMISSIONS_CHANGED,
+          entityType: AUDIT_ENTITIES.ACCESS_PROFILE,
+          entityId: id,
+          changes: { added: delta.added, removed: delta.removed },
+        });
+      }
+      await recordAudit(tx, actor, audit);
 
       return updated;
     });

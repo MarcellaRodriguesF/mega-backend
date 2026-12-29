@@ -1,5 +1,6 @@
 // Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
 import "../../test/integration-database.js";
+import "../../test/fixed-clock.js";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";

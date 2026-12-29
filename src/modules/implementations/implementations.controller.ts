@@ -142,7 +142,11 @@ export class ImplementationsController {
 
   listResponsibleCandidates = async (_req: Request, res: Response) => {
     const users = await this.service.listResponsibleCandidates();
-    return successResponse(res, users.map((user) => ({ id: user.id, name: user.name?.trim() || user.email })), "Responsáveis listados com sucesso.");
+    return successResponse(
+      res,
+      users.map((user) => ({ id: user.id, name: user.name?.trim() || user.email, professionalFunction: user.professionalFunction?.name ?? null })),
+      "Responsáveis listados com sucesso.",
+    );
   };
 
   assignResponsible = async (req: Request, res: Response) => {

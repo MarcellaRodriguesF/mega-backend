@@ -1,5 +1,6 @@
 // Banco descartável obrigatório: redireciona DATABASE_URL para TEST_DATABASE_URL.
 import "../../test/integration-database.js";
+import "../../test/fixed-clock.js";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import pg from "pg";

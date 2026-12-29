@@ -1,3 +1,4 @@
+import { businessMonthOf } from "../../shared/dates/business-date.js";
 import { isoDay, type Period } from "../analytics/analytics.scope.js";
 import type { CellValue, ReportChart } from "./reports.types.js";
 
@@ -5,7 +6,7 @@ const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "
 
 /** Mês (AAAA-MM) de uma data e hora no fuso operacional de São Paulo. */
 export function monthOfTimestamp(value: Date) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).format(value);
+  return businessMonthOf(value);
 }
 
 /** Mês (AAAA-MM) de uma coluna DATE (meia-noite UTC). */

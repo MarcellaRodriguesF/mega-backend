@@ -49,6 +49,8 @@ export type ActivityMinAggregateOutputType = {
   status: $Enums.ImplementationWorkStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  startedById: string | null
+  completedById: string | null
   plannedStartAt: Date | null
   plannedEndAt: Date | null
   plannedDurationDays: number | null
@@ -81,6 +83,8 @@ export type ActivityMaxAggregateOutputType = {
   status: $Enums.ImplementationWorkStatus | null
   startedAt: Date | null
   completedAt: Date | null
+  startedById: string | null
+  completedById: string | null
   plannedStartAt: Date | null
   plannedEndAt: Date | null
   plannedDurationDays: number | null
@@ -113,6 +117,8 @@ export type ActivityCountAggregateOutputType = {
   status: number
   startedAt: number
   completedAt: number
+  startedById: number
+  completedById: number
   plannedStartAt: number
   plannedEndAt: number
   plannedDurationDays: number
@@ -157,6 +163,8 @@ export type ActivityMinAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  startedById?: true
+  completedById?: true
   plannedStartAt?: true
   plannedEndAt?: true
   plannedDurationDays?: true
@@ -189,6 +197,8 @@ export type ActivityMaxAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  startedById?: true
+  completedById?: true
   plannedStartAt?: true
   plannedEndAt?: true
   plannedDurationDays?: true
@@ -221,6 +231,8 @@ export type ActivityCountAggregateInputType = {
   status?: true
   startedAt?: true
   completedAt?: true
+  startedById?: true
+  completedById?: true
   plannedStartAt?: true
   plannedEndAt?: true
   plannedDurationDays?: true
@@ -340,6 +352,8 @@ export type ActivityGroupByOutputType = {
   status: $Enums.ImplementationWorkStatus
   startedAt: Date | null
   completedAt: Date | null
+  startedById: string | null
+  completedById: string | null
   plannedStartAt: Date | null
   plannedEndAt: Date | null
   plannedDurationDays: number | null
@@ -395,6 +409,8 @@ export type ActivityWhereInput = {
   status?: Prisma.EnumImplementationWorkStatusFilter<"Activity"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  startedById?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  completedById?: Prisma.UuidNullableFilter<"Activity"> | string | null
   plannedStartAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   plannedEndAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   plannedDurationDays?: Prisma.IntNullableFilter<"Activity"> | number | null
@@ -427,6 +443,8 @@ export type ActivityWhereInput = {
   dailyReportEntries?: Prisma.DailyReportActivityListRelationFilter
   predecessors?: Prisma.ActivityDependencyListRelationFilter
   successors?: Prisma.ActivityDependencyListRelationFilter
+  startedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  completedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type ActivityOrderByWithRelationInput = {
@@ -442,6 +460,8 @@ export type ActivityOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedById?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedDurationDays?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -474,6 +494,8 @@ export type ActivityOrderByWithRelationInput = {
   dailyReportEntries?: Prisma.DailyReportActivityOrderByRelationAggregateInput
   predecessors?: Prisma.ActivityDependencyOrderByRelationAggregateInput
   successors?: Prisma.ActivityDependencyOrderByRelationAggregateInput
+  startedBy?: Prisma.UserOrderByWithRelationInput
+  completedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type ActivityWhereUniqueInput = Prisma.AtLeast<{
@@ -492,6 +514,8 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumImplementationWorkStatusFilter<"Activity"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  startedById?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  completedById?: Prisma.UuidNullableFilter<"Activity"> | string | null
   plannedStartAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   plannedEndAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   plannedDurationDays?: Prisma.IntNullableFilter<"Activity"> | number | null
@@ -524,6 +548,8 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   dailyReportEntries?: Prisma.DailyReportActivityListRelationFilter
   predecessors?: Prisma.ActivityDependencyListRelationFilter
   successors?: Prisma.ActivityDependencyListRelationFilter
+  startedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  completedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type ActivityOrderByWithAggregationInput = {
@@ -539,6 +565,8 @@ export type ActivityOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedById?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   plannedDurationDays?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -579,6 +607,8 @@ export type ActivityScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumImplementationWorkStatusWithAggregatesFilter<"Activity"> | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
+  startedById?: Prisma.UuidNullableWithAggregatesFilter<"Activity"> | string | null
+  completedById?: Prisma.UuidNullableWithAggregatesFilter<"Activity"> | string | null
   plannedStartAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
   plannedEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
   plannedDurationDays?: Prisma.IntNullableWithAggregatesFilter<"Activity"> | number | null
@@ -637,6 +667,8 @@ export type ActivityCreateInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateInput = {
@@ -652,6 +684,8 @@ export type ActivityUncheckedCreateInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -719,6 +753,8 @@ export type ActivityUpdateInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateInput = {
@@ -734,6 +770,8 @@ export type ActivityUncheckedUpdateInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -775,6 +813,8 @@ export type ActivityCreateManyInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -833,6 +873,8 @@ export type ActivityUncheckedUpdateManyInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -875,6 +917,8 @@ export type ActivityCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  startedById?: Prisma.SortOrder
+  completedById?: Prisma.SortOrder
   plannedStartAt?: Prisma.SortOrder
   plannedEndAt?: Prisma.SortOrder
   plannedDurationDays?: Prisma.SortOrder
@@ -912,6 +956,8 @@ export type ActivityMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  startedById?: Prisma.SortOrder
+  completedById?: Prisma.SortOrder
   plannedStartAt?: Prisma.SortOrder
   plannedEndAt?: Prisma.SortOrder
   plannedDurationDays?: Prisma.SortOrder
@@ -944,6 +990,8 @@ export type ActivityMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  startedById?: Prisma.SortOrder
+  completedById?: Prisma.SortOrder
   plannedStartAt?: Prisma.SortOrder
   plannedEndAt?: Prisma.SortOrder
   plannedDurationDays?: Prisma.SortOrder
@@ -976,6 +1024,90 @@ export type ActivityScalarRelationFilter = {
 export type ActivityNullableScalarRelationFilter = {
   is?: Prisma.ActivityWhereInput | null
   isNot?: Prisma.ActivityWhereInput | null
+}
+
+export type ActivityCreateNestedManyWithoutStartedByInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutStartedByInput, Prisma.ActivityUncheckedCreateWithoutStartedByInput> | Prisma.ActivityCreateWithoutStartedByInput[] | Prisma.ActivityUncheckedCreateWithoutStartedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutStartedByInput | Prisma.ActivityCreateOrConnectWithoutStartedByInput[]
+  createMany?: Prisma.ActivityCreateManyStartedByInputEnvelope
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+}
+
+export type ActivityCreateNestedManyWithoutCompletedByInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutCompletedByInput, Prisma.ActivityUncheckedCreateWithoutCompletedByInput> | Prisma.ActivityCreateWithoutCompletedByInput[] | Prisma.ActivityUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutCompletedByInput | Prisma.ActivityCreateOrConnectWithoutCompletedByInput[]
+  createMany?: Prisma.ActivityCreateManyCompletedByInputEnvelope
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+}
+
+export type ActivityUncheckedCreateNestedManyWithoutStartedByInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutStartedByInput, Prisma.ActivityUncheckedCreateWithoutStartedByInput> | Prisma.ActivityCreateWithoutStartedByInput[] | Prisma.ActivityUncheckedCreateWithoutStartedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutStartedByInput | Prisma.ActivityCreateOrConnectWithoutStartedByInput[]
+  createMany?: Prisma.ActivityCreateManyStartedByInputEnvelope
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+}
+
+export type ActivityUncheckedCreateNestedManyWithoutCompletedByInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutCompletedByInput, Prisma.ActivityUncheckedCreateWithoutCompletedByInput> | Prisma.ActivityCreateWithoutCompletedByInput[] | Prisma.ActivityUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutCompletedByInput | Prisma.ActivityCreateOrConnectWithoutCompletedByInput[]
+  createMany?: Prisma.ActivityCreateManyCompletedByInputEnvelope
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+}
+
+export type ActivityUpdateManyWithoutStartedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutStartedByInput, Prisma.ActivityUncheckedCreateWithoutStartedByInput> | Prisma.ActivityCreateWithoutStartedByInput[] | Prisma.ActivityUncheckedCreateWithoutStartedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutStartedByInput | Prisma.ActivityCreateOrConnectWithoutStartedByInput[]
+  upsert?: Prisma.ActivityUpsertWithWhereUniqueWithoutStartedByInput | Prisma.ActivityUpsertWithWhereUniqueWithoutStartedByInput[]
+  createMany?: Prisma.ActivityCreateManyStartedByInputEnvelope
+  set?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  disconnect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  delete?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  update?: Prisma.ActivityUpdateWithWhereUniqueWithoutStartedByInput | Prisma.ActivityUpdateWithWhereUniqueWithoutStartedByInput[]
+  updateMany?: Prisma.ActivityUpdateManyWithWhereWithoutStartedByInput | Prisma.ActivityUpdateManyWithWhereWithoutStartedByInput[]
+  deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
+}
+
+export type ActivityUpdateManyWithoutCompletedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutCompletedByInput, Prisma.ActivityUncheckedCreateWithoutCompletedByInput> | Prisma.ActivityCreateWithoutCompletedByInput[] | Prisma.ActivityUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutCompletedByInput | Prisma.ActivityCreateOrConnectWithoutCompletedByInput[]
+  upsert?: Prisma.ActivityUpsertWithWhereUniqueWithoutCompletedByInput | Prisma.ActivityUpsertWithWhereUniqueWithoutCompletedByInput[]
+  createMany?: Prisma.ActivityCreateManyCompletedByInputEnvelope
+  set?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  disconnect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  delete?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  update?: Prisma.ActivityUpdateWithWhereUniqueWithoutCompletedByInput | Prisma.ActivityUpdateWithWhereUniqueWithoutCompletedByInput[]
+  updateMany?: Prisma.ActivityUpdateManyWithWhereWithoutCompletedByInput | Prisma.ActivityUpdateManyWithWhereWithoutCompletedByInput[]
+  deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
+}
+
+export type ActivityUncheckedUpdateManyWithoutStartedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutStartedByInput, Prisma.ActivityUncheckedCreateWithoutStartedByInput> | Prisma.ActivityCreateWithoutStartedByInput[] | Prisma.ActivityUncheckedCreateWithoutStartedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutStartedByInput | Prisma.ActivityCreateOrConnectWithoutStartedByInput[]
+  upsert?: Prisma.ActivityUpsertWithWhereUniqueWithoutStartedByInput | Prisma.ActivityUpsertWithWhereUniqueWithoutStartedByInput[]
+  createMany?: Prisma.ActivityCreateManyStartedByInputEnvelope
+  set?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  disconnect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  delete?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  update?: Prisma.ActivityUpdateWithWhereUniqueWithoutStartedByInput | Prisma.ActivityUpdateWithWhereUniqueWithoutStartedByInput[]
+  updateMany?: Prisma.ActivityUpdateManyWithWhereWithoutStartedByInput | Prisma.ActivityUpdateManyWithWhereWithoutStartedByInput[]
+  deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
+}
+
+export type ActivityUncheckedUpdateManyWithoutCompletedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutCompletedByInput, Prisma.ActivityUncheckedCreateWithoutCompletedByInput> | Prisma.ActivityCreateWithoutCompletedByInput[] | Prisma.ActivityUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutCompletedByInput | Prisma.ActivityCreateOrConnectWithoutCompletedByInput[]
+  upsert?: Prisma.ActivityUpsertWithWhereUniqueWithoutCompletedByInput | Prisma.ActivityUpsertWithWhereUniqueWithoutCompletedByInput[]
+  createMany?: Prisma.ActivityCreateManyCompletedByInputEnvelope
+  set?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  disconnect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  delete?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  connect?: Prisma.ActivityWhereUniqueInput | Prisma.ActivityWhereUniqueInput[]
+  update?: Prisma.ActivityUpdateWithWhereUniqueWithoutCompletedByInput | Prisma.ActivityUpdateWithWhereUniqueWithoutCompletedByInput[]
+  updateMany?: Prisma.ActivityUpdateManyWithWhereWithoutCompletedByInput | Prisma.ActivityUpdateManyWithWhereWithoutCompletedByInput[]
+  deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
 }
 
 export type ActivityCreateNestedManyWithoutCompanyInput = {
@@ -1358,6 +1490,263 @@ export type ActivityUpdateOneWithoutDailyReportEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutDailyReportEntriesInput, Prisma.ActivityUpdateWithoutDailyReportEntriesInput>, Prisma.ActivityUncheckedUpdateWithoutDailyReportEntriesInput>
 }
 
+export type ActivityCreateWithoutStartedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutActivitiesInput
+  stage?: Prisma.ImplementationStageCreateNestedOneWithoutActivitiesInput
+  sourceActivity?: Prisma.TemplateActivityCreateNestedOneWithoutActivitiesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutActivitiesInput
+  unit?: Prisma.UnitCreateNestedOneWithoutActivitiesInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialActivitiesInput
+  requirements?: Prisma.ImplementationRequirementCreateNestedManyWithoutActivityInput
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotCreateNestedManyWithoutActivityInput
+  placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
+  evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
+  responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
+  predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
+  successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
+}
+
+export type ActivityUncheckedCreateWithoutStartedByInput = {
+  id?: string
+  implementationId?: string | null
+  stageId?: string | null
+  sourceActivityId?: string | null
+  companyId?: string | null
+  unitId?: string | null
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  completedById?: string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requirements?: Prisma.ImplementationRequirementUncheckedCreateNestedManyWithoutActivityInput
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedCreateNestedManyWithoutActivityInput
+  placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
+  evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
+  responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
+  predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+  successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+}
+
+export type ActivityCreateOrConnectWithoutStartedByInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutStartedByInput, Prisma.ActivityUncheckedCreateWithoutStartedByInput>
+}
+
+export type ActivityCreateManyStartedByInputEnvelope = {
+  data: Prisma.ActivityCreateManyStartedByInput | Prisma.ActivityCreateManyStartedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ActivityCreateWithoutCompletedByInput = {
+  id?: string
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  implementation?: Prisma.ImplementationCreateNestedOneWithoutActivitiesInput
+  stage?: Prisma.ImplementationStageCreateNestedOneWithoutActivitiesInput
+  sourceActivity?: Prisma.TemplateActivityCreateNestedOneWithoutActivitiesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutActivitiesInput
+  unit?: Prisma.UnitCreateNestedOneWithoutActivitiesInput
+  initialProvider?: Prisma.ProviderCreateNestedOneWithoutInitialActivitiesInput
+  requirements?: Prisma.ImplementationRequirementCreateNestedManyWithoutActivityInput
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotCreateNestedManyWithoutActivityInput
+  placements?: Prisma.ActivityPlacementCreateNestedManyWithoutActivityInput
+  evidences?: Prisma.ActivityEvidenceCreateNestedManyWithoutActivityInput
+  responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
+  predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
+  successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+}
+
+export type ActivityUncheckedCreateWithoutCompletedByInput = {
+  id?: string
+  implementationId?: string | null
+  stageId?: string | null
+  sourceActivityId?: string | null
+  companyId?: string | null
+  unitId?: string | null
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  startedById?: string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requirements?: Prisma.ImplementationRequirementUncheckedCreateNestedManyWithoutActivityInput
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedCreateNestedManyWithoutActivityInput
+  placements?: Prisma.ActivityPlacementUncheckedCreateNestedManyWithoutActivityInput
+  evidences?: Prisma.ActivityEvidenceUncheckedCreateNestedManyWithoutActivityInput
+  responses?: Prisma.ActivityFieldResponseUncheckedCreateNestedManyWithoutActivityInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedCreateNestedManyWithoutActivityInput
+  predecessors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+  successors?: Prisma.ActivityDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+}
+
+export type ActivityCreateOrConnectWithoutCompletedByInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutCompletedByInput, Prisma.ActivityUncheckedCreateWithoutCompletedByInput>
+}
+
+export type ActivityCreateManyCompletedByInputEnvelope = {
+  data: Prisma.ActivityCreateManyCompletedByInput | Prisma.ActivityCreateManyCompletedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ActivityUpsertWithWhereUniqueWithoutStartedByInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  update: Prisma.XOR<Prisma.ActivityUpdateWithoutStartedByInput, Prisma.ActivityUncheckedUpdateWithoutStartedByInput>
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutStartedByInput, Prisma.ActivityUncheckedCreateWithoutStartedByInput>
+}
+
+export type ActivityUpdateWithWhereUniqueWithoutStartedByInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  data: Prisma.XOR<Prisma.ActivityUpdateWithoutStartedByInput, Prisma.ActivityUncheckedUpdateWithoutStartedByInput>
+}
+
+export type ActivityUpdateManyWithWhereWithoutStartedByInput = {
+  where: Prisma.ActivityScalarWhereInput
+  data: Prisma.XOR<Prisma.ActivityUpdateManyMutationInput, Prisma.ActivityUncheckedUpdateManyWithoutStartedByInput>
+}
+
+export type ActivityScalarWhereInput = {
+  AND?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
+  OR?: Prisma.ActivityScalarWhereInput[]
+  NOT?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Activity"> | string
+  implementationId?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  stageId?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  sourceActivityId?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  companyId?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  unitId?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  name?: Prisma.StringFilter<"Activity"> | string
+  description?: Prisma.StringNullableFilter<"Activity"> | string | null
+  order?: Prisma.IntFilter<"Activity"> | number
+  status?: Prisma.EnumImplementationWorkStatusFilter<"Activity"> | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  startedById?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  completedById?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  plannedStartAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  plannedEndAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
+  plannedDurationDays?: Prisma.IntNullableFilter<"Activity"> | number | null
+  planningNotes?: Prisma.StringNullableFilter<"Activity"> | string | null
+  unitName?: Prisma.StringNullableFilter<"Activity"> | string | null
+  companyTradeName?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressZipCode?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressStreet?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressNumber?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressComplement?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressNeighborhood?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressCity?: Prisma.StringNullableFilter<"Activity"> | string | null
+  addressState?: Prisma.StringNullableFilter<"Activity"> | string | null
+  initialProviderId?: Prisma.UuidNullableFilter<"Activity"> | string | null
+  initialProviderName?: Prisma.StringNullableFilter<"Activity"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
+}
+
+export type ActivityUpsertWithWhereUniqueWithoutCompletedByInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  update: Prisma.XOR<Prisma.ActivityUpdateWithoutCompletedByInput, Prisma.ActivityUncheckedUpdateWithoutCompletedByInput>
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutCompletedByInput, Prisma.ActivityUncheckedCreateWithoutCompletedByInput>
+}
+
+export type ActivityUpdateWithWhereUniqueWithoutCompletedByInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  data: Prisma.XOR<Prisma.ActivityUpdateWithoutCompletedByInput, Prisma.ActivityUncheckedUpdateWithoutCompletedByInput>
+}
+
+export type ActivityUpdateManyWithWhereWithoutCompletedByInput = {
+  where: Prisma.ActivityScalarWhereInput
+  data: Prisma.XOR<Prisma.ActivityUpdateManyMutationInput, Prisma.ActivityUncheckedUpdateManyWithoutCompletedByInput>
+}
+
 export type ActivityCreateWithoutCompanyInput = {
   id?: string
   name: string
@@ -1396,6 +1785,8 @@ export type ActivityCreateWithoutCompanyInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutCompanyInput = {
@@ -1410,6 +1801,8 @@ export type ActivityUncheckedCreateWithoutCompanyInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -1464,41 +1857,6 @@ export type ActivityUpdateManyWithWhereWithoutCompanyInput = {
   data: Prisma.XOR<Prisma.ActivityUpdateManyMutationInput, Prisma.ActivityUncheckedUpdateManyWithoutCompanyInput>
 }
 
-export type ActivityScalarWhereInput = {
-  AND?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
-  OR?: Prisma.ActivityScalarWhereInput[]
-  NOT?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Activity"> | string
-  implementationId?: Prisma.UuidNullableFilter<"Activity"> | string | null
-  stageId?: Prisma.UuidNullableFilter<"Activity"> | string | null
-  sourceActivityId?: Prisma.UuidNullableFilter<"Activity"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"Activity"> | string | null
-  unitId?: Prisma.UuidNullableFilter<"Activity"> | string | null
-  name?: Prisma.StringFilter<"Activity"> | string
-  description?: Prisma.StringNullableFilter<"Activity"> | string | null
-  order?: Prisma.IntFilter<"Activity"> | number
-  status?: Prisma.EnumImplementationWorkStatusFilter<"Activity"> | $Enums.ImplementationWorkStatus
-  startedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
-  completedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
-  plannedStartAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
-  plannedEndAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
-  plannedDurationDays?: Prisma.IntNullableFilter<"Activity"> | number | null
-  planningNotes?: Prisma.StringNullableFilter<"Activity"> | string | null
-  unitName?: Prisma.StringNullableFilter<"Activity"> | string | null
-  companyTradeName?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressZipCode?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressStreet?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressNumber?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressComplement?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressNeighborhood?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressCity?: Prisma.StringNullableFilter<"Activity"> | string | null
-  addressState?: Prisma.StringNullableFilter<"Activity"> | string | null
-  initialProviderId?: Prisma.UuidNullableFilter<"Activity"> | string | null
-  initialProviderName?: Prisma.StringNullableFilter<"Activity"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
-}
-
 export type ActivityCreateWithoutInitialProviderInput = {
   id?: string
   name: string
@@ -1537,6 +1895,8 @@ export type ActivityCreateWithoutInitialProviderInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutInitialProviderInput = {
@@ -1552,6 +1912,8 @@ export type ActivityUncheckedCreateWithoutInitialProviderInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -1643,6 +2005,8 @@ export type ActivityCreateWithoutUnitInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutUnitInput = {
@@ -1657,6 +2021,8 @@ export type ActivityUncheckedCreateWithoutUnitInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -1749,6 +2115,8 @@ export type ActivityCreateWithoutSourceActivityInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutSourceActivityInput = {
@@ -1763,6 +2131,8 @@ export type ActivityUncheckedCreateWithoutSourceActivityInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -1855,6 +2225,8 @@ export type ActivityCreateWithoutImplementationInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutImplementationInput = {
@@ -1869,6 +2241,8 @@ export type ActivityUncheckedCreateWithoutImplementationInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -1961,6 +2335,8 @@ export type ActivityCreateWithoutStageInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutStageInput = {
@@ -1975,6 +2351,8 @@ export type ActivityUncheckedCreateWithoutStageInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -2067,6 +2445,8 @@ export type ActivityCreateWithoutSuccessorsInput = {
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutSuccessorsInput = {
@@ -2082,6 +2462,8 @@ export type ActivityUncheckedCreateWithoutSuccessorsInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -2152,6 +2534,8 @@ export type ActivityCreateWithoutPredecessorsInput = {
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutPredecessorsInput = {
@@ -2167,6 +2551,8 @@ export type ActivityUncheckedCreateWithoutPredecessorsInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -2248,6 +2634,8 @@ export type ActivityUpdateWithoutSuccessorsInput = {
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutSuccessorsInput = {
@@ -2263,6 +2651,8 @@ export type ActivityUncheckedUpdateWithoutSuccessorsInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2339,6 +2729,8 @@ export type ActivityUpdateWithoutPredecessorsInput = {
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutPredecessorsInput = {
@@ -2354,6 +2746,8 @@ export type ActivityUncheckedUpdateWithoutPredecessorsInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2419,6 +2813,8 @@ export type ActivityCreateWithoutAssignmentsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutAssignmentsInput = {
@@ -2434,6 +2830,8 @@ export type ActivityUncheckedCreateWithoutAssignmentsInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -2515,6 +2913,8 @@ export type ActivityUpdateWithoutAssignmentsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutAssignmentsInput = {
@@ -2530,6 +2930,8 @@ export type ActivityUncheckedUpdateWithoutAssignmentsInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2595,6 +2997,8 @@ export type ActivityCreateWithoutPlacementsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutPlacementsInput = {
@@ -2610,6 +3014,8 @@ export type ActivityUncheckedCreateWithoutPlacementsInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -2691,6 +3097,8 @@ export type ActivityUpdateWithoutPlacementsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutPlacementsInput = {
@@ -2706,6 +3114,8 @@ export type ActivityUncheckedUpdateWithoutPlacementsInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2771,6 +3181,8 @@ export type ActivityCreateWithoutEvidencesInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutEvidencesInput = {
@@ -2786,6 +3198,8 @@ export type ActivityUncheckedCreateWithoutEvidencesInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -2867,6 +3281,8 @@ export type ActivityUpdateWithoutEvidencesInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutEvidencesInput = {
@@ -2882,6 +3298,8 @@ export type ActivityUncheckedUpdateWithoutEvidencesInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2947,6 +3365,8 @@ export type ActivityCreateWithoutResponsesInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutResponsesInput = {
@@ -2962,6 +3382,8 @@ export type ActivityUncheckedCreateWithoutResponsesInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3043,6 +3465,8 @@ export type ActivityUpdateWithoutResponsesInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutResponsesInput = {
@@ -3058,6 +3482,8 @@ export type ActivityUncheckedUpdateWithoutResponsesInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3123,6 +3549,8 @@ export type ActivityCreateWithoutRequirementsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutRequirementsInput = {
@@ -3138,6 +3566,8 @@ export type ActivityUncheckedCreateWithoutRequirementsInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3219,6 +3649,8 @@ export type ActivityUpdateWithoutRequirementsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutRequirementsInput = {
@@ -3234,6 +3666,8 @@ export type ActivityUncheckedUpdateWithoutRequirementsInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3299,6 +3733,8 @@ export type ActivityCreateWithoutFormSnapshotsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutFormSnapshotsInput = {
@@ -3314,6 +3750,8 @@ export type ActivityUncheckedCreateWithoutFormSnapshotsInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3395,6 +3833,8 @@ export type ActivityUpdateWithoutFormSnapshotsInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutFormSnapshotsInput = {
@@ -3410,6 +3850,8 @@ export type ActivityUncheckedUpdateWithoutFormSnapshotsInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3475,6 +3917,8 @@ export type ActivityCreateWithoutDailyReportEntriesInput = {
   responses?: Prisma.ActivityFieldResponseCreateNestedManyWithoutActivityInput
   predecessors?: Prisma.ActivityDependencyCreateNestedManyWithoutSuccessorInput
   successors?: Prisma.ActivityDependencyCreateNestedManyWithoutPredecessorInput
+  startedBy?: Prisma.UserCreateNestedOneWithoutStartedActivitiesInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedActivitiesInput
 }
 
 export type ActivityUncheckedCreateWithoutDailyReportEntriesInput = {
@@ -3490,6 +3934,8 @@ export type ActivityUncheckedCreateWithoutDailyReportEntriesInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3571,6 +4017,8 @@ export type ActivityUpdateWithoutDailyReportEntriesInput = {
   responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutDailyReportEntriesInput = {
@@ -3586,6 +4034,8 @@ export type ActivityUncheckedUpdateWithoutDailyReportEntriesInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3613,6 +4063,306 @@ export type ActivityUncheckedUpdateWithoutDailyReportEntriesInput = {
   successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
 }
 
+export type ActivityCreateManyStartedByInput = {
+  id?: string
+  implementationId?: string | null
+  stageId?: string | null
+  sourceActivityId?: string | null
+  companyId?: string | null
+  unitId?: string | null
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  completedById?: string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ActivityCreateManyCompletedByInput = {
+  id?: string
+  implementationId?: string | null
+  stageId?: string | null
+  sourceActivityId?: string | null
+  companyId?: string | null
+  unitId?: string | null
+  name: string
+  description?: string | null
+  order?: number
+  status?: $Enums.ImplementationWorkStatus
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  startedById?: string | null
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  plannedDurationDays?: number | null
+  planningNotes?: string | null
+  unitName?: string | null
+  companyTradeName?: string | null
+  addressZipCode?: string | null
+  addressStreet?: string | null
+  addressNumber?: string | null
+  addressComplement?: string | null
+  addressNeighborhood?: string | null
+  addressCity?: string | null
+  addressState?: string | null
+  initialProviderId?: string | null
+  initialProviderName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ActivityUpdateWithoutStartedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  implementation?: Prisma.ImplementationUpdateOneWithoutActivitiesNestedInput
+  stage?: Prisma.ImplementationStageUpdateOneWithoutActivitiesNestedInput
+  sourceActivity?: Prisma.TemplateActivityUpdateOneWithoutActivitiesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutActivitiesNestedInput
+  unit?: Prisma.UnitUpdateOneWithoutActivitiesNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialActivitiesNestedInput
+  requirements?: Prisma.ImplementationRequirementUpdateManyWithoutActivityNestedInput
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUpdateManyWithoutActivityNestedInput
+  placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
+  evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
+  responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
+  predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
+  successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
+}
+
+export type ActivityUncheckedUpdateWithoutStartedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requirements?: Prisma.ImplementationRequirementUncheckedUpdateManyWithoutActivityNestedInput
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedUpdateManyWithoutActivityNestedInput
+  placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
+  evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
+  responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
+  predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+  successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+}
+
+export type ActivityUncheckedUpdateManyWithoutStartedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ActivityUpdateWithoutCompletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  implementation?: Prisma.ImplementationUpdateOneWithoutActivitiesNestedInput
+  stage?: Prisma.ImplementationStageUpdateOneWithoutActivitiesNestedInput
+  sourceActivity?: Prisma.TemplateActivityUpdateOneWithoutActivitiesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutActivitiesNestedInput
+  unit?: Prisma.UnitUpdateOneWithoutActivitiesNestedInput
+  initialProvider?: Prisma.ProviderUpdateOneWithoutInitialActivitiesNestedInput
+  requirements?: Prisma.ImplementationRequirementUpdateManyWithoutActivityNestedInput
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUpdateManyWithoutActivityNestedInput
+  placements?: Prisma.ActivityPlacementUpdateManyWithoutActivityNestedInput
+  evidences?: Prisma.ActivityEvidenceUpdateManyWithoutActivityNestedInput
+  responses?: Prisma.ActivityFieldResponseUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
+  predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
+  successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+}
+
+export type ActivityUncheckedUpdateWithoutCompletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requirements?: Prisma.ImplementationRequirementUncheckedUpdateManyWithoutActivityNestedInput
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+  formSnapshots?: Prisma.ImplementationFormSnapshotUncheckedUpdateManyWithoutActivityNestedInput
+  placements?: Prisma.ActivityPlacementUncheckedUpdateManyWithoutActivityNestedInput
+  evidences?: Prisma.ActivityEvidenceUncheckedUpdateManyWithoutActivityNestedInput
+  responses?: Prisma.ActivityFieldResponseUncheckedUpdateManyWithoutActivityNestedInput
+  dailyReportEntries?: Prisma.DailyReportActivityUncheckedUpdateManyWithoutActivityNestedInput
+  predecessors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+  successors?: Prisma.ActivityDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+}
+
+export type ActivityUncheckedUpdateManyWithoutCompletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  implementationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  planningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyTradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressZipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressComplement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressNeighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialProviderName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ActivityCreateManyCompanyInput = {
   id?: string
   implementationId?: string | null
@@ -3625,6 +4375,8 @@ export type ActivityCreateManyCompanyInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3682,6 +4434,8 @@ export type ActivityUpdateWithoutCompanyInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutCompanyInput = {
@@ -3696,6 +4450,8 @@ export type ActivityUncheckedUpdateWithoutCompanyInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3736,6 +4492,8 @@ export type ActivityUncheckedUpdateManyWithoutCompanyInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3768,6 +4526,8 @@ export type ActivityCreateManyInitialProviderInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3824,6 +4584,8 @@ export type ActivityUpdateWithoutInitialProviderInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutInitialProviderInput = {
@@ -3839,6 +4601,8 @@ export type ActivityUncheckedUpdateWithoutInitialProviderInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3879,6 +4643,8 @@ export type ActivityUncheckedUpdateManyWithoutInitialProviderInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3909,6 +4675,8 @@ export type ActivityCreateManyUnitInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -3966,6 +4734,8 @@ export type ActivityUpdateWithoutUnitInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutUnitInput = {
@@ -3980,6 +4750,8 @@ export type ActivityUncheckedUpdateWithoutUnitInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4020,6 +4792,8 @@ export type ActivityUncheckedUpdateManyWithoutUnitInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4051,6 +4825,8 @@ export type ActivityCreateManySourceActivityInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -4108,6 +4884,8 @@ export type ActivityUpdateWithoutSourceActivityInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutSourceActivityInput = {
@@ -4122,6 +4900,8 @@ export type ActivityUncheckedUpdateWithoutSourceActivityInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4162,6 +4942,8 @@ export type ActivityUncheckedUpdateManyWithoutSourceActivityInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4193,6 +4975,8 @@ export type ActivityCreateManyImplementationInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -4250,6 +5034,8 @@ export type ActivityUpdateWithoutImplementationInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutImplementationInput = {
@@ -4264,6 +5050,8 @@ export type ActivityUncheckedUpdateWithoutImplementationInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4304,6 +5092,8 @@ export type ActivityUncheckedUpdateManyWithoutImplementationInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4335,6 +5125,8 @@ export type ActivityCreateManyStageInput = {
   status?: $Enums.ImplementationWorkStatus
   startedAt?: Date | string | null
   completedAt?: Date | string | null
+  startedById?: string | null
+  completedById?: string | null
   plannedStartAt?: Date | string | null
   plannedEndAt?: Date | string | null
   plannedDurationDays?: number | null
@@ -4392,6 +5184,8 @@ export type ActivityUpdateWithoutStageInput = {
   dailyReportEntries?: Prisma.DailyReportActivityUpdateManyWithoutActivityNestedInput
   predecessors?: Prisma.ActivityDependencyUpdateManyWithoutSuccessorNestedInput
   successors?: Prisma.ActivityDependencyUpdateManyWithoutPredecessorNestedInput
+  startedBy?: Prisma.UserUpdateOneWithoutStartedActivitiesNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedActivitiesNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutStageInput = {
@@ -4406,6 +5200,8 @@ export type ActivityUncheckedUpdateWithoutStageInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4446,6 +5242,8 @@ export type ActivityUncheckedUpdateManyWithoutStageInput = {
   status?: Prisma.EnumImplementationWorkStatusFieldUpdateOperationsInput | $Enums.ImplementationWorkStatus
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plannedDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4581,6 +5379,8 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  startedById?: boolean
+  completedById?: boolean
   plannedStartAt?: boolean
   plannedEndAt?: boolean
   plannedDurationDays?: boolean
@@ -4613,6 +5413,8 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   dailyReportEntries?: boolean | Prisma.Activity$dailyReportEntriesArgs<ExtArgs>
   predecessors?: boolean | Prisma.Activity$predecessorsArgs<ExtArgs>
   successors?: boolean | Prisma.Activity$successorsArgs<ExtArgs>
+  startedBy?: boolean | Prisma.Activity$startedByArgs<ExtArgs>
+  completedBy?: boolean | Prisma.Activity$completedByArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["activity"]>
 
@@ -4629,6 +5431,8 @@ export type ActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  startedById?: boolean
+  completedById?: boolean
   plannedStartAt?: boolean
   plannedEndAt?: boolean
   plannedDurationDays?: boolean
@@ -4652,6 +5456,8 @@ export type ActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   company?: boolean | Prisma.Activity$companyArgs<ExtArgs>
   unit?: boolean | Prisma.Activity$unitArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Activity$initialProviderArgs<ExtArgs>
+  startedBy?: boolean | Prisma.Activity$startedByArgs<ExtArgs>
+  completedBy?: boolean | Prisma.Activity$completedByArgs<ExtArgs>
 }, ExtArgs["result"]["activity"]>
 
 export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -4667,6 +5473,8 @@ export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  startedById?: boolean
+  completedById?: boolean
   plannedStartAt?: boolean
   plannedEndAt?: boolean
   plannedDurationDays?: boolean
@@ -4690,6 +5498,8 @@ export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   company?: boolean | Prisma.Activity$companyArgs<ExtArgs>
   unit?: boolean | Prisma.Activity$unitArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Activity$initialProviderArgs<ExtArgs>
+  startedBy?: boolean | Prisma.Activity$startedByArgs<ExtArgs>
+  completedBy?: boolean | Prisma.Activity$completedByArgs<ExtArgs>
 }, ExtArgs["result"]["activity"]>
 
 export type ActivitySelectScalar = {
@@ -4705,6 +5515,8 @@ export type ActivitySelectScalar = {
   status?: boolean
   startedAt?: boolean
   completedAt?: boolean
+  startedById?: boolean
+  completedById?: boolean
   plannedStartAt?: boolean
   plannedEndAt?: boolean
   plannedDurationDays?: boolean
@@ -4724,7 +5536,7 @@ export type ActivitySelectScalar = {
   updatedAt?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "implementationId" | "stageId" | "sourceActivityId" | "companyId" | "unitId" | "name" | "description" | "order" | "status" | "startedAt" | "completedAt" | "plannedStartAt" | "plannedEndAt" | "plannedDurationDays" | "planningNotes" | "unitName" | "companyTradeName" | "addressZipCode" | "addressStreet" | "addressNumber" | "addressComplement" | "addressNeighborhood" | "addressCity" | "addressState" | "initialProviderId" | "initialProviderName" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "implementationId" | "stageId" | "sourceActivityId" | "companyId" | "unitId" | "name" | "description" | "order" | "status" | "startedAt" | "completedAt" | "startedById" | "completedById" | "plannedStartAt" | "plannedEndAt" | "plannedDurationDays" | "planningNotes" | "unitName" | "companyTradeName" | "addressZipCode" | "addressStreet" | "addressNumber" | "addressComplement" | "addressNeighborhood" | "addressCity" | "addressState" | "initialProviderId" | "initialProviderName" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   implementation?: boolean | Prisma.Activity$implementationArgs<ExtArgs>
   stage?: boolean | Prisma.Activity$stageArgs<ExtArgs>
@@ -4741,6 +5553,8 @@ export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   dailyReportEntries?: boolean | Prisma.Activity$dailyReportEntriesArgs<ExtArgs>
   predecessors?: boolean | Prisma.Activity$predecessorsArgs<ExtArgs>
   successors?: boolean | Prisma.Activity$successorsArgs<ExtArgs>
+  startedBy?: boolean | Prisma.Activity$startedByArgs<ExtArgs>
+  completedBy?: boolean | Prisma.Activity$completedByArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ActivityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4750,6 +5564,8 @@ export type ActivityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   company?: boolean | Prisma.Activity$companyArgs<ExtArgs>
   unit?: boolean | Prisma.Activity$unitArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Activity$initialProviderArgs<ExtArgs>
+  startedBy?: boolean | Prisma.Activity$startedByArgs<ExtArgs>
+  completedBy?: boolean | Prisma.Activity$completedByArgs<ExtArgs>
 }
 export type ActivityIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   implementation?: boolean | Prisma.Activity$implementationArgs<ExtArgs>
@@ -4758,6 +5574,8 @@ export type ActivityIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   company?: boolean | Prisma.Activity$companyArgs<ExtArgs>
   unit?: boolean | Prisma.Activity$unitArgs<ExtArgs>
   initialProvider?: boolean | Prisma.Activity$initialProviderArgs<ExtArgs>
+  startedBy?: boolean | Prisma.Activity$startedByArgs<ExtArgs>
+  completedBy?: boolean | Prisma.Activity$completedByArgs<ExtArgs>
 }
 
 export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4778,6 +5596,8 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     dailyReportEntries: Prisma.$DailyReportActivityPayload<ExtArgs>[]
     predecessors: Prisma.$ActivityDependencyPayload<ExtArgs>[]
     successors: Prisma.$ActivityDependencyPayload<ExtArgs>[]
+    startedBy: Prisma.$UserPayload<ExtArgs> | null
+    completedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4792,6 +5612,11 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     status: $Enums.ImplementationWorkStatus
     startedAt: Date | null
     completedAt: Date | null
+    /**
+     * Quem iniciou e quem concluiu a execução (data e hora em startedAt/completedAt).
+     */
+    startedById: string | null
+    completedById: string | null
     plannedStartAt: Date | null
     plannedEndAt: Date | null
     plannedDurationDays: number | null
@@ -5218,6 +6043,8 @@ export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends runtime
   dailyReportEntries<T extends Prisma.Activity$dailyReportEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$dailyReportEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyReportActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   predecessors<T extends Prisma.Activity$predecessorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$predecessorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   successors<T extends Prisma.Activity$successorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$successorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  startedBy<T extends Prisma.Activity$startedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$startedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  completedBy<T extends Prisma.Activity$completedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$completedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5259,6 +6086,8 @@ export interface ActivityFieldRefs {
   readonly status: Prisma.FieldRef<"Activity", 'ImplementationWorkStatus'>
   readonly startedAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"Activity", 'DateTime'>
+  readonly startedById: Prisma.FieldRef<"Activity", 'String'>
+  readonly completedById: Prisma.FieldRef<"Activity", 'String'>
   readonly plannedStartAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly plannedEndAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly plannedDurationDays: Prisma.FieldRef<"Activity", 'Int'>
@@ -6004,6 +6833,44 @@ export type Activity$successorsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ActivityDependencyScalarFieldEnum | Prisma.ActivityDependencyScalarFieldEnum[]
+}
+
+/**
+ * Activity.startedBy
+ */
+export type Activity$startedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Activity.completedBy
+ */
+export type Activity$completedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

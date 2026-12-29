@@ -16,6 +16,7 @@
  */
 import "dotenv/config";
 import bcrypt from "bcrypt";
+import { randomBytes } from "node:crypto";
 
 import { assertDisposableDatabase } from "../src/shared/database/database-target.js";
 import { syncPermissionCatalog } from "./seed/access-catalog.js";
@@ -24,17 +25,36 @@ import { seedImplementations } from "./seed/demo/implementations.js";
 import { seedOrganizations } from "./seed/demo/organizations.js";
 import { seedPeople } from "./seed/demo/people.js";
 import { seedTickets } from "./seed/demo/tickets.js";
-import { announceTarget, createSeedClient, requirePassword } from "./seed/runtime.js";
+import { announceTarget, createSeedClient, isHomologSeedTarget, requirePassword } from "./seed/runtime.js";
 
-const demoUrl = process.env.DEMO_DATABASE_URL?.trim();
+/**
+ * Homologação (SEED_DEMO_TARGET=homolog): mesma operação fictícia em
+ * DATABASE_URL (banco terminado em "_homolog", com MEGA_ENV=homolog), com os
+ * personagens fictícios INATIVOS e senha aleatória descartada: servem de
+ * histórico (responsáveis, autores), ninguém entra com eles. Os participantes
+ * do piloto recebem contas individuais por scripts/pilot-users.ts.
+ */
+const homolog = process.env.SEED_DEMO_TARGET?.trim() === "homolog";
+
+const demoUrl = (homolog ? process.env.DATABASE_URL : process.env.DEMO_DATABASE_URL)?.trim();
 if (!demoUrl) {
-  throw new Error("DEMO_DATABASE_URL não definida. Configure um banco isolado terminado em _demo (ex.: .../mega_demo).");
+  throw new Error(
+    homolog
+      ? "DATABASE_URL não definida (banco de homologação terminado em _homolog)."
+      : "DEMO_DATABASE_URL não definida. Configure um banco isolado terminado em _demo (ex.: .../mega_demo).",
+  );
 }
-assertDisposableDatabase(demoUrl, "demo", { developmentUrl: process.env.DATABASE_URL, variableName: "DEMO_DATABASE_URL" });
-announceTarget("seed de demonstração", demoUrl);
+if (homolog) {
+  assertDisposableDatabase(demoUrl, "homolog", { variableName: "DATABASE_URL" });
+  if (!isHomologSeedTarget(demoUrl)) throw new Error("Seed de homologação exige MEGA_ENV=homolog e banco terminado em _homolog.");
+  if (!process.env.FILE_STORAGE_PATH?.trim()) throw new Error("FILE_STORAGE_PATH não definida (armazenamento exclusivo da homologação).");
+} else {
+  assertDisposableDatabase(demoUrl, "demo", { developmentUrl: process.env.DATABASE_URL, variableName: "DEMO_DATABASE_URL" });
+}
+announceTarget(homolog ? "dados fictícios da homologação" : "seed de demonstração", demoUrl);
 
 // Arquivos de demonstração ficam separados dos arquivos do banco de desenvolvimento.
-process.env.FILE_STORAGE_PATH = process.env.DEMO_FILE_STORAGE_PATH?.trim() || "storage-demo";
+if (!homolog) process.env.FILE_STORAGE_PATH = process.env.DEMO_FILE_STORAGE_PATH?.trim() || "storage-demo";
 
 const referenceDate = process.env.DEMO_REFERENCE_DATE?.trim();
 if (referenceDate && !/^\d{4}-\d{2}-\d{2}$/.test(referenceDate)) {
@@ -44,8 +64,10 @@ if (referenceDate && !/^\d{4}-\d{2}-\d{2}$/.test(referenceDate)) {
 const prisma = createSeedClient(demoUrl);
 
 async function main() {
-  const password = requirePassword("DEMO_USER_PASSWORD", "todos os usuários de demonstração");
+  // Homologação: senha aleatória nunca exibida nem gravada em claro.
+  const password = homolog ? randomBytes(32).toString("base64url") : requirePassword("DEMO_USER_PASSWORD", "todos os usuários de demonstração");
   const ctx = new DemoContext(prisma, await bcrypt.hash(password, 12), referenceDate || undefined);
+  ctx.inactivePersonas = homolog;
   console.info(`Data de referência ("hoje") da demonstração: ${ctx.referenceDate}`);
 
   const catalog = await syncPermissionCatalog(prisma);

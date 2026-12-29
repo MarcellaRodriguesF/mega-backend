@@ -11,7 +11,7 @@ import type { StorageContext } from "./storage.types.js";
  * continuam no histórico — referencia mais o arquivo.
  */
 export async function countStorageReferences(storageKey: string) {
-  const [providerDocuments, unitDocuments, implementationDocuments, evidences, dailyReportPhotos, helpImages] = await Promise.all([
+  const [providerDocuments, unitDocuments, implementationDocuments, evidences, dailyReportPhotos, helpImages, ticketAttachments] = await Promise.all([
     prisma.providerDocument.count({ where: { storageKey } }),
     prisma.unitDocument.count({ where: { storageKey } }),
     prisma.implementationDocument.count({ where: { storageKey } }),
@@ -20,8 +20,10 @@ export async function countStorageReferences(storageKey: string) {
     prisma.dailyReportPhoto.count({ where: { storageKey } }),
     // Imagens da Central de Ajuda.
     prisma.helpImage.count({ where: { storageKey } }),
+    // Anexos de chamados.
+    prisma.ticketAttachment.count({ where: { storageKey } }),
   ]);
-  return providerDocuments + unitDocuments + implementationDocuments + evidences + dailyReportPhotos + helpImages;
+  return providerDocuments + unitDocuments + implementationDocuments + evidences + dailyReportPhotos + helpImages + ticketAttachments;
 }
 
 /**

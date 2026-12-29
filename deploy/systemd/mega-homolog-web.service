@@ -1,0 +1,19 @@
+# MODELO — não instalado. Frontend (Next.js) da homologação.
+[Unit]
+Description=MEGA homologação — frontend
+After=network-online.target
+
+[Service]
+Type=simple
+User=mega
+WorkingDirectory=/srv/mega-homolog/web
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npx next start -p 3001 -H 127.0.0.1
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

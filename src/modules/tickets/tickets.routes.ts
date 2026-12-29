@@ -6,9 +6,9 @@ import {
   authorizePermission,
   authorizeTicketCreateStatus,
 } from "../../middlewares/authorization.middleware.js";
-import { uploadSingleFileWithLimit } from "../../middlewares/upload.middleware.js";
+import { uploadSingleFile, uploadSingleFileWithLimit } from "../../middlewares/upload.middleware.js";
 import { PERMISSIONS } from "../authorization/authorization.permissions.js";
-import { TicketsController } from "./tickets.controller.js";
+import { ticketAttachmentsController, TicketsController } from "./tickets.controller.js";
 
 const routes = Router();
 const controller = new TicketsController();
@@ -65,6 +65,21 @@ routes.post(
   authorizePermission(PERMISSIONS.TICKETS_CREATE),
   authorizeTicketCreateStatus(),
   (req, res, next) => controller.create(req, res).catch(next),
+);
+// Anexos (evidências): consultar com OCCURRENCES_ACCESS (todas as rotas);
+// anexar com TICKETS_UPDATE; remover: o service confere autor ou TICKETS_DELETE.
+routes.get("/:id/attachments", (req, res, next) => ticketAttachmentsController.list(req, res).catch(next));
+routes.post(
+  "/:id/attachments",
+  authorizePermission(PERMISSIONS.TICKETS_UPDATE),
+  uploadSingleFile,
+  (req, res, next) => ticketAttachmentsController.create(req, res).catch(next),
+);
+routes.get("/:id/attachments/:attachmentId/file", (req, res, next) => ticketAttachmentsController.file(req, res).catch(next));
+routes.delete(
+  "/:id/attachments/:attachmentId",
+  authorizeAnyPermission([PERMISSIONS.TICKETS_UPDATE, PERMISSIONS.TICKETS_DELETE]),
+  (req, res, next) => ticketAttachmentsController.delete(req, res).catch(next),
 );
 routes.delete(
   "/:id",

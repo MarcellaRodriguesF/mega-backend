@@ -1,3 +1,4 @@
+import { businessTodayIso } from "../../shared/dates/business-date.js";
 /**
  * Diário de Obra (RDO) — regras puras, sem acesso a banco.
  *
@@ -357,7 +358,7 @@ export function describeReportDate(date: Date) {
 
 /** Data de hoje em São Paulo no formato AAAA-MM-DD. */
 export function operationalTodayIso(now = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  return businessTodayIso(now);
 }
 
 /** Diário não pode ser aberto para data futura (o registro é do que aconteceu). */

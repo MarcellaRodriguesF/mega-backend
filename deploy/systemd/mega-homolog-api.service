@@ -1,0 +1,23 @@
+# MODELO — não instalado. API da homologação (processo independente).
+[Unit]
+Description=MEGA homologação — API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mega
+WorkingDirectory=/srv/mega-homolog/api
+EnvironmentFile=/srv/mega-homolog/api/.env
+ExecStart=/usr/bin/node dist/server.js
+Restart=on-failure
+RestartSec=5
+# Encerramento gracioso: a API conclui requisições em até 10 s.
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/srv/mega-homolog/storage
+
+[Install]
+WantedBy=multi-user.target

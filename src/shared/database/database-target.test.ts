@@ -32,6 +32,16 @@ describe("proteção do banco de destino", () => {
     );
   });
 
+  it("banco de ensaio de migrations exige o sufixo _rehearsal e nunca é o banco de origem", () => {
+    const rehearsal = "postgresql://p:x@localhost:5000/mega_rehearsal";
+    assert.doesNotThrow(() => assertDisposableDatabase(rehearsal, "rehearsal", { developmentUrl: dev, variableName: "REHEARSAL_DATABASE_URL" }));
+    assert.throws(() => assertDisposableDatabase(dev, "rehearsal", { developmentUrl: dev, variableName: "REHEARSAL_DATABASE_URL" }), /_rehearsal/);
+    assert.throws(
+      () => assertDisposableDatabase(rehearsal, "rehearsal", { developmentUrl: rehearsal, variableName: "REHEARSAL_DATABASE_URL" }),
+      /mesmo banco/,
+    );
+  });
+
   it("bloqueia ambiente marcado como produção", () => {
     assert.throws(() => assertNotProductionEnvironment("Seed", { NODE_ENV: "production" }), /produção/);
     assert.throws(() => assertNotProductionEnvironment("Seed", { APP_ENV: "Production" }), /produção/);

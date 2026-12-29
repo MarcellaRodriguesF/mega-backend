@@ -5,7 +5,7 @@ import express from "express";
 import cors from "cors";
 import jwt from "jsonwebtoken";
 
-import { durationToMs } from "../../config/env.js";
+import { durationToMs, jwtSecretProblems } from "../../config/env.js";
 import { errorMiddleware } from "../../middlewares/error.middleware.js";
 import { missingPermissions } from "../../modules/authorization/administration.js";
 import {
@@ -18,6 +18,24 @@ import {
 } from "../../modules/auth/auth.tokens.js";
 import { corsOptions, originGuard, securityHeaders } from "./http-security.js";
 import { FixedWindowCounter } from "./rate-limiter.js";
+
+describe("segredos JWT", () => {
+  const strong = "a".repeat(32);
+  const other = "b".repeat(48);
+
+  it("aceita segredos longos e diferentes", () => {
+    assert.deepEqual(jwtSecretProblems(strong, other), []);
+  });
+
+  it("aponta valor de exemplo, tamanho curto e segredos iguais sem expor o valor", () => {
+    const problems = jwtSecretProblems("CHANGE_ME", "curto-demais");
+    assert.equal(problems.length, 2);
+    assert.match(problems[0] ?? "", /JWT_ACCESS_SECRET ainda usa o valor de exemplo/);
+    assert.match(problems[1] ?? "", /JWT_REFRESH_SECRET deve ter pelo menos 32/);
+    assert.ok(problems.every((problem) => !problem.includes("curto-demais")));
+    assert.deepEqual(jwtSecretProblems(other, other), ["JWT_ACCESS_SECRET e JWT_REFRESH_SECRET devem ser diferentes."]);
+  });
+});
 
 describe("delegação de permissões", () => {
   it("aponta somente o que quem age não possui", () => {

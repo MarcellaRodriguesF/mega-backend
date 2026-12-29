@@ -413,3 +413,163 @@ Detalhes em `docs/AUTH-LOGIN-AND-PASSWORD-RESET.md`. Resumo: serviço de e-mail
 `20261228120000_password_reset` (pendente em `mega`); "Manter conectado" via
 claim `pst` do refresh token; novas variáveis `SMTP_*`, `MAIL_FROM`, `APP_URL`,
 `PASSWORD_RESET_*`.
+
+## Adequação técnica — Entrega 1: segurança, dependências e banco (27/12/2026)
+
+### Dependências
+
+- Backend: `zod` 4.6.7, `express` 5.3.0 (leva `body-parser` 2.4.0), `@prisma/client`/`@prisma/adapter-pg`/`prisma` 7.10.1, `nodemailer` 11.4.1 (versão principal nova).
+- Nodemailer 7 → 11, mudanças incompatíveis e impacto no MEGA: v8 renomeia o erro `NoAuth` para `ENOAUTH` (não usado); v9 valida TLS ao buscar conteúdo remoto (a logo é arquivo local); v10 exige Node ≥ 20 e não traz tipos próprios (mantido `@types/nodemailer`); v11 recusa endereços malformados com `EENVELOPE` (destinatários já validados pelo Zod; o remetente padrão `MEGA <no-reply@localhost>` continua aceito). Caminho SMTP validado contra um servidor SMTP local; caixa local validada pelos testes de recuperação de senha.
+- Restam 4 alertas altos no `npm audit` do backend, todos dentro do CLI `prisma` (devDependency): `effect` (ReDoS na leitura de configuração) e `mysql2` (só afeta MySQL). A correção existe apenas no Prisma 8 (versão principal), fora desta entrega.
+
+### Segredos JWT
+
+- Em produção a API não sobe se `JWT_ACCESS_SECRET`/`JWT_REFRESH_SECRET` tiverem menos de 32 caracteres, forem iguais ou usarem o valor de exemplo. Fora de produção, só aviso. A mensagem nunca inclui o valor. Gerar com `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
+
+### Trilha de auditoria (`audit_logs`)
+
+- Módulo `src/modules/audit`. `recordAudit(tx, actor, entradas)` grava na **mesma transação** da alteração: se o registro falhar, a alteração é desfeita, e uma operação recusada não grava nada.
+- Ações registradas: usuários (`USER_CREATED`, `USER_DATA_UPDATED`, `USER_PROFILE_CHANGED`, `USER_STATUS_CHANGED`, `USER_PASSWORD_CHANGED`, `USER_PASSWORD_RESET`), perfis (`ACCESS_PROFILE_CREATED`, `ACCESS_PROFILE_UPDATED`, `ACCESS_PROFILE_PERMISSIONS_CHANGED` com permissões adicionadas/removidas, `ACCESS_PROFILE_STATUS_CHANGED`) e cadastros (`COMPANY_*`, `UNIT_*`, `PROVIDER_*`, `UNIT_CONNECTIVITY_*`: criação, alteração e exclusão/inativação).
+- `changes` guarda só os campos alterados (`{campo: {from, to}}`), a partir de uma lista de permissão por entidade (`audit.views.ts`); senhas, hashes e tokens são descartados mesmo se listados. Troca de senha registra só que ocorreu e por quem.
+- Autor (`actor_user_id`) e IP (`req.ip`, respeitando `TRUST_PROXY`). Contatos de empresa/fornecedor ainda não são auditados.
+- Somente inserção: um gatilho no banco recusa UPDATE/DELETE, exceto anular o autor quando o usuário é removido (FK `ON DELETE SET NULL`).
+- Consulta: `GET /api/v1/audit-logs` (permissão `AUDIT_LOGS_ACCESS`), filtros `entityType`, `entityId`, `actorUserId`, `action`, `from`, `to`; paginação `page`/`pageSize` (máx. 100) no formato `{items, page, pageSize, total, totalPages}`. Ainda sem tela no frontend.
+
+### Permissões sem perfil no banco principal
+
+- As migrations antigas concediam permissões novas só a perfis com **todas** as demais. No banco principal nenhum perfil cumpria isso: 14 permissões (8 das migrations pendentes e 6 já existentes, criadas pela sincronização do seed) não estavam em perfil algum e, pela regra de delegação, não poderiam ser concedidas pela tela. Entre elas, `IMPLEMENTATIONS_RECEIVE`, exigida para alguém ser responsável por implantação.
+- Migration `20261229100000_profile_permission_grants` (somente inserção, idempotente). ADMINISTRADOR recebe todas. ENGENHEIRO recebe concluir implantação, ver/preencher diário, planejar atividades, designar responsável, documentos e confirmar recebimento. EXECUTOR recebe ver/preencher diário e confirmar recebimento. Aprovar/retificar diário, ajustar evolução, configurar diário, Central de Ajuda, receber em nome de outro, excluir chamado e auditoria ficam só com o ADMINISTRADOR, que pode delegar. A matriz do seed (`prisma/seed/access-catalog.ts`) foi alinhada.
+
+### Migrations da entrega
+
+- `20261229090000_admin_audit_logs`: tabela, índices, gatilho e permissão `AUDIT_LOGS_ACCESS`.
+- `20261229100000_profile_permission_grants`: concessões acima.
+- Aplicadas em `mega_test` e `mega_demo`. **Pendentes em `mega`**, junto com as 6 anteriores: ver `docs/MIGRATIONS-MEGA-RUNBOOK.md` (ensaio e roteiro de aplicação).
+
+## Preparação do piloto — Etapa B: correções e funcionalidades (28/12/2026)
+
+### Estratégia de datas
+Fonte única em `src/shared/dates/business-date.ts`: instantes em UTC (ISO com
+"Z"); datas de calendário (colunas DATE) como meia-noite UTC e "AAAA-MM-DD";
+"hoje", atrasos, meses e recortes de período no fuso `America/Sao_Paulo`. As
+funções antigas (`operationalToday`, `operationalTodayIso`, helpers dos
+relatórios) delegam a ela, sem mudar os contratos. A auditoria passou a tratar
+`from`/`to` em "AAAA-MM-DD" como o dia inteiro em Brasília (antes, "até"
+excluía o próprio dia). Os nomes de arquivos exportados usam o dia de Brasília.
+O frontend já exibia datas DATE sem conversão de fuso e instantes no fuso do
+navegador. Causa das duas falhas antigas: os testes calculavam o dia em UTC.
+`src/test/fixed-clock.ts` (`MEGA_TEST_NOW`) fixa o relógio e
+`npm run test:clock` roda os testes sensíveis a data às 23h30, 00h30 e 12h de
+Brasília.
+
+### Processo da API
+- `GET /api/v1/health` (vivacidade) e `GET /api/v1/health/ready` (banco,
+  armazenamento e encerramento; 503 quando não pronta). Sem dados sensíveis.
+- Encerramento gracioso (`src/shared/lifecycle`): SIGTERM/SIGINT → prontidão
+  503, para de aceitar conexões, até 10 s para as requisições em andamento,
+  libera o Prisma e sai. Exceção não capturada encerra com código 1 para o
+  gerenciador reiniciar. `keepAliveTimeout` 65 s para ficar atrás de proxy.
+- Logs estruturados (`src/shared/logging/logger.ts`): JSON por linha em
+  produção ou com `LOG_FORMAT=json`; sem corpos, cookies ou tokens.
+
+### Workers
+`src/workers/worker-runtime.ts`: laço comum (sem sobreposição de execuções,
+falha de uma execução não derruba o worker, encerramento gracioso de até 30 s).
+`src/workers/notifications.worker.ts` é compilado pelo build:
+`npm run start:worker:notifications` (produção) e `npm run worker:notifications`
+(desenvolvimento). O worker de monitoramento usará o mesmo runtime e a mesma
+trava (advisory lock) quando o ICMP for confirmado no servidor.
+
+### Monitoramento da conectividade
+`monitoringEnabled` aceito na criação e edição (`UNITS_ACCESS`). Regra em
+`unit-connectivities.rules.ts`: habilitar exige IP válido (`net.isIP`, público
+ou WAN); `monitoringTargetIp` será o alvo do worker (nunca um nome de host ou
+texto livre).
+
+### Funções profissionais
+Tabela `professional_functions` (nome + `name_key` único sem acento/caixa,
+descrição, ativa) e `users.professional_function_id` (opcional, `ON DELETE
+RESTRICT`). Rotas `/api/v1/professional-functions` (GET/POST/PATCH/DELETE)
+com `USERS_ACCESS`. Nenhuma regra de autorização lê a função. Auditoria:
+`PROFESSIONAL_FUNCTION_*` e `USER_PROFESSIONAL_FUNCTION_CHANGED`. Exposta nos
+usuários, nos executores/supervisor das atividades, nos seletores de
+atribuição e de responsável e nas sugestões de mão de obra do diário.
+
+### Auditoria (tela)
+`/settings/audit-logs` (frontend), com `AUDIT_LOGS_ACCESS`: filtros em drawer
+(módulo, ação, quem realizou, período), paginação da API e detalhe com
+"antes → depois". A auditoria de contatos de empresas e fornecedores continua
+pendente (não necessária ao piloto).
+
+### Outras correções
+- Lista de usuários com ordem determinística (empates de `createdAt` faziam o
+  usuário editado mudar de página).
+- Lint do frontend sem erros: lista de empresas em TanStack Query, sessão
+  inicial sem `setState` síncrono em efeito, variável `module` renomeada.
+
+### Dependências: alertas restantes
+`npm audit` aponta 4 altos, todos dentro do `prisma` CLI (`mysql2` e `effect`),
+presentes na árvore de produção só porque `@prisma/client` declara o CLI como
+dependência opcional. `mysql2` só afeta conexões MySQL (a MEGA usa PostgreSQL
+via `pg`) e `effect` só processa o `prisma.config.ts` local quando o CLI roda.
+Nenhum é alcançável por requisição. Decisão: manter Prisma 7.10.1; o Prisma 8
+(major) fica no backlog com testes de compatibilidade.
+
+### Testes E2E
+Projeto `mega-frontend-e2e` (Playwright 1.66): navegador real contra frontend e
+API em execução, banco `mega_demo` ou homologação (`E2E_TARGET` recusa outros
+alvos). Contas e senhas só por variáveis de ambiente.
+
+## Preparação do piloto — Etapa C: validação funcional (28/12/2026)
+
+Validação ponta a ponta pela interface, com persistência conferida pela API,
+em banco descartável `mega_e2e` (cópia do `mega_demo`, removido ao final;
+`npm run db:e2e -- create|serve|drop --confirm mega_e2e`). Os perfis
+ADMINISTRADOR (49), ENGENHEIRO (41) e EXECUTOR (17) da cópia foram alinhados à
+composição que o `mega` terá após as migrations (o `mega` foi só lido).
+Suíte `mega-frontend-e2e`: 63 testes (desktop e celular). Detalhes no README.
+
+Correções desta etapa:
+- Unidade sem endereço não era criada (422 sem mensagem útil): a tela envia
+  `areaType: null` quando a zona não é escolhida e a validação não aceitava
+  nulo. `units.schemas.ts` trata nulo como "não informado" (padrão do banco).
+- `MegaLoader` renderizava `<main>`: dentro de páginas (estado de carregamento)
+  criava dois landmarks `main`. Passou a `<div role="status">`.
+- Campo de senha com botão "mostrar": o nome acessível incluía "Mostrar senha";
+  agora usa só o rótulo (`aria-labelledby`).
+- Lista de usuários com desempate estável (Etapa B) confirmada pelo E2E.
+
+## Preparação do piloto — Etapa D: fechamento de pendências (28/12/2026)
+
+- **Gestão de acessos:** `ACCESS_MANAGEMENT_PERMISSIONS` (usuários, perfis,
+  auditoria) é um pacote indivisível (`assertAccessManagementBundle`, 422
+  `ACCESS_MANAGEMENT_BUNDLE`) somado à delegação. Migration de dados
+  `20261229140000_access_management_admin_only` retira o pacote de perfis que
+  não sejam o ADMINISTRADOR (com trava contra ficar sem administrador). Na tela
+  de perfis as três permissões são marcadas/desmarcadas juntas.
+- **Catálogo = banco principal:** `BASE_PROFILES.engineer` ganhou
+  `ACTIVITIES_MANAGE`, `IMPLEMENTATIONS_CANCEL`, `SETTINGS_ACCESS` e
+  `TICKETS_MANAGE_REASONS` (já presentes no `mega`). Com isso um banco novo
+  (homologação) tem a mesma matriz que o `mega` terá: 49/39/17.
+- **Atividades:** `canCompleteActivity` aceita o executor atribuído com
+  `ACTIVITIES_EXECUTE`; `activities.started_by_id`/`completed_by_id` gravados
+  no início/conclusão e expostos como `startedBy`/`completedBy`.
+- **Anexos de chamados:** `ticket_attachments` + `ticket-attachments.service.ts`
+  reaproveitando `FileStorageService` (contexto "evidences", assinatura do
+  arquivo, limite `FILE_MAX_SIZE_BYTES`, 20 por chamado), download privado
+  (`private, no-store`, `nosniff`), eventos `ATTACHMENT_ADDED/REMOVED` no
+  histórico, referência na proteção de remoção física. Frontend
+  `TicketAttachments` com `FileUpload` e `DocumentTable` (ganhou `onEdit`
+  opcional e `canDeleteRow`, compatíveis com os usos existentes).
+- **Erros de validação:** `describeApiError` (mensagem com o campo),
+  `applyApiFieldErrors` e `submitWithApiErrors` em `error-messages.ts`; 10
+  formulários passaram a marcar o campo e a não deixar exceção escapar; 33
+  telas usam a mensagem por campo.
+- **Homologação:** tipo de banco `homolog` (nome `_homolog`), seeds aceitos só
+  com `MEGA_ENV=homolog`; `SEED_DEMO_TARGET=homolog` (personagens inativos,
+  senha aleatória); `scripts/pilot-users.ts`; modelos em `deploy/` e scripts de
+  backup/restauração ensaiados. Ver `docs/HOMOLOGACAO.md`.
+- **Testes de integração** passaram a rodar em banco descartável criado do zero
+  (migrations + seed base) e removido ao final; `src/test/http-actors.ts`
+  reúne perfis/usuários descartáveis e chamadas autenticadas.
+

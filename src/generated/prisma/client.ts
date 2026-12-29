@@ -31,8 +31,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more ProfessionalFunctions
+ * const professionalFunctions = await prisma.professionalFunction.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -41,6 +41,14 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model ProfessionalFunction
+ * Cadastro dinâmico de funções profissionais (não é enum: a MEGA cadastra,
+ * edita e desativa). Desativada, deixa de ser oferecida em novas seleções,
+ * mas quem já a tem continua exibindo. Não pode ser excluída enquanto houver
+ * usuário vinculado.
+ */
+export type ProfessionalFunction = Prisma.ProfessionalFunctionModel
 /**
  * Model User
  * 
@@ -195,6 +203,12 @@ export type TicketReason = Prisma.TicketReasonModel
  */
 export type Ticket = Prisma.TicketModel
 /**
+ * Model TicketAttachment
+ * Anexo (evidência) de chamado: foto ou documento privado, servido só pela API
+ * a quem acessa chamados. Arquivo no armazenamento local (contexto "evidences").
+ */
+export type TicketAttachment = Prisma.TicketAttachmentModel
+/**
  * Model TicketEvent
  * 
  */
@@ -311,3 +325,12 @@ export type HelpArticleRelation = Prisma.HelpArticleRelationModel
  * Imagens da documentação (capturas de tela), no armazenamento de arquivos (contexto "help").
  */
 export type HelpImage = Prisma.HelpImageModel
+/**
+ * Model AuditLog
+ * Trilha de auditoria das ações administrativas críticas (usuários, perfis,
+ * permissões e cadastros). Somente inserção: um gatilho no banco recusa
+ * UPDATE/DELETE, exceto anular o autor quando o usuário é removido.
+ * `changes` guarda apenas os campos alterados (antes/depois), nunca senhas,
+ * hashes ou tokens.
+ */
+export type AuditLog = Prisma.AuditLogModel

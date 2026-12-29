@@ -6,6 +6,7 @@ import { PrismaClient } from "../../src/generated/prisma/client.js";
 import {
   assertNotProductionEnvironment,
   describeDatabaseUrl,
+  parseDatabaseUrl,
 } from "../../src/shared/database/database-target.js";
 
 export type SeedClient = PrismaClient;
@@ -14,9 +15,18 @@ export function createSeedClient(connectionString: string): SeedClient {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
+/**
+ * Homologação: o servidor roda com NODE_ENV=production (cookies seguros,
+ * segredos fortes). Seeds só são aceitos ali com MEGA_ENV=homolog explícito
+ * E banco cujo nome termina em "_homolog" (nunca o banco de produção).
+ */
+export function isHomologSeedTarget(url: string) {
+  return process.env.MEGA_ENV?.trim().toLowerCase() === "homolog" && /_homolog$/i.test(parseDatabaseUrl(url).database);
+}
+
 /** Mostra explicitamente o banco de destino antes de qualquer escrita. */
 export function announceTarget(label: string, url: string) {
-  assertNotProductionEnvironment(label);
+  if (!isHomologSeedTarget(url)) assertNotProductionEnvironment(label);
   console.info(`\n[${label}] banco de destino: ${describeDatabaseUrl(url)}\n`);
 }
 

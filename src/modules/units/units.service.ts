@@ -1,4 +1,8 @@
 
+import { prisma } from "../../database/prisma.js";
+import { diffFields } from "../audit/audit.diff.js";
+import { AUDIT_ACTIONS, AUDIT_ENTITIES, recordAudit, type AuditActor } from "../audit/audit.service.js";
+import { unitAuditView, UNIT_AUDIT_FIELDS } from "../audit/audit.views.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import { UnitsRepository } from "./units.repository.js";
 import type {
@@ -19,7 +23,7 @@ function normalizeSearch(value: string) {
 export class UnitsService {
   private readonly unitsRepository = new UnitsRepository();
 
-  async create(data: CreateUnitInput) {
+  async create(data: CreateUnitInput, actor: AuditActor) {
     const company = await this.unitsRepository.findCompanyById(
       data.companyId,
     );
@@ -32,7 +36,16 @@ export class UnitsService {
       );
     }
 
-    return this.unitsRepository.create(data);
+    return prisma.$transaction(async (tx) => {
+      const created = await this.unitsRepository.create(data, tx);
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.UNIT_CREATED,
+        entityType: AUDIT_ENTITIES.UNIT,
+        entityId: created.id,
+        changes: diffFields(null, unitAuditView(created), UNIT_AUDIT_FIELDS),
+      });
+      return created;
+    });
   }
 
   async findAll() {
@@ -100,7 +113,7 @@ export class UnitsService {
     return unit;
   }
 
-  async update(id: string, data: UpdateUnitInput) {
+  async update(id: string, data: UpdateUnitInput, actor: AuditActor) {
     const unit = await this.unitsRepository.findById(id);
 
     if (!unit) {
@@ -125,10 +138,17 @@ export class UnitsService {
       }
     }
 
-    return this.unitsRepository.update(id, data);
+    return prisma.$transaction(async (tx) => {
+      const updated = await this.unitsRepository.update(id, data, tx);
+      const changes = diffFields(unitAuditView(unit), unitAuditView(updated), UNIT_AUDIT_FIELDS);
+      if (changes) {
+        await recordAudit(tx, actor, { action: AUDIT_ACTIONS.UNIT_UPDATED, entityType: AUDIT_ENTITIES.UNIT, entityId: id, changes });
+      }
+      return updated;
+    });
   }
 
-  async delete(id: string) {
+  async delete(id: string, actor: AuditActor) {
     const unit = await this.unitsRepository.findById(id);
 
     if (!unit) {
@@ -147,6 +167,14 @@ export class UnitsService {
       );
     }
 
-    return this.unitsRepository.delete(id);
+    return prisma.$transaction(async (tx) => {
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.UNIT_DELETED,
+        entityType: AUDIT_ENTITIES.UNIT,
+        entityId: id,
+        changes: diffFields(unitAuditView(unit), null, UNIT_AUDIT_FIELDS),
+      });
+      return this.unitsRepository.delete(id, tx);
+    });
   }
 }

@@ -367,13 +367,21 @@ describe("escalonamento de privilégio", () => {
   });
 });
 
+const ACCESS_BUNDLE = ["USERS_ACCESS", "ACCESS_PROFILES_ACCESS", "AUDIT_LOGS_ACCESS"];
+
 describe("último administrador", () => {
   it("não remove permissões administrativas do último perfil administrador", async () => {
     const admin = await loggedIn("admin");
     // admin2 é o outro administrador; desativá-lo deixa só `admin`.
     assert.equal((await admin.call("PATCH", `/users/${people.admin2!.id}`, { status: "INACTIVE" })).status, 200);
-    const strip = await admin.call("PATCH", `/access-profiles/${people.admin!.profileId}`, {
+    // Parte do pacote de gestão de acessos não pode ser retirada (Etapa D)...
+    const partial = await admin.call("PATCH", `/access-profiles/${people.admin!.profileId}`, {
       permissionCodes: allCodes.filter((code) => code !== "USERS_ACCESS"),
+    });
+    assert.equal(partial.code, "ACCESS_MANAGEMENT_BUNDLE");
+    // ...e o pacote inteiro não sai do último administrador.
+    const strip = await admin.call("PATCH", `/access-profiles/${people.admin!.profileId}`, {
+      permissionCodes: allCodes.filter((code) => !ACCESS_BUNDLE.includes(code)),
     });
     assert.equal(strip.code, "LAST_ADMINISTRATOR");
     const deactivateProfile = await admin.call("PATCH", `/access-profiles/${people.admin!.profileId}`, { status: "INACTIVE" });
@@ -402,7 +410,7 @@ describe("último administrador", () => {
     // Mesma corrida retirando permissões administrativas dos dois perfis.
     const fresh1 = await loggedIn("admin");
     const fresh2 = await loggedIn("admin2");
-    const withoutAdmin = allCodes.filter((code) => code !== "ACCESS_PROFILES_ACCESS");
+    const withoutAdmin = allCodes.filter((code) => !ACCESS_BUNDLE.includes(code));
     const results = await Promise.all([
       fresh1.call("PATCH", `/access-profiles/${people.admin2!.profileId}`, { permissionCodes: withoutAdmin }),
       fresh2.call("PATCH", `/access-profiles/${people.admin!.profileId}`, { permissionCodes: withoutAdmin }),
@@ -527,8 +535,14 @@ describe("HTTP", () => {
 
 /** Algum dos administradores que ainda está ativo depois da corrida. */
 async function adminKey() {
+  // Ativo e ainda com gestão de usuários (a corrida de cenários anteriores
+  // retira o pacote administrativo de um dos dois perfis).
   const active = await prisma.user.findFirst({
-    where: { id: { in: [people.admin!.id, people.admin2!.id] }, status: "ACTIVE" },
+    where: {
+      id: { in: [people.admin!.id, people.admin2!.id] },
+      status: "ACTIVE",
+      accessProfile: { profilePermissions: { some: { permission: { code: "USERS_ACCESS" } } } },
+    },
     select: { id: true },
   });
   return active?.id === people.admin2!.id ? "admin2" : "admin";

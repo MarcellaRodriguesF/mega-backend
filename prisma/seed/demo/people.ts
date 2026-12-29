@@ -155,7 +155,7 @@ export async function seedPeople(ctx: DemoContext): Promise<DemoPeople> {
         email: user.email,
         passwordHash: ctx.passwordHash,
         accessProfileId: profiles[user.profile],
-        status: user.status ?? "ACTIVE",
+        status: ctx.inactivePersonas ? "INACTIVE" : (user.status ?? "ACTIVE"),
         createdAt: ctx.at(-90, 8),
       },
     });

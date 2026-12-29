@@ -5,7 +5,15 @@
  * uma operação pode prosseguir. A senha nunca é incluída nas descrições.
  */
 
-export type DisposableDatabaseKind = "demo" | "test";
+export type DisposableDatabaseKind = "demo" | "test" | "rehearsal" | "e2e" | "homolog";
+
+const KIND_LABELS: Record<DisposableDatabaseKind, string> = {
+  demo: "demonstração",
+  test: "teste",
+  rehearsal: "ensaio de migrations",
+  e2e: "testes de ponta a ponta",
+  homolog: "homologação",
+};
 
 export interface DatabaseTarget {
   host: string;
@@ -73,7 +81,7 @@ export function assertNotProductionEnvironment(action: string, env: NodeJS.Proce
 
 /**
  * Bancos descartáveis precisam ter o sufixo do seu tipo no nome
- * (`mega_demo`, `mega_test`) e nunca podem coincidir com o banco de
+ * (`mega_demo`, `mega_test`, `mega_rehearsal`) e nunca podem coincidir com o banco de
  * desenvolvimento configurado em DATABASE_URL.
  */
 export function assertDisposableDatabase(
@@ -87,7 +95,7 @@ export function assertDisposableDatabase(
   if (!target.database.toLowerCase().endsWith(suffix)) {
     throw new Error(
       `${options.variableName} aponta para "${target.database}". ` +
-        `Bancos descartáveis de ${kind === "demo" ? "demonstração" : "teste"} devem terminar com "${suffix}" (ex.: mega${suffix}).`,
+        `Bancos descartáveis de ${KIND_LABELS[kind]} devem terminar com "${suffix}" (ex.: mega${suffix}).`,
     );
   }
 

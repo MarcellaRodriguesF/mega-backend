@@ -21,6 +21,8 @@ const userSelect = {
       status: true,
     },
   },
+  professionalFunctionId: true,
+  professionalFunction: { select: { id: true, name: true, isActive: true } },
 };
 
 const profileWithCodes = {
@@ -36,6 +38,7 @@ export class UsersRepository {
       email: string;
       passwordHash: string;
       accessProfileId: string;
+      professionalFunctionId?: string | null;
     },
     db: Db = prisma,
   ) {
@@ -47,6 +50,7 @@ export class UsersRepository {
         accessProfile: {
           connect: { id: data.accessProfileId },
         },
+        ...(data.professionalFunctionId && { professionalFunction: { connect: { id: data.professionalFunctionId } } }),
       },
       select: userSelect,
     });
@@ -55,9 +59,9 @@ export class UsersRepository {
   findAll() {
     return prisma.user.findMany({
       select: userSelect,
-      orderBy: {
-        createdAt: "desc",
-      },
+      // Desempate estável: usuários criados no mesmo instante (ex.: carga
+      // inicial) não trocam de posição/página depois de uma edição.
+      orderBy: [{ createdAt: "desc" }, { name: "asc" }, { id: "asc" }],
     });
   }
 
@@ -72,7 +76,16 @@ export class UsersRepository {
   findForAdministration(id: string, db: Db = prisma) {
     return db.user.findUnique({
       where: { id },
-      select: { id: true, status: true, accessProfileId: true, accessProfile: { select: profileWithCodes } },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        status: true,
+        accessProfileId: true,
+        accessProfile: { select: profileWithCodes },
+        professionalFunctionId: true,
+        professionalFunction: { select: { name: true } },
+      },
     });
   }
 
@@ -97,6 +110,10 @@ export class UsersRepository {
     });
   }
 
+  findProfessionalFunctionById(id: string, db: Db = prisma) {
+    return db.professionalFunction.findUnique({ where: { id }, select: { id: true, name: true, isActive: true } });
+  }
+
   findAccessProfileById(id: string, db: Db = prisma) {
     return db.accessProfile.findUnique({
       where: { id },
@@ -112,6 +129,7 @@ export class UsersRepository {
       passwordHash?: string;
       accessProfileId?: string;
       status?: string;
+      professionalFunctionId?: string | null;
     },
     db: Db = prisma,
   ) {
@@ -129,6 +147,11 @@ export class UsersRepository {
           },
         }),
         ...(data.status !== undefined && { status: data.status }),
+        ...(data.professionalFunctionId !== undefined && {
+          professionalFunction: data.professionalFunctionId
+            ? { connect: { id: data.professionalFunctionId } }
+            : { disconnect: true },
+        }),
       },
       select: userSelect,
     });

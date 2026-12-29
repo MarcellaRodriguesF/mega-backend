@@ -24,7 +24,7 @@ import {
 } from "../src/shared/database/database-target.js";
 
 const [kindArg, action, ...rest] = process.argv.slice(2);
-const kinds: Record<DisposableDatabaseKind, string> = { demo: "DEMO_DATABASE_URL", test: "TEST_DATABASE_URL" };
+const kinds: Record<Exclude<DisposableDatabaseKind, "rehearsal" | "e2e" | "homolog">, string> = { demo: "DEMO_DATABASE_URL", test: "TEST_DATABASE_URL" };
 
 function usage(): never {
   console.error("Uso: tsx scripts/disposable-db.ts <demo|test> <create|reset> [--confirm <banco>] [--seed]");

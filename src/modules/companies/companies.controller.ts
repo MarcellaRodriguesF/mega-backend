@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { auditActorFrom } from "../audit/audit.actor.js";
 
 import { CompaniesService } from "./companies.service.js";
 import {
@@ -13,7 +14,7 @@ export class CompaniesController {
   create = async (req: Request, res: Response) => {
     const data = createCompanySchema.parse(req.body);
 
-    const company = await this.companiesService.create(data);
+    const company = await this.companiesService.create(data, auditActorFrom(req));
 
     return successResponse(
       res,
@@ -50,7 +51,7 @@ export class CompaniesController {
 
     const data = updateCompanySchema.parse(req.body);
 
-    const company = await this.companiesService.update(id, data);
+    const company = await this.companiesService.update(id, data, auditActorFrom(req));
 
     return successResponse(res, company, "Empresa atualizada com sucesso.");
   };
@@ -62,7 +63,7 @@ export class CompaniesController {
       throw new Error("ID da empresa inválido.");
     }
 
-    await this.companiesService.delete(id);
+    await this.companiesService.delete(id, auditActorFrom(req));
 
     return successResponse(res, null, "Empresa excluída com sucesso.");
   };

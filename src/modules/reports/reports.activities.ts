@@ -1,3 +1,4 @@
+import { businessDayOf } from "../../shared/dates/business-date.js";
 import type { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../database/prisma.js";
 import { PERMISSIONS } from "../authorization/authorization.permissions.js";
@@ -109,7 +110,7 @@ function statusChart(rows: ActivityRow[]) {
 /** Concluída no prazo: data de conclusão (São Paulo) até a data final planejada. */
 function completedOnTime(row: ActivityRow) {
   if (!row.completedAt || !row.plannedEndAt) return null;
-  const completedDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(row.completedAt);
+  const completedDay = businessDayOf(row.completedAt);
   return completedDay <= isoDay(row.plannedEndAt);
 }
 

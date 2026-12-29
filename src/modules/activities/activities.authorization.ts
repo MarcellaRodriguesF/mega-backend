@@ -26,11 +26,15 @@ function forbidden(message: string, code: string): never {
 }
 
 /**
- * Matriz atual (sem alteração nesta entrega):
- * - iniciar: ACTIVITIES_MANAGE, ou ACTIVITIES_EXECUTE + atribuição como EXECUTOR;
- * - concluir: ACTIVITIES_MANAGE, ou ACTIVITIES_COMPLETE + atribuição como SUPERVISOR.
- * O responsável geral da implantação NÃO recebe poderes automáticos: a regra
- * segue EM VALIDAÇÃO com a MEGA.
+ * Quem inicia e conclui (decisão da Etapa D, 28/12/2026):
+ * - iniciar: ACTIVITIES_MANAGE (gestão da equipe), ou ACTIVITIES_EXECUTE +
+ *   atribuição como EXECUTOR;
+ * - concluir: ACTIVITIES_MANAGE, ou ACTIVITIES_COMPLETE + atribuição como
+ *   SUPERVISOR, ou ACTIVITIES_EXECUTE + atribuição como EXECUTOR (o executor
+ *   conclui somente o que foi atribuído a ele).
+ * Dependências e requisitos continuam valendo (resolveStartBlock/
+ * resolveCompleteBlock). O responsável geral da implantação não recebe
+ * poderes automáticos.
  */
 export function canExecuteActivity(
   codes: ReadonlySet<string>,
@@ -50,9 +54,10 @@ export function canCompleteActivity(
   assignments: AssignmentRef[],
 ) {
   if (codes.has(PERMISSIONS.ACTIVITIES_MANAGE)) return true;
+  const assignedAs = (role: string) => assignments.some((item) => item.userId === actorId && item.role === role);
   return (
-    codes.has(PERMISSIONS.ACTIVITIES_COMPLETE) &&
-    assignments.some((item) => item.userId === actorId && item.role === "SUPERVISOR")
+    (codes.has(PERMISSIONS.ACTIVITIES_COMPLETE) && assignedAs("SUPERVISOR")) ||
+    (codes.has(PERMISSIONS.ACTIVITIES_EXECUTE) && assignedAs("EXECUTOR"))
   );
 }
 
@@ -67,7 +72,7 @@ export async function assertCanExecute(actor: Actor, assignments: AssignmentRef[
 export async function assertCanComplete(actor: Actor, assignments: AssignmentRef[]) {
   if (canCompleteActivity(await permissionCodesOf(actor), actor.id, assignments)) return;
   forbidden(
-    "Você precisa da permissão de conclusão e estar atribuído como supervisor.",
+    "Você só pode concluir atividades atribuídas a você (como executor ou supervisor).",
     "ACTIVITY_COMPLETE_FORBIDDEN",
   );
 }

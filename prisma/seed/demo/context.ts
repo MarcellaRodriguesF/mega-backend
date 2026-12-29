@@ -26,6 +26,8 @@ export type Stats = Record<string, { created: number; skipped: number }>;
 export class DemoContext {
   readonly referenceDate: string;
   readonly stats: Stats = {};
+  /** Homologação: personagens fictícios ficam inativos (só histórico, sem login). */
+  inactivePersonas = false;
 
   constructor(
     readonly prisma: SeedClient,

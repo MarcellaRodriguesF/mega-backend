@@ -1,3 +1,7 @@
+import { prisma } from "../../database/prisma.js";
+import { diffFields } from "../audit/audit.diff.js";
+import { AUDIT_ACTIONS, AUDIT_ENTITIES, recordAudit, type AuditActor } from "../audit/audit.service.js";
+import { companyAuditView, COMPANY_AUDIT_FIELDS } from "../audit/audit.views.js";
 import { ApiError } from "../../shared/http/api-error.js";
 import { isValidCnpj } from "../../shared/documents/cnpj.js";
 import { CompaniesRepository } from "./companies.repository.js";
@@ -15,7 +19,7 @@ function assertValidCnpj(cnpj: string) {
 export class CompaniesService {
   private readonly companiesRepository = new CompaniesRepository();
 
-  async create(data: CreateCompanyInput) {
+  async create(data: CreateCompanyInput, actor: AuditActor) {
     if (data.cnpj) {
       assertValidCnpj(data.cnpj);
       const existingCompany = await this.companiesRepository.findByCnpj(
@@ -31,7 +35,16 @@ export class CompaniesService {
       }
     }
 
-    return this.companiesRepository.create(data);
+    return prisma.$transaction(async (tx) => {
+      const created = await this.companiesRepository.create(data, tx);
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.COMPANY_CREATED,
+        entityType: AUDIT_ENTITIES.COMPANY,
+        entityId: created.id,
+        changes: diffFields(null, companyAuditView(created), COMPANY_AUDIT_FIELDS),
+      });
+      return created;
+    });
   }
 
   async findAll() {
@@ -48,7 +61,7 @@ export class CompaniesService {
     return company;
   }
 
-  async update(id: string, data: UpdateCompanyInput) {
+  async update(id: string, data: UpdateCompanyInput, actor: AuditActor) {
     const company = await this.companiesRepository.findById(id);
 
     if (!company) {
@@ -70,10 +83,17 @@ export class CompaniesService {
       }
     }
 
-    return this.companiesRepository.update(id, data);
+    return prisma.$transaction(async (tx) => {
+      const updated = await this.companiesRepository.update(id, data, tx);
+      const changes = diffFields(companyAuditView(company), companyAuditView(updated), COMPANY_AUDIT_FIELDS);
+      if (changes) {
+        await recordAudit(tx, actor, { action: AUDIT_ACTIONS.COMPANY_UPDATED, entityType: AUDIT_ENTITIES.COMPANY, entityId: id, changes });
+      }
+      return updated;
+    });
   }
 
-  async delete(id: string) {
+  async delete(id: string, actor: AuditActor) {
     const company = await this.companiesRepository.findById(id);
 
     if (!company) {
@@ -107,6 +127,15 @@ export class CompaniesService {
       );
     }
 
-    return this.companiesRepository.delete(id);
+    return prisma.$transaction(async (tx) => {
+      // O registro sobrevive à exclusão: guarda o último estado conhecido.
+      await recordAudit(tx, actor, {
+        action: AUDIT_ACTIONS.COMPANY_DELETED,
+        entityType: AUDIT_ENTITIES.COMPANY,
+        entityId: id,
+        changes: diffFields(companyAuditView(company), null, COMPANY_AUDIT_FIELDS),
+      });
+      return this.companiesRepository.delete(id, tx);
+    });
   }
 }
