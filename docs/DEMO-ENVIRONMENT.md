@@ -23,13 +23,15 @@ Proteções (em `src/shared/database/database-target.ts`):
 
 ```bash
 # Desenvolvimento
-npm run seed                 # catálogo de permissões, perfis-base e admin inicial (só cria o que falta)
+npm run seed                 # base: permissões, 3 perfis, funções profissionais e admin inicial (só cria o que falta)
+npm run seed:test            # base no mega_test, sem usuários
 npm run db:backup            # pg_dump do banco de desenvolvimento para backups/ (ignorado pelo Git)
 
 # Demonstração
 npm run db:demo:create                                  # cria mega_demo se não existir e aplica migrations
 npm run db:demo:reset -- --confirm mega_demo --seed     # recria do zero, aplica migrations e popula
 npm run seed:demo                                       # popula (reexecutável, não duplica, não sobrescreve)
+npm run seed:help -- --target demo                      # Central de Ajuda no mega_demo
 npm run db:demo:verify                                  # verificação somente leitura de integridade e cenários
 PORT=3100 npm run dev:demo                              # API apontando para mega_demo e storage-demo/
 
@@ -50,30 +52,33 @@ Para usar o frontend com a demonstração, aponte `NEXT_PUBLIC_API_URL` para a A
 
 ## Conteúdo da demonstração (todos os dados são fictícios)
 
-**Perfis.** Os perfis-base (ADMINISTRADOR, ENGENHEIRO, EXECUTOR) vêm acompanhados de quatro perfis de demonstração. Esses quatro representam uma hipótese de matriz e seguem **EM VALIDAÇÃO**:
-
-- **COMERCIAL:** cria a implantação, anexa documentos e atribui o responsável. Não revisa a previsão operacional.
-- **GESTOR DE IMPLANTAÇÃO:** coordena e pode receber em exceção, cancelar e gerenciar qualquer atividade.
-- **RESPONSÁVEL DE IMPLANTAÇÃO:** recebe, planeja etapas, datas e executores e revisa a previsão.
-- **SUPERVISOR:** conclui as atividades em que está atribuído como supervisor.
+**Perfis.** Somente os 3 perfis definidos para a MEGA: ADMINISTRADOR (49 permissões), ENGENHEIRO (39) e EXECUTOR (17). Os quatro perfis de demonstração antigos (COMERCIAL, GESTOR DE IMPLANTAÇÃO, RESPONSÁVEL DE IMPLANTAÇÃO, SUPERVISOR) deixaram de ser criados em 29/12/2026. A **função profissional** é independente do perfil e não concede permissões.
 
 **Usuários** (domínio `@demo.mega.local`, senha única definida em `DEMO_USER_PASSWORD`):
 
-| E-mail | Nome | Perfil | Papel na demonstração |
-|---|---|---|---|
-| admin@ | Helena Prado | ADMINISTRADOR | Administração da plataforma |
-| comercial@ | Otávio Lacerda | COMERCIAL | Sócio comercial: acompanha e cobra |
-| vendas@ | Renata Siqueira | COMERCIAL | Executiva de contas |
-| gestao@ | Marina Albuquerque | GESTOR DE IMPLANTAÇÃO | Gestão da operação |
-| caio.bretas@ | Caio Bretas | RESPONSÁVEL DE IMPLANTAÇÃO | Responsável geral |
-| julia.tavares@ | Júlia Tavares | RESPONSÁVEL DE IMPLANTAÇÃO | Responsável geral |
-| sergio.pontes@ | Sérgio Pontes | ENGENHEIRO | Responsável com recebimento pendente |
-| paulo.rezende@ | Paulo Rezende | SUPERVISOR | Supervisiona planejamento e infraestrutura |
-| livia.moraes@ | Lívia Moraes | SUPERVISOR | Supervisiona instalação e entrega |
-| tiago.nunes@ | Tiago Nunes | EXECUTOR | Executa o planejamento |
-| ruan.pacheco@ | Ruan Pacheco | EXECUTOR | Executa a infraestrutura externa |
-| debora.castro@ | Débora Castro | EXECUTOR | Executa a instalação e a entrega |
-| eduardo.vilela@ | Eduardo Vilela | EXECUTOR (inativo) | Usuário inativo (login recusado) |
+| E-mail | Nome | Perfil | Função profissional | Papel na demonstração |
+|---|---|---|---|---|
+| admin@ | Helena Prado | ADMINISTRADOR | — | Administração; aprova, reprova e retifica diários |
+| comercial@ | Otávio Lacerda | ENGENHEIRO | Comercial | Sócio comercial: cria implantações e atribui responsáveis |
+| vendas@ | Renata Siqueira | ENGENHEIRO | Comercial | Executiva de contas |
+| gestao@ | Marina Albuquerque | ENGENHEIRO | Engenheiro | Gestão da operação |
+| caio.bretas@ | Caio Bretas | ENGENHEIRO | Engenheiro | Responsável geral; preenche e envia diários |
+| julia.tavares@ | Júlia Tavares | ENGENHEIRO | Engenheiro | Responsável geral |
+| sergio.pontes@ | Sérgio Pontes | ENGENHEIRO | Engenheiro | Responsável com recebimento pendente |
+| paulo.rezende@ | Paulo Rezende | ENGENHEIRO | Supervisor | Supervisiona planejamento e infraestrutura |
+| livia.moraes@ | Lívia Moraes | ENGENHEIRO | Supervisor | Supervisiona instalação e entrega |
+| tiago.nunes@ | Tiago Nunes | EXECUTOR | Técnico | Executa; preenche diários de campo |
+| ruan.pacheco@ | Ruan Pacheco | EXECUTOR | Instalador | Executa a infraestrutura externa |
+| debora.castro@ | Débora Castro | EXECUTOR | Eletricista | Executa a instalação e a entrega |
+| eduardo.vilela@ | Eduardo Vilela | EXECUTOR (inativo) | Técnico | Usuário inativo (login recusado) |
+
+**Diários de obra (9):** em todo o fluxo: 1 rascunho, 1 em preenchimento, 1 em análise, 4 aprovados (um deles retificado e reaprovado, com 2 revisões), 1 reprovado com justificativa e 1 em retificação. Vinculados às implantações em andamento (UFV Vale Verde I e UFV Serra Azul II) e a um serviço avulso sem implantação (Manutenção CFTV), com clima, mão de obra com funções, atividades e subatividades ligadas ao planejamento, 15 fotos ilustrativas por local/atividade, histórico e notificações.
+
+**Chamados:** 6 (2 abertos, 2 em atendimento, 2 concluídos), com histórico e 4 anexos fictícios (fotos ilustrativas e um relatório PDF).
+
+**Auditoria:** 19 registros das ações administrativas (cadastro de funções e contas, desativação de usuário). **Central de Ajuda:** 12 categorias e 25 artigos (`npm run seed:help -- --target demo`).
+
+As fotos são imagens desenhadas pelo seed com a faixa "FOTO ILUSTRATIVA - DEMONSTRACAO MEGA" (nunca fotos reais).
 
 **Estrutura comercial:**
 

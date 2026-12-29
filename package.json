@@ -17,6 +17,7 @@
     "test:all": "npm run test:unit && npm run test:integration && npm run test:clock",
     "test:tickets-reasons-http": "tsx --test src/modules/tickets/tickets.reasons.http.test.ts",
     "seed": "prisma db seed",
+    "seed:test": "tsx prisma/seed.ts --target test",
     "seed:demo": "tsx prisma/seed-demo.ts",
     "seed:help": "tsx prisma/seed-help.ts",
     "db:demo:create": "tsx scripts/disposable-db.ts demo create",

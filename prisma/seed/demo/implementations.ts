@@ -259,7 +259,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     key: "ven-sede-fibra",
-    scenarioLabel: "Atrasada: previsão vencida há 7 dias; recebimento registrado em exceção pela gestão",
+    scenarioLabel: "Atrasada: previsão vencida há 7 dias; recebimento registrado em exceção pela administração",
     name: "Fibra óptica — Sede Ventura Agroenergia",
     description: "Fibra de 300 Mbps para substituir o rádio desativado da sede.",
     unit: "venSede",
@@ -269,7 +269,7 @@ export const SCENARIOS: Scenario[] = [
     originalForecastOffset: -7,
     commercialNotes: "Sede está operando com 4G improvisado desde a desativação do rádio. Cliente cobra diariamente.",
     assignments: [{ to: "ownerCaio", by: "manager", offset: -48 }],
-    receipt: { by: "manager", offset: -45, overrideReason: "Responsável em campo sem acesso ao sistema; recebimento confirmado por telefone e registrado pela gestão." },
+    receipt: { by: "admin", offset: -45, overrideReason: "Responsável em campo sem acesso ao sistema; recebimento confirmado por telefone e registrado pela administração." },
     schedule: { startOffset: -30, completed: { survey: 0, design: 1, resources: 1, feasibility: 2, infra: 3, install: 6 }, inProgress: ["config"] },
     documents: [
       { key: "proposal", category: "PROPOSAL", name: "Proposta comercial PC-2026-072", uploadedBy: "commercial2", offset: -50 },

@@ -1,7 +1,10 @@
 /**
  * Seed de DEMONSTRAÇÃO: popula um banco ISOLADO com uma operação fictícia
- * completa (usuários, clientes, unidades, provedores, implantações em vários
- * estados, cronogramas, histórico, documentos, notificações e chamados).
+ * completa (usuários com funções profissionais, clientes, unidades,
+ * provedores, conectividades, implantações em vários estados, cronogramas,
+ * dependências, histórico, documentos, notificações, chamados com anexos,
+ * diários de obra em todo o fluxo de aprovação e trilha de auditoria).
+ * A Central de Ajuda é carregada à parte: npm run seed:help -- --target demo.
  *
  * Segurança:
  * - grava somente em DEMO_DATABASE_URL, cujo banco precisa terminar em "_demo"
@@ -20,7 +23,9 @@ import { randomBytes } from "node:crypto";
 
 import { assertDisposableDatabase } from "../src/shared/database/database-target.js";
 import { syncPermissionCatalog } from "./seed/access-catalog.js";
+import { seedAuditTrail } from "./seed/demo/audit.js";
 import { DemoContext } from "./seed/demo/context.js";
+import { seedDailyReports } from "./seed/demo/daily-reports.js";
 import { seedImplementations } from "./seed/demo/implementations.js";
 import { seedOrganizations } from "./seed/demo/organizations.js";
 import { seedPeople } from "./seed/demo/people.js";
@@ -76,13 +81,17 @@ async function main() {
   const people = await seedPeople(ctx);
   const orgs = await seedOrganizations(ctx);
   const implementations = await seedImplementations(ctx, people, orgs);
-  await seedTickets(ctx, people, orgs);
+  const tickets = await seedTickets(ctx, people, orgs);
+  const dailyReports = await seedDailyReports(ctx, people, orgs);
+  await seedAuditTrail(ctx, people);
 
   console.info("\nResumo (criados / já existentes):");
   for (const [model, value] of Object.entries(ctx.stats).sort(([a], [b]) => a.localeCompare(b))) {
     console.info(`  ${model.padEnd(24)} ${String(value.created).padStart(4)} / ${value.skipped}`);
   }
   console.info(`  arquivos PDF gravados     ${implementations.documentFilesWritten} (em ${process.env.FILE_STORAGE_PATH})`);
+  console.info(`  fotos de diários gravadas ${dailyReports.photoFiles}`);
+  console.info(`  anexos de chamados        ${tickets.attachmentFiles}`);
   console.info("\nCenários de implantação:");
   for (const item of implementations.implementations) console.info(`  - ${item.name}: ${item.label}`);
   console.info("\nSeed de demonstração concluído.");

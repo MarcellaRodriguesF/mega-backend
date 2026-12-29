@@ -90,8 +90,11 @@ async function main() {
   const notifications = await prisma.notification.findMany();
   const implementationIds = new Set(implementations.map((item) => item.id));
   const activityIds = new Set((await prisma.activity.findMany({ select: { id: true } })).map((item) => item.id));
+  const dailyReportIds = new Set((await prisma.dailyReport.findMany({ select: { id: true } })).map((item) => item.id));
+  const ticketIds = new Set((await prisma.ticket.findMany({ select: { id: true } })).map((item) => item.id));
+  const knownEntities: Record<string, Set<string>> = { IMPLEMENTATION: implementationIds, ACTIVITY: activityIds, DAILY_REPORT: dailyReportIds, TICKET: ticketIds };
   for (const notification of notifications) {
-    const known = notification.entityType === "IMPLEMENTATION" ? implementationIds.has(notification.entityId) : notification.entityType === "ACTIVITY" ? activityIds.has(notification.entityId) : false;
+    const known = knownEntities[notification.entityType]?.has(notification.entityId) ?? false;
     check(known, `Notificação ${notification.title} aponta para entidade inexistente`);
   }
 
@@ -101,6 +104,35 @@ async function main() {
     check((ticket.status === "CLOSED") === Boolean(ticket.closedAt), `Chamado ${ticket.name}: data de conclusão incoerente`);
     check(ticket.events.some((event) => event.eventType === "TICKET_CREATED"), `Chamado ${ticket.name}: sem evento de criação`);
   }
+
+  // ---- arquivos de evidência (fotos de diários e anexos de chamados)
+  const storedFiles = [
+    ...(await prisma.dailyReportPhoto.findMany({ where: { deletedAt: null } })).map((photo) => ({ label: `Foto ${photo.originalName}`, storageKey: photo.storageKey, name: photo.originalName, sizeBytes: photo.sizeBytes })),
+    ...(await prisma.ticketAttachment.findMany()).map((item) => ({ label: `Anexo ${item.fileName}`, storageKey: item.storageKey, name: item.fileName, sizeBytes: item.sizeBytes })),
+  ];
+  for (const file of storedFiles) {
+    const buffer = await readFile(path.join(storageRoot, file.storageKey)).catch(() => null);
+    check(Boolean(buffer), `${file.label}: arquivo ausente no armazenamento`);
+    if (buffer) check(inspectFile(buffer, file.name).ok && buffer.length === file.sizeBytes, `${file.label}: arquivo inválido ou com tamanho divergente`);
+  }
+
+  // ---- diários de obra: integridade do fluxo de aprovação
+  const reports = await prisma.dailyReport.findMany({ include: { revisions: true, activities: true, events: true } });
+  for (const report of reports) {
+    const label = `Diário nº ${report.number}:`;
+    check(report.events.some((event) => event.eventType === "DAILY_REPORT_CREATED"), `${label} sem evento de abertura`);
+    if (report.status === "APPROVED") check(Boolean(report.approvedById) && report.revisions.some((item) => item.revision === report.revision), `${label} aprovado sem revisão congelada`);
+    if (report.status === "RECTIFIED") check(report.revisions.length > 0 && !report.approvedById, `${label} retificado sem aprovação anterior preservada`);
+    if (report.status === "REJECTED") check(Boolean(report.rejectedReason?.trim()), `${label} reprovado sem justificativa`);
+    if (["IN_REVIEW", "APPROVED", "REJECTED", "RECTIFIED"].includes(report.status)) check(Boolean(report.morningConditionId && report.afternoonConditionId && report.activities.length), `${label} enviado sem clima ou atividades`);
+    for (const activity of report.activities) {
+      if (activity.parentId) check(report.activities.some((item) => item.id === activity.parentId && !item.parentId), `${label} subatividade com pai inválido`);
+    }
+  }
+
+  // ---- perfis: somente a matriz definida; função profissional não é perfil
+  const profileNames = (await prisma.accessProfile.findMany({ select: { name: true } })).map((item) => item.name).sort();
+  check(JSON.stringify(profileNames) === JSON.stringify(["ADMINISTRADOR", "ENGENHEIRO", "EXECUTOR"]), `Perfis fora da matriz definida: ${profileNames.join(", ")}`);
 
   const activeConnectivityPerUnit = await prisma.unitConnectivity.groupBy({ by: ["unitId"], where: { status: "ACTIVE" }, _count: { _all: true } });
   check(activeConnectivityPerUnit.every((item) => item._count._all <= 1), "Unidade com mais de uma conectividade ativa");
@@ -128,6 +160,13 @@ async function main() {
     ["Documentos removidos (exclusão lógica)", implementations.flatMap((item) => item.documents).filter((document) => document.deletedAt).length],
     ["Notificações não lidas", notifications.filter((item) => !item.readAt).length],
     ["Chamados", tickets.length],
+    ["Chamados com anexos", new Set((await prisma.ticketAttachment.findMany({ select: { ticketId: true } })).map((item) => item.ticketId)).size],
+    ...(["DRAFT", "IN_PROGRESS", "IN_REVIEW", "APPROVED", "REJECTED", "RECTIFIED"] as const).map((status): [string, number] => [`Diários ${status}`, reports.filter((item) => item.status === status).length]),
+    ["Diários com retificação reaprovada", reports.filter((item) => item.status === "APPROVED" && item.revision > 0).length],
+    ["Fotos de diários", storedFiles.filter((item) => item.label.startsWith("Foto")).length],
+    ["Usuários com função profissional", await prisma.user.count({ where: { professionalFunctionId: { not: null } } })],
+    ["Registros de auditoria", await prisma.auditLog.count()],
+    ["Artigos da Central de Ajuda publicados", await prisma.helpArticle.count({ where: { status: "PUBLISHED" } })],
   ];
   for (const [name, value] of coverage) {
     console.info(`  ${name.padEnd(42)} ${value}`);

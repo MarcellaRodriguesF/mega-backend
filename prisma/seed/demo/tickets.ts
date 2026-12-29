@@ -1,5 +1,8 @@
 import type { Prisma } from "../../../src/generated/prisma/client.js";
 import type { DemoContext } from "./context.js";
+import { ensureStoredFile } from "./files.js";
+import { buildDemoPdf } from "./pdf.js";
+import { illustrativePng, type Scene } from "./png.js";
 import type { DemoOrganizations, ProviderKey, UnitKey, CompanyKey } from "./organizations.js";
 import type { DemoPeople, DemoUserKey } from "./people.js";
 
@@ -183,4 +186,62 @@ export async function seedTickets(ctx: DemoContext, people: DemoPeople, orgs: De
       }),
     );
   }
+
+  return { attachmentFiles: await seedTicketAttachments(ctx, people) };
+}
+
+/**
+ * Anexos fictícios (evidências) em chamados: fotos ILUSTRATIVAS e um relatório
+ * em PDF marcado como documento fictício. Mesmo formato do serviço de anexos,
+ * com o evento ATTACHMENT_ADDED no histórico do chamado.
+ */
+const ATTACHMENTS: { key: string; ticket: string; by: DemoUserKey; offset: number; hour: number; fileName: string; kind: { png: Scene } | { pdf: { title: string; paragraphs: string[] } } }[] = [
+  { key: "gru-foto", ticket: "gru-sem-trafego", by: "manager", offset: -1, hour: 22, fileName: "poste-rompido-av-perimetral.png", kind: { png: { kind: "pole", sky: "cloudy", variant: 2 } } },
+  { key: "sa1-foto", ticket: "sa1-oscilacao", by: "ownerJulia", offset: -3, hour: 10, fileName: "antena-radio-enlace-sa1.png", kind: { png: { kind: "mast", sky: "clear", variant: 1 } } },
+  {
+    key: "sa1-telemetria",
+    ticket: "sa1-oscilacao",
+    by: "ownerJulia",
+    offset: -3,
+    hour: 11,
+    fileName: "relatorio-lacunas-telemetria-sa1.pdf",
+    kind: { pdf: { title: "Lacunas de telemetria - UFV Serra Azul I", paragraphs: ["Período analisado: últimas 72 horas.", "Lacunas de 5 a 10 minutos em 14 ocasiões, concentradas entre 12h e 15h.", "Hipótese: desalinhamento do rádio enlace com aquecimento do mastro."] } },
+  },
+  { key: "vv2-foto", ticket: "vv2-energia", by: "ownerCaio", offset: -15, hour: 8, fileName: "rack-sem-energia-vv2.png", kind: { png: { kind: "rack", sky: "clear", variant: 0 } } },
+];
+
+async function seedTicketAttachments(ctx: DemoContext, people: DemoPeople) {
+  let files = 0;
+  for (const item of ATTACHMENTS) {
+    const id = ctx.id(`ticket-attachment:${item.key}`);
+    const ticketId = ctx.id(`ticket:${item.ticket}`);
+    const isPdf = "pdf" in item.kind;
+    const buffer = "pdf" in item.kind ? buildDemoPdf({ title: item.kind.pdf.title, subtitle: "Evidência anexada ao chamado", paragraphs: item.kind.pdf.paragraphs }) : illustrativePng(item.kind.png);
+    const storageKey = `evidences/${id}.${isPdf ? "pdf" : "png"}`;
+    if (await ensureStoredFile(storageKey, buffer)) files += 1;
+    const actor = people.users[item.by];
+    // Nunca no futuro: se o horário ainda não chegou hoje, usa "agora".
+    const planned = ctx.at(item.offset, item.hour);
+    const createdAt = planned.getTime() > Date.now() - 60_000 ? new Date(Date.now() - 60_000) : planned;
+    await ctx.once("ticketAttachment", id, () =>
+      ctx.prisma.$transaction(async (tx) => {
+        await tx.ticketAttachment.create({
+          data: { id, ticketId, fileName: item.fileName, mimeType: isPdf ? "application/pdf" : "image/png", sizeBytes: buffer.length, storageKey, uploadedById: actor.id, uploadedByName: actor.name, createdAt },
+        });
+        await tx.ticketEvent.create({
+          data: {
+            id: ctx.id(`ticket-event:attachment:${item.key}`),
+            ticketId,
+            actorUserId: actor.id,
+            actorName: actor.name,
+            eventType: "ATTACHMENT_ADDED",
+            description: `Anexou “${item.fileName}”.`,
+            newValues: { attachmentId: id, fileName: item.fileName, sizeBytes: buffer.length },
+            createdAt,
+          },
+        });
+      }),
+    );
+  }
+  return files;
 }

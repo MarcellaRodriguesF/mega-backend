@@ -97,15 +97,19 @@ npx tsx scripts/pilot-users.ts participantes.json --confirm mega_homolog
 - Seeds só rodam com `MEGA_ENV=homolog` em banco terminado em `_homolog`.
 - Perfis criados pelo seed: ADMINISTRADOR 49, ENGENHEIRO 39, EXECUTOR 17 —
   **mesma matriz que o banco `mega` terá após as migrations**.
-- Dados fictícios: 9 implantações em vários estados, chamados, documentos,
-  cronogramas e histórico. Os 13 personagens fictícios ficam **inativos** com
+- Dados fictícios: 9 implantações em vários estados, chamados com anexos,
+  documentos, cronogramas, histórico, 9 diários de obra em todo o fluxo de
+  aprovação e funções profissionais (detalhes em `docs/SEEDS.md`). Central de
+  Ajuda: `npx tsx prisma/seed-help.ts` (alvo padrão = `DATABASE_URL`). Os 13 personagens fictícios ficam **inativos** com
   senha aleatória descartada (só histórico): nenhuma conta compartilhada.
 - Participantes: arquivo JSON fora do Git (modelo `deploy/participants.example.json`;
   `*participants*.json` está no `.gitignore`). Contas individuais, idempotente
   (e-mail existente é pulado), senha inicial aleatória nunca exibida. Cada
   participante acessa `https://homolog.<dominio>/forgot-password`, recebe o link
   de uso único por e-mail e define a própria senha.
-- O administrador inicial do seed deve trocar a senha no primeiro acesso.
+- Administrador inicial: sem `SEED_ADMIN_PASSWORD`, a senha é aleatória e descartada e ele define a
+  própria pelo link de "Esqueci minha senha". **A recuperação de senha depende do SMTP (seção 4).**
+  Não há troca obrigatória de senha no primeiro acesso (decisão de 29/12/2026).
 
 ## 6. Processos, healthcheck e diagnóstico (🔒 no servidor)
 
